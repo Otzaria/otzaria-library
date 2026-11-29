@@ -41,7 +41,8 @@ jobs:
     steps:
       # blobless + sparse: החבילות קוראות את ה-workflows, את .github/scripts
       # ואת מודולי השורש שהן מייבאות בלבד —
-      # תוכן הספרים (~10GiB) לא נדרש לאף אחת מהן.
+      # תוכן הספרים המלא (~10GiB) אינו נדרש. בדיקת סמני ההערות של
+      # מאמר דבר תורה קוראת רק את שני קובצי הספר ואת קובץ הקישורים שלו.
       - name: Checkout the tested sources (sparse, blobless)
         uses: actions/checkout@v6
         with:
@@ -67,6 +68,10 @@ jobs:
             /verify_packaging_toolchain.py
             /test_insert_sfat_emet_links.py
             /test_manual_links_packaging.py
+            /test_maamar_dvar_torah_notes.py
+            /MoreBooks/ספרים/אוצריא/ספרי מוסר/אחרונים/מאמר דבר תורה.txt
+            /MoreBooks/ספרים/אוצריא/ספרי מוסר/אחרונים/הערות על מאמר דבר תורה.txt
+            /MoreBooks/links/מאמר דבר תורה_links.json
             /test_pipeline_result_contract.py
             /test_post_convert_fixes.py
             /test_saga_contract.py
