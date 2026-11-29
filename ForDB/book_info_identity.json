@@ -89959,6 +89959,20 @@
         "authorName": "רבי שלמה יהודה טבק"
       },
       "commit": "404d64fff67c10aedec55861d88d146c1781aa25"
+    },
+    {
+      "id": 6657,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי חתם סופר על תלמוד ירושלמי בבא בתרא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "חידושי חתם סופר על תלמוד ירושלמי בבא בתרא",
+        "authorName": "משה סופר"
+      },
+      "commit": null,
+      "changeSetId": "6b0c1ce2a3c9d3bb19817098"
     }
   ]
 }
