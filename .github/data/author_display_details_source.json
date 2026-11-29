@@ -1,0 +1,135 @@
+{
+  "plugin": "org.bshlomecha.otzaria-hagdarot",
+  "version": "0.11.43",
+  "url": "https://otzaria.org/api/plugins/6ab6731d325e18d8b6fe3fb5@0.11.43/download",
+  "sha256": "d0686990d427821bb039276f1dd97aa35becc913496b6ff4b04cadaa02d7b682",
+  "permission": "https://github.com/Otzaria/otzaria/issues/2877#issuecomment-7247020873",
+  "scope": "Factual author display names, explicit person keys, and life years only; no code, descriptions or biographies.",
+  "libraryCommit": "6d8bb7fbe5ed0de1672a6352acaf41a6d3c43bd7",
+  "reviewedCanonicalNames": {
+    "רבנו יוסף קארו [מרן הבית יוסף]": {
+      "sourceKey": "אפרים בר יוסף קארו",
+      "sourceShortAuthor": "מרן הבית יוסף",
+      "biographyId": "Q467148"
+    },
+    "רבנו משה בן מימון [הרמב\"ם]": {
+      "sourceKey": "בן מימון משה",
+      "sourceShortAuthor": "רבנו הרמב\"ם",
+      "biographyId": "Q127398"
+    }
+  },
+  "excluded": {
+    "רבי ישעיה פיק ברלין": {
+      "reason": "Source birth year conflicts with the currently released linked biography; keep existing display pending review.",
+      "sourceRecord": {
+        "fullName": "רבי ישעיה פיק ברלין זצ\"ל",
+        "years": "ה'תפ\"ה–ה'תקנ\"ט",
+        "sourceKey": "ברלין ישעיה פיק"
+      },
+      "existingBiographyId": "Q793576",
+      "existingBorn": {
+        "hebrew": "ה'תע\"ט",
+        "gregorian": "1719 (או: 1725)",
+        "place": "אייזנשטט"
+      },
+      "existingDied": {
+        "hebrew": "ח' באייר ה'תקנ\"ט (או: ה' באייר ה'תקנ\"ט)",
+        "gregorian": "1799",
+        "place": "ברסלוי"
+      }
+    },
+    "רבנו אברהם בן הרמב\"ם": {
+      "reason": "Source life years conflict with the currently released linked biography; keep existing display pending review.",
+      "sourceRecord": {
+        "fullName": "רבנו אברהם בן הרמב\"ם [החסיד] זצ\"ל",
+        "years": "ד'תתק\"מ–ד'תתק\"צ",
+        "sourceKey": "אברהם בן הרמבם"
+      },
+      "existingBiographyId": "Q2874503",
+      "existingBorn": {
+        "hebrew": "כ\"ח בסיוון ד'תתקמ\"ו",
+        "gregorian": "1186",
+        "place": "פוסטאט שבמצרים"
+      },
+      "existingDied": {
+        "hebrew": "י\"ח בכסלו ד'תתקצ\"ח",
+        "gregorian": "1237",
+        "place": "פוסטאט"
+      }
+    },
+    "רבנו יצחק אברבנאל": {
+      "reason": "Source life years conflict with the currently released linked biography; keep existing display pending review.",
+      "sourceRecord": {
+        "fullName": "רבנו יצחק אברבנאל זצ\"ל",
+        "years": "ה'ר\"ח–ה'רס\"ח",
+        "sourceKey": "אברבנאל יצחק"
+      },
+      "existingBiographyId": "Q319902",
+      "existingBorn": {
+        "hebrew": "ה'קצ\"ז",
+        "gregorian": "1437",
+        "place": "ליסבון"
+      },
+      "existingDied": {
+        "hebrew": "כ\"ט בתשרי ה'רס\"ט",
+        "gregorian": "1508",
+        "place": "ונציה"
+      }
+    },
+    "כולל ארץ חמדה של הרב שאול ישראלי": {
+      "reason": "The catalog author is an institution; the source attaches the named rabbi life years to it.",
+      "sourceRecord": {
+        "fullName": "כולל ארץ חמדה של הרב שאול ישראלי זצ\"ל",
+        "years": "ה'תרס\"ט–ה'תשנ\"ה",
+        "sourceKey": "ארץ חמדה ישראלי כולל שאול של"
+      },
+      "existingBiographyId": null,
+      "existingBorn": null,
+      "existingDied": null
+    },
+    "רבנו מנחם מנדל קלויזנר": {
+      "reason": "The source years equal the Maimonides record; this person/date pairing has not been independently established.",
+      "sourceRecord": {
+        "fullName": "רבנו מנחם מנדל קלויזנר זצ\"ל",
+        "years": "ד'תתצ\"ח–ד'תתקס\"ה",
+        "sourceKey": "מנדל מנחם קלויזנר"
+      },
+      "existingBiographyId": null,
+      "existingBorn": null,
+      "existingDied": null
+    },
+    "רבי צבי הירש מנדבורנא": {
+      "reason": "The single source year and the specific person behind this homonymous name are not sufficiently established.",
+      "sourceRecord": {
+        "fullName": "רבי צבי הירש מנדבורנא",
+        "years": "ה'תשל\"ז",
+        "sourceKey": "הירש מנדבורנא צבי"
+      },
+      "existingBiographyId": null,
+      "existingBorn": null,
+      "existingDied": null
+    },
+    "יוסף בן מתתיהו": {
+      "reason": "No display change: source full name equals catalog name and supplies no years.",
+      "sourceRecord": {
+        "fullName": "יוסף בן מתתיהו",
+        "years": "",
+        "sourceKey": "בן יוסף מתתיהו"
+      },
+      "existingBiographyId": null,
+      "existingBorn": null,
+      "existingDied": null
+    },
+    "יונתן בן עוזיאל": {
+      "reason": "No display change: source full name equals catalog name and supplies no years.",
+      "sourceRecord": {
+        "fullName": "יונתן בן עוזיאל",
+        "years": "",
+        "sourceKey": "בן יונתן עוזיאל"
+      },
+      "existingBiographyId": null,
+      "existingBorn": null,
+      "existingDied": null
+    }
+  }
+}
