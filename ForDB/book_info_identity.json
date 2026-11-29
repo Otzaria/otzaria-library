@@ -89959,6 +89959,20 @@
         "authorName": "רבי שלמה יהודה טבק"
       },
       "commit": "404d64fff67c10aedec55861d88d146c1781aa25"
+    },
+    {
+      "id": 6657,
+      "kind": "rename",
+      "old": {
+        "bookName": "מעשה נורא (מעשה ר יוסף דילה ריינה)",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "מעשה נורא (מעשה ר יוסף דילה ריינה)",
+        "authorName": "הרב יהודה ב\"ר מאיר"
+      },
+      "commit": null,
+      "changeSetId": "6b0c9d44a2f0c9ab8cec3287"
     }
   ]
 }
