@@ -22,6 +22,26 @@ class ContractTest(unittest.TestCase):
         rows = validate_book_info(source(HEADER, ['ספר', 'מחבר', 'ראשונים', '', '100', '200']))
         self.assertEqual(rows[0], HEADER)
 
+    def test_geonim_rows_keep_identity_years_and_optional_legacy_subgeneration(self):
+        for header, extension in ((HEADER, []), (EXTENDED_HEADER, EXTENDED)):
+            records = [
+                ['האמונות והדעות', 'רב סעדיה גאון', 'גאונים', '', '882', '942', *extension],
+                ['אגרת רב שרירא גאון', 'רב שרירא גאון', 'גאונים', 'גאונים', '', '', *extension],
+            ]
+            with self.subTest(columns=len(header)):
+                self.assertEqual(validate_book_info(source(header, *records)), [header, *records])
+
+    def test_existing_rishonim_geonim_subgeneration_remains_supported(self):
+        row = ['אגרת רב שרירא גאון', 'רב שרירא גאון', 'ראשונים', 'גאונים', '', '']
+        self.assertEqual(validate_book_info(source(HEADER, row)), [HEADER, row])
+
+    def test_geonim_does_not_accept_subgenerations_from_other_periods(self):
+        for subgeneration in ('אמוראים', 'ראשוני הראשונים', 'אחרוני האחרונים'):
+            with self.subTest(subgeneration=subgeneration), self.assertRaisesRegex(ValueError, 'incompatible'):
+                validate_book_info(source(HEADER, ['ספר', '', 'גאונים', subgeneration, '', '']))
+        with self.assertRaisesRegex(ValueError, 'unsupported generation'):
+            validate_book_info(source(HEADER, ['ספר', '', 'דור לא מוכר', '', '', '']))
+
     def test_eleven_columns_pass_with_shared_values_across_coauthors(self):
         rows = validate_book_info(source(EXTENDED_HEADER,
                                          ['ספר', 'א', 'ראשונים', '', '', '', *EXTENDED],
@@ -95,6 +115,15 @@ class WriterFormatTest(unittest.TestCase):
         self.assertEqual(rows, [EXTENDED_HEADER, ['חדש', 'ג', 'אחרונים', '', '', '', '', '', '', '', ''],
                                 existing, ['ספר', 'ב', 'ראשונים', '', '', '', *EXTENDED]])
         self.assertTrue(written.startswith((','.join(EXTENDED_HEADER) + '\n').encode('utf-8')))
+
+    def test_registration_accepts_geonim_without_rewriting_existing_rows(self):
+        existing = ['אגרת רב שרירא גאון', 'רב שרירא גאון', 'ראשונים', 'גאונים', '', '']
+        added = ['האמונות והדעות', 'רב סעדיה גאון', 'גאונים', '', '882', '942']
+        data = source(HEADER, existing)
+        written = self.plan(data, [added])
+        self.assertIn(encode_rows([existing]).encode('utf-8'), written)
+        self.assertEqual(validate_book_info(written), [HEADER, existing, added])
+        self.assertEqual(self.plan(written, [added]), written)
 
     def test_a_multiline_description_round_trips(self):
         data = source(EXTENDED_HEADER, ['ספר', 'א', '', '', '', '', *EXTENDED])
