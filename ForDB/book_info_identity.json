@@ -89959,6 +89959,19 @@
         "authorName": "רבי שלמה יהודה טבק"
       },
       "commit": "404d64fff67c10aedec55861d88d146c1781aa25"
+    },
+    {
+      "id": 6657,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהר״ם לובלין",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "שו״ת מהר״ם לובלין",
+        "authorName": ""
+      },
+      "commit": "5424a67fbfa5b83331b4031dc3a3d8ea2263b71e"
     }
   ]
 }
