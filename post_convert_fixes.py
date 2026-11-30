@@ -165,7 +165,7 @@ def books_root(source_dir: str) -> list[str]:
 
 
 def check(source_dir: str) -> list[str]:
-    """כל שורה בקובץ חייבת להיות כבר מוחלת בספר שלה במאגר. מחזיר רשימת בעיות."""
+    """מוודא שהתיקונים מוחלים; עותק נארז קודם לעותק יחיד בלא ממויין."""
     fixes = fixes_for_source(source_dir)
     paths: dict[str, list[str]] = {}
     for root in books_root(source_dir):
@@ -173,6 +173,17 @@ def check(source_dir: str) -> list[str]:
             for name in files:
                 if name.endswith(".txt"):
                     paths.setdefault(name[:-4], []).append(os.path.join(dirpath, name))
+    # A correction may intentionally target an unclassified source book. Do not
+    # add these roots to books_root(): many sources also keep older, unclassified
+    # copies of packaged books, and those must not make their targets ambiguous.
+    missing = fixes.keys() - paths.keys()
+    if missing:
+        for prefix in (source_dir, os.path.join(source_dir, "ערוך")):
+            root = os.path.join(prefix, "ספרים", "לא ממויין")
+            for dirpath, _, files in os.walk(root):
+                for name in files:
+                    if name.endswith(".txt") and name[:-4] in missing:
+                        paths.setdefault(name[:-4], []).append(os.path.join(dirpath, name))
     problems = []
     for book, items in fixes.items():
         found = paths.get(book, [])
