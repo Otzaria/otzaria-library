@@ -7,6 +7,8 @@ import re
 import sys
 from pathlib import Path
 
+from validate_author_display_details import validate_display_details
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -38,7 +40,7 @@ def read_catalog_names(root):
     return names
 
 
-def validate(root, bundle_path):
+def validate(root, bundle_path, display_source_path=None):
     path = root / "author_biographies.json"
     mapping = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     if type(mapping.get("version")) is not int or mapping["version"] != 1 or not isinstance(mapping.get("authors"), dict):
@@ -60,12 +62,18 @@ def validate(root, bundle_path):
             errors.append(f"Unknown biography ID for {name!r}: {entry_id!r}")
     if errors:
         raise ValueError("\n".join(errors))
+    if "displayDetails" in mapping:
+        if display_source_path is None:
+            raise ValueError("The pinned author display source archive is required")
+        config = json.loads((root / ".github/data/author_display_details_source.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        count = validate_display_details(mapping, valid_names, config, display_source_path.read_bytes())
+        print(f"Validated {count} exact author display records against {config['version']}")
     return len(mapping["authors"]), len(set(mapping["authors"].values())), bundle["release"]
 
 
 if __name__ == "__main__":
     try:
-        authors, entries, release = validate(ROOT, Path(sys.argv[1]))
+        authors, entries, release = validate(ROOT, Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else None)
     except (OSError, ValueError) as error:
         sys.exit(str(error))
     print(f"Validated {authors} names linked to {entries} entries in {release}")

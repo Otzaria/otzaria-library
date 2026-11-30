@@ -7,6 +7,9 @@ on:
       - ForDB/sefaria_author_changes.csv
       - metadata.json
       - .github/scripts/validate_author_biographies.py
+      - .github/scripts/validate_author_display_details.py
+      - .github/scripts/test_author_display_details.py
+      - .github/data/author_display_details_source.json
       - .github/workflows/validate-author-biographies.yml
   push:
     branches: [main]
@@ -29,9 +32,18 @@ jobs:
             /ForDB/sefaria_author_changes.csv
             /metadata.json
             /.github/scripts/validate_author_biographies.py
+            /.github/scripts/validate_author_display_details.py
+            /.github/scripts/test_author_display_details.py
+            /.github/data/author_display_details_source.json
+      - name: Validate author display identity safeguards
+        run: python3 -m unittest discover -s .github/scripts -p test_author_display_details.py
       - name: Validate against the released biographies bundle
         run: |
           curl -fsSL --retry 3 --max-time 90 \
             -o "$RUNNER_TEMP/biographies-app.json.gz" \
             https://github.com/Otzaria/toldot-gedolei-yisrael/releases/latest/download/biographies-app.json.gz
-          python3 .github/scripts/validate_author_biographies.py "$RUNNER_TEMP/biographies-app.json.gz"
+          curl -fsSL --retry 3 --max-time 90 \
+            -o "$RUNNER_TEMP/author-display-source.otzplugin" \
+            'https://otzaria.org/api/plugins/6ab6731d325e18d8b6fe3fb5@0.11.43/download'
+          python3 .github/scripts/validate_author_biographies.py \
+            "$RUNNER_TEMP/biographies-app.json.gz" "$RUNNER_TEMP/author-display-source.otzplugin"
