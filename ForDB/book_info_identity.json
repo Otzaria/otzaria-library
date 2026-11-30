@@ -89959,6 +89959,720 @@
         "authorName": "רבי שלמה יהודה טבק"
       },
       "commit": "404d64fff67c10aedec55861d88d146c1781aa25"
+    },
+    {
+      "id": 6657,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על בבא בתרא",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על בבא בתרא",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6658,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על בבא מציעא",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על בבא מציעא",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6659,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על ביצה",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על ביצה",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6660,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על ברכות",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על ברכות",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6661,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על גיטין",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על גיטין",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6662,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על חגיגה",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על חגיגה",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6663,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על חולין",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על חולין",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6664,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על יבמות",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על יבמות",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6665,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על יומא",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על יומא",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6666,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על מגילה",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על מגילה",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6667,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על מועד קטן",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על מועד קטן",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6668,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על מכות",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על מכות",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6669,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על נדה",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על נדה",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6670,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על נזיר",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על נזיר",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6671,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על סוטה",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על סוטה",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6672,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על סוכה",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על סוכה",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6673,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על סנהדרין",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על סנהדרין",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6674,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על עבודה זרה",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על עבודה זרה",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6675,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על עירובין",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על עירובין",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6676,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על פסחים",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על פסחים",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6677,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על קידושין",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על קידושין",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6678,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על ראש השנה",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על ראש השנה",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6679,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על שבועות",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על שבועות",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6680,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על שבת",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על שבת",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6681,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב\"ן על תענית",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על תענית",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6682,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי רמב״ן על כתובות",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב״ן על כתובות",
+        "authorName": "רמב״ן"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6683,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על בבא בתרא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על בבא בתרא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6684,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על בבא מציעא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על בבא מציעא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6685,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על בבא קמא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על בבא קמא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6686,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על ביצה",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על ביצה",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6687,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על גיטין",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על גיטין",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6688,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על חגיגה",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על חגיגה",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6689,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על יבמות",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על יבמות",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6690,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על יומא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על יומא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6691,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על כתובות",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על כתובות",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6692,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על מגילה מהדורא קמא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על מגילה מהדורא קמא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6693,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על מגילה מהדורא תנינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על מגילה מהדורא תנינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6694,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על מועד קטן",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על מועד קטן",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6695,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על נדה",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על נדה",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6696,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על נדרים",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על נדרים",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6697,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על נזיר",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על נזיר",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6698,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על סוכה",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על סוכה",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6699,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על עבודה זרה מהדורא קמא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על עבודה זרה מהדורא קמא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6700,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על עבודה זרה מהדורא תליתאה",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על עבודה זרה מהדורא תליתאה",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6701,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על עבודה זרה מהדורא תנינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על עבודה זרה מהדורא תנינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6702,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על עירובין מהדורא תנינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על עירובין מהדורא תנינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6703,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על פסחים",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על פסחים",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6704,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על קידושין",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על קידושין",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6705,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על ראש השנה",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על ראש השנה",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6706,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על שבת",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על שבת",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6707,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי\"ד על תענית",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על תענית",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "bddeab1ad13b187d090ae8c3"
     }
   ]
 }
