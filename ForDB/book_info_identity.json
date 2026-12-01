@@ -89972,6 +89972,34 @@
         "authorName": ""
       },
       "commit": "5424a67fbfa5b83331b4031dc3a3d8ea2263b71e"
+    },
+    {
+      "id": 6658,
+      "kind": "rename",
+      "old": {
+        "bookName": "מעשה נורא (מעשה ר יוסף דילה ריינה)",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "מעשה נורא (מעשה ר יוסף דילה ריינה)",
+        "authorName": "רבי יהודה מאיר"
+      },
+      "commit": null,
+      "changeSetId": "6b0c9d44a2f0c9ab8cec3287"
+    },
+    {
+      "id": 6659,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי חתם סופר על תלמוד ירושלמי בבא בתרא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "חידושי חתם סופר על תלמוד ירושלמי בבא בתרא",
+        "authorName": "רבי משה סופר"
+      },
+      "commit": null,
+      "changeSetId": "6b0c1ce2a3c9d3bb19817098"
     }
   ]
 }
