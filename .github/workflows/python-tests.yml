@@ -74,6 +74,7 @@ jobs:
             /MoreBooks/links/מאמר דבר תורה_links.json
             /test_pipeline_result_contract.py
             /test_post_convert_fixes.py
+            /OraytaToOtzaria/ספרים/לא ממויין/מקרא/נביאים/ירמיה.txt
             /test_saga_contract.py
             /test_sefaria_release_chain.py
             /test_source_lists_contract.py
