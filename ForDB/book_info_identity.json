@@ -90000,6 +90000,20 @@
       },
       "commit": null,
       "changeSetId": "6b0c1ce2a3c9d3bb19817098"
+    },
+    {
+      "id": 6660,
+      "kind": "rename",
+      "old": {
+        "bookName": "שמירת שבת כהלכתה - א",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "שמירת שבת כהלכתה - א",
+        "authorName": "הרב יהושע ישעיה נויבירט"
+      },
+      "commit": null,
+      "changeSetId": "6b0f0beab055102a709baddd"
     }
   ]
 }
