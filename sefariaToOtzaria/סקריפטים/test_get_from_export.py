@@ -155,3 +155,26 @@ class SectionTitlesTest(unittest.TestCase):
             text = write_json(folder / "merged.json", {"text": [["א"]]})
             out = Book("Other", "hebrew", text, schema).process_book()
         self.assertIn("<h2>פרק א</h2>\n", out)
+
+
+class BoldEntryHeadingsTest(unittest.TestCase):
+    def make(self, title):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            schema = write_json(folder / "Book.json", {
+                "title": title, "heTitle": "ספר הערוך",
+                "schema": {"title": title, "heTitle": "ספר הערוך", "nodes": [
+                    {"key": "Alef", "title": "Alef", "heTitle": "אות האל\"ף", "depth": 1, "heSectionNames": ["פסקה"]}]},
+            })
+            text = write_json(folder / "merged.json", {"text": {"Alef": [
+                "<b>אב</b> פירוש ראשון", "<b>אב</b> המשך הערך", "<b>אבד</b> פירוש", "שורה בלא הדגשה"]}})
+            return Book(title, "hebrew", text, schema).process_book()
+
+    def test_heading_per_bold_entry(self):
+        out = self.make("Sefer HeArukh")
+        self.assertEqual([x for x in out if x.startswith("<h3>")], ["<h3>אב</h3>\n", "<h3>אבד</h3>\n"])
+        self.assertIn("<b>אב</b> המשך הערך\n", out)
+
+    def test_other_books_unchanged(self):
+        out = self.make("Other Dictionary")
+        self.assertFalse([x for x in out if x.startswith("<h3>")])
