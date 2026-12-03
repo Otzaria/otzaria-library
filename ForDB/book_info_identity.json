@@ -90755,6 +90755,20 @@
       },
       "commit": null,
       "changeSetId": "bddeab1ad13b187d090ae8c3"
+    },
+    {
+      "id": 6714,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רי״ד על עירובין מהדורא תליתאה רביעאה",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תוספות הרי״ד על עירובין מהדורא תליתאה רביעאה",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "baf81a20e123be38cd7db69f"
     }
   ]
 }
