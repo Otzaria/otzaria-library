@@ -3,6 +3,10 @@ from pathlib import Path
 
 from .utils import has_value, read_json, to_daf, to_eng_daf, to_gematria
 
+# כותרות לפרקים שבספריא אין להם שם (רק "חלק א", "פרק ב"), לפי הנושאים שהמחבר מונה בהקדמתו.
+# המפתח: ה-ref של הצומת (שם הספר באנגלית, ולצומת משנה גם שמו), ובו נתיב הפרק ("1", "1:2").
+SECTION_TITLES = read_json(Path(__file__).with_name("section_titles.json"))
+
 # סימני ניקוד וטעמים בלבד; בלי מקף, פסק, סוף פסוק ונו"ן הפוכה, שהם פיסוק.
 NIKUD = r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]*"
 # המסכת הארוכה בבבלי (בבא בתרא) מסתיימת בדף קעו.
@@ -302,8 +306,9 @@ class Book:
                             else to_gematria(i)
                         )
                     if depth > 1 and section_names and section_names[-depth] not in skip_section_names:
+                        heading = SECTION_TITLES.get(ref, {}).get(":".join([*anchor_ref, str(i)]))
                         self.book_content.append(
-                            f"<h{min(level, 6)}>{section_names[-depth]} {letter}</h{min(level, 6)}>\n"
+                            f"<h{min(level, 6)}>{heading or f'{section_names[-depth]} {letter}'}</h{min(level, 6)}>\n"
                         )
                     elif section_names and section_names[-depth] not in skip_section_names and letter:
                         letter = f"({letter}) "

@@ -128,3 +128,30 @@ class SameTractateRefTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SectionTitlesTest(unittest.TestCase):
+    def test_named_sections_replace_generic_headings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            schema = write_json(folder / "Book.json", {
+                "title": "The Improvement of the Moral Qualities", "heTitle": "תקון מדות הנפש",
+                "schema": {"title": "The Improvement of the Moral Qualities", "heTitle": "תקון מדות הנפש",
+                           "depth": 3, "heSectionNames": ["חלק", "פרק", "פסקה"]},
+            })
+            text = write_json(folder / "merged.json", {"text": [[["א"], ["ב"]], [], [[], ["ג"]]]})
+            out = Book("The Improvement of the Moral Qualities", "hebrew", text, schema).process_book()
+        self.assertIn("<h2>חלק א — בחוש העין</h2>\n", out)
+        self.assertIn("<h3>פרק ב — במדת השפלות ולהורות ולהתנהג בה</h3>\n", out)
+        self.assertIn("<h3>פרק ב — במדת הדאגה ולדחות העצב</h3>\n", out)
+
+    def test_other_books_keep_generic_headings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            schema = write_json(folder / "Book.json", {
+                "title": "Other", "heTitle": "אחר",
+                "schema": {"title": "Other", "heTitle": "אחר", "depth": 2, "heSectionNames": ["פרק", "פסקה"]},
+            })
+            text = write_json(folder / "merged.json", {"text": [["א"]]})
+            out = Book("Other", "hebrew", text, schema).process_book()
+        self.assertIn("<h2>פרק א</h2>\n", out)
