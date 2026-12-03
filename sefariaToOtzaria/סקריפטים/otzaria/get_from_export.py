@@ -6,6 +6,9 @@ from .utils import has_value, read_json, to_daf, to_eng_daf, to_gematria
 # כותרות לפרקים שבספריא אין להם שם (רק "חלק א", "פרק ב"), לפי הנושאים שהמחבר מונה בהקדמתו.
 # המפתח: ה-ref של הצומת (שם הספר באנגלית, ולצומת משנה גם שמו), ובו נתיב הפרק ("1", "1:2").
 SECTION_TITLES = read_json(Path(__file__).with_name("section_titles.json"))
+# מילונים שכל ערך בהם פותח בהדגשה: כותרת משנה לכל ערך, כדי שיימצא ב"איתור" (המפתח: ה-ref של הצומת).
+BOLD_ENTRY_HEADINGS = {"Sefer HeArukh"}
+ENTRY_RE = re.compile(r"\s*<b>(.*?)</b>", re.S)
 
 # סימני ניקוד וטעמים בלבד; בלי מקף, פסק, סוף פסוק ונו"ן הפוכה, שהם פיסוק.
 NIKUD = r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]*"
@@ -111,6 +114,16 @@ class Book:
         if base_schema.get("categories", [])[:2] != ["Talmud", "Bavli"] or not tractate:
             return None
         return same_tractate_patterns(tractate)
+
+    def add_entry_heading(self, text: str, level: int) -> None:
+        """כותרת לכל ערך במילון, מן הערך המודגש שבראש השורה; ערך שנמשך בכמה שורות — כותרת אחת."""
+        m = ENTRY_RE.match(text)
+        if not m:
+            return
+        entry = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        if entry and entry != getattr(self, "_last_entry", None):
+            self.book_content.append(f"<h{min(level, 6)}>{entry}</h{min(level, 6)}>\n")
+            self._last_entry = entry
 
     def drop_same_tractate_name(self, text: str) -> str:
         return drop_same_tractate(text, self.same_tractate_ref)
@@ -288,6 +301,8 @@ class Book:
             anchor_ref_address = f"{ref} {":".join(anchor_ref)}"
             he_ref = f"{heb_title} {"&&&".join(heb_anchor_ref)}"
             if text.strip():
+                if self.schema.get("title") in BOLD_ENTRY_HEADINGS:
+                    self.add_entry_heading(text, level - 1)
                 self.book_content.append(f"{letter}{self.drop_same_tractate_name(text.strip()).replace("\n", "<br>")}" + "\n")
                 if anchor_ref_address == "Genesis 1:1":
                     print(f"{len(self.book_content)}")
