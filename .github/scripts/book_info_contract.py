@@ -10,10 +10,11 @@ HEADER = ['bookName', 'authorName', 'generationName', 'subGenerationName', 'star
 EXTENSION = ['topics', 'pubDate', 'pubPlace', 'description', 'proofread']
 EXTENDED_HEADER = HEADER + EXTENSION
 HEADERS = (HEADER, EXTENDED_HEADER)
-GENERATIONS = {'', 'תורה שבכתב', 'חז"ל', 'ראשונים', 'אחרונים', 'מחברי זמננו'}
+GENERATIONS = {'', 'תורה שבכתב', 'חז"ל', 'גאונים', 'ראשונים', 'אחרונים', 'מחברי זמננו'}
 SUBGENERATIONS = {
     '': set(), 'תורה שבכתב': set(),
     'חז"ל': {'תקופת המקרא', 'חז"ל', 'תנאים', 'אמוראים'},
+    'גאונים': {'גאונים'},
     'ראשונים': {'גאונים', 'ראשוני הראשונים', 'אחרוני הראשונים'},
     'אחרונים': {'ראשוני האחרונים', 'אחרוני האחרונים', 'ראשי הישיבות'},
     'מחברי זמננו': {'מחברי זמננו'},
