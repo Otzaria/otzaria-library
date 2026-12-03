@@ -91,32 +91,37 @@ jobs:
       - name: Validate config state and write manifests
         run: |
           python3 -m unittest -v test_manual_links_packaging.py
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          import manual_links_packaging as p
-
-          workspace = Path.cwd()
-          config = p.validate_config(p.load_json(workspace / p.CONFIG_NAME))
-          Path("files_manifest.json").write_bytes(p.canonical_bytes(p.manifest(workspace, config)))
-
-          dicta = {}
-          root = Path("DictaToOtzaria/לא ערוך/ספרים/אוצריא")
-          if root.is_dir():
-              for path in sorted(root.rglob("*"), key=lambda item: item.as_posix().encode("utf-8")):
-                  if path.is_file() and not path.is_symlink():
-                      dicta[path.as_posix()] = {"hash": p.sha256_file(path)}
-          Path("files_manifest_dicta.json").write_bytes(p.canonical_bytes(dicta))
-          PY
+          python3 .github/scripts/write_prepare_manifests.py
       - name: Commit all prepared source updates
         shell: bash
         run: |
           set -euo pipefail
           git config user.name github-actions[bot]
           git config user.email github-actions[bot]@users.noreply.github.com
-          git add -A
-          git diff --cached --quiet || git commit -m "עדכון מקורות הספרייה"
-          git push
+          # main moves while this job runs: the ForDB workflow advances
+          # fordb_latest_pointer.json after every ForDB push, and people push books.
+          # A rejected push is not a failure.  Rebuild the prepared state on the new
+          # main and push again.  Never rebase the generated commit: SourcesBooks.csv
+          # and the manifests describe the whole tree, so they are regenerated on the
+          # tree they land on.
+          max_pushes=5
+          for attempt in $(seq 1 "$max_pushes"); do
+            git add -A
+            git diff --cached --quiet || git commit -q -m "עדכון מקורות הספרייה"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            [ "$attempt" -lt "$max_pushes" ] || break
+            echo "::warning::push $attempt/$max_pushes rejected: main moved; rebuilding the prepared state on the new main"
+            sleep $((attempt * 20))
+            git fetch origin main
+            git reset -q --hard origin/main
+            git clean -fdq
+            python3 sync_and_merge_folders.py
+            python3 .github/scripts/write_prepare_manifests.py
+          done
+          echo "::error::main kept moving: no push succeeded in $max_pushes attempts"
+          exit 1
 
   package:
     needs: validate-inputs
@@ -179,6 +184,38 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12.10'
+      # The hosted image upgrades zstd on its own (ubuntu24/20261129 moved 1.5.7 to
+      # 1.6.0), and a saga pins an exact commit whose packaging_toolchain.json can
+      # no longer change.  Install the version that commit names instead of failing
+      # every rerun on drift.  verify_packaging_toolchain.py still checks the result.
+      - name: Install the zstd version the target commit pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          zstd_version() { "$1" --version | sed -nE 's/.* v([0-9.]+).*/\1/p'; }
+          want=$(jq -er .zstd packaging_toolchain.json)
+          have=$(zstd_version zstd)
+          if [ "$have" = "$want" ]; then
+            echo "zstd $have already matches the pin"
+            exit 0
+          fi
+          # sha256 of the upstream source tarball, checked against its .sha256 file.
+          case "$want" in
+            1.5.7) sha=eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3 ;;
+            1.6.0) sha=2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8 ;;
+            *) echo "::error::no source checksum for zstd $want: add it to this step"; exit 1 ;;
+          esac
+          echo "runner has zstd $have, the pin says $want: building $want"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o zstd.tar.gz \
+            "https://github.com/facebook/zstd/releases/download/v$want/zstd-$want.tar.gz"
+          echo "$sha  zstd.tar.gz" | sha256sum -c -
+          tar -xzf zstd.tar.gz
+          make -C "zstd-$want" -j"$(nproc)" zstd >/dev/null
+          sudo install -m 0755 "zstd-$want/programs/zstd" /usr/local/bin/zstd
+          sudo ln -sf zstd /usr/local/bin/unzstd
+          [ "$(command -v zstd)" = /usr/local/bin/zstd ]
+          [ "$(zstd_version zstd)" = "$want" ]
       - name: Validate and build reproducible archives
         run: |
           python3 -m unittest -v test_manual_links_packaging.py test_verify_packaging_toolchain.py

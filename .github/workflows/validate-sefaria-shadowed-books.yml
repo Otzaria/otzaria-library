@@ -36,9 +36,11 @@ on:
       - '.github/scripts/test_check_sefaria_shadowed_books.py'
       - '.github/scripts/validate_fordb_book_names.py'
       - '.github/workflows/validate-sefaria-shadowed-books.yml'
-  # כל ייצוא ספריא חדש נצרך כאן; זה הרגע הראשון שבו הוא יכול לכסות ספר.
+  # כל ייצוא ספריא חדש נצרך כאן. הפייפליין השבועי מסתיים מיד אחרי שהייצוא פורסם,
+  # לפני ש־Sync manual links נכשל על ספר מכוסה (new_source_ref_required): כך ההתנגשות
+  # מתגלה כבר אז, ולא רק אחרי שהסנכרון ניסה שלוש פעמים.
   workflow_run:
-    workflows: ["Sync manual links"]
+    workflows: ["Sync manual links", "Weekly Otzaria pipeline"]
     types: [completed]
   # release חדש של SeforimLibrary או שינוי ב-blacklists שם אינם מגיעים לכאן כאירוע.
   schedule:
