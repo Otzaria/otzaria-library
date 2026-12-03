@@ -1,0 +1,2250 @@
+[
+  {
+    "line_index_1": 4,
+    "line_index_2": 10,
+    "heRef_2": "עירובין ב., ח",
+    "ref_2": "Eruvin 2a:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 5,
+    "line_index_2": 11,
+    "heRef_2": "עירובין ב., ט",
+    "ref_2": "Eruvin 2a:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 6,
+    "line_index_2": 15,
+    "heRef_2": "עירובין ב., יג",
+    "ref_2": "Eruvin 2a:13",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 7,
+    "line_index_2": 5,
+    "heRef_2": "רש\"י על עירובין ב., א, ב",
+    "ref_2": "Rashi on Eruvin 2a:1:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 8,
+    "line_index_2": 7,
+    "heRef_2": "רש\"י על עירובין ב., ב, ב",
+    "ref_2": "Rashi on Eruvin 2a:2:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 9,
+    "line_index_2": 8,
+    "heRef_2": "רש\"י על עירובין ב., ג, א",
+    "ref_2": "Rashi on Eruvin 2a:3:1",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 10,
+    "line_index_2": 7,
+    "heRef_2": "תוספות על עירובין ב., יג, א",
+    "ref_2": "Tosafot on Eruvin 2a:13:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 11,
+    "line_index_2": 7,
+    "heRef_2": "תוספות על עירובין ב., יג, א",
+    "ref_2": "Tosafot on Eruvin 2a:13:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 13,
+    "line_index_2": 12,
+    "heRef_2": "תוספות על עירובין ב:, ז, א",
+    "ref_2": "Tosafot on Eruvin 2b:7:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 16,
+    "line_index_2": 24,
+    "heRef_2": "תוספות על עירובין ג:, יט, א",
+    "ref_2": "Tosafot on Eruvin 3b:19:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 17,
+    "line_index_2": 26,
+    "heRef_2": "תוספות על עירובין ג:, כב, א",
+    "ref_2": "Tosafot on Eruvin 3b:22:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 19,
+    "line_index_2": 106,
+    "heRef_2": "עירובין ד:, ו",
+    "ref_2": "Eruvin 4b:6",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 20,
+    "line_index_2": 109,
+    "heRef_2": "עירובין ד:, ט",
+    "ref_2": "Eruvin 4b:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 21,
+    "line_index_2": 114,
+    "heRef_2": "עירובין ד:, יד",
+    "ref_2": "Eruvin 4b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 22,
+    "line_index_2": 153,
+    "heRef_2": "רש\"י על עירובין ד:, כ, א",
+    "ref_2": "Rashi on Eruvin 4b:20:1",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 23,
+    "line_index_2": 36,
+    "heRef_2": "תוספות על עירובין ד:, כ, א",
+    "ref_2": "Tosafot on Eruvin 4b:20:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 25,
+    "line_index_2": 123,
+    "heRef_2": "עירובין ה., ב",
+    "ref_2": "Eruvin 5a:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 26,
+    "line_index_2": 123,
+    "heRef_2": "עירובין ה., ב",
+    "ref_2": "Eruvin 5a:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 27,
+    "line_index_2": 134,
+    "heRef_2": "עירובין ה., יג",
+    "ref_2": "Eruvin 5a:13",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 28,
+    "line_index_2": 172,
+    "heRef_2": "רש\"י על עירובין ה., י, א",
+    "ref_2": "Rashi on Eruvin 5a:10:1",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 29,
+    "line_index_2": 38,
+    "heRef_2": "תוספות על עירובין ה., ח, א",
+    "ref_2": "Tosafot on Eruvin 5a:8:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 30,
+    "line_index_2": 38,
+    "heRef_2": "תוספות על עירובין ה., ח, א",
+    "ref_2": "Tosafot on Eruvin 5a:8:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 31,
+    "line_index_2": 141,
+    "heRef_2": "עירובין ה:, ד",
+    "ref_2": "Eruvin 5b:4",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 32,
+    "line_index_2": 144,
+    "heRef_2": "עירובין ה:, ז",
+    "ref_2": "Eruvin 5b:7",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 34,
+    "line_index_2": 56,
+    "heRef_2": "תוספות על עירובין ו., ד, א",
+    "ref_2": "Tosafot on Eruvin 6a:4:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 35,
+    "line_index_2": 63,
+    "heRef_2": "תוספות על עירובין ו:, ב, א",
+    "ref_2": "Tosafot on Eruvin 6b:2:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 37,
+    "line_index_2": 252,
+    "heRef_2": "רש\"י על עירובין ז., טז, ב",
+    "ref_2": "Rashi on Eruvin 7a:16:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 38,
+    "line_index_2": 252,
+    "heRef_2": "רש\"י על עירובין ז., טז, ב",
+    "ref_2": "Rashi on Eruvin 7a:16:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 39,
+    "line_index_2": 70,
+    "heRef_2": "תוספות על עירובין ז., י, א",
+    "ref_2": "Tosafot on Eruvin 7a:10:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 41,
+    "line_index_2": 324,
+    "heRef_2": "רש\"י על עירובין ח:, טו, א",
+    "ref_2": "Rashi on Eruvin 8b:15:1",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 42,
+    "line_index_2": 83,
+    "heRef_2": "תוספות על עירובין ח:, טו, א",
+    "ref_2": "Tosafot on Eruvin 8b:15:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 43,
+    "line_index_2": 83,
+    "heRef_2": "תוספות על עירובין ח:, טו, א",
+    "ref_2": "Tosafot on Eruvin 8b:15:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 45,
+    "line_index_2": 247,
+    "heRef_2": "עירובין ט., ה",
+    "ref_2": "Eruvin 9a:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 46,
+    "line_index_2": 263,
+    "heRef_2": "עירובין ט:, ב",
+    "ref_2": "Eruvin 9b:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 47,
+    "line_index_2": 263,
+    "heRef_2": "עירובין ט:, ב",
+    "ref_2": "Eruvin 9b:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 49,
+    "line_index_2": 97,
+    "heRef_2": "תוספות על עירובין י:, א, א",
+    "ref_2": "Tosafot on Eruvin 10b:1:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 50,
+    "line_index_2": 100,
+    "heRef_2": "תוספות על עירובין י:, יב, א",
+    "ref_2": "Tosafot on Eruvin 10b:12:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 52,
+    "line_index_2": 103,
+    "heRef_2": "תוספות על עירובין יא., א, א",
+    "ref_2": "Tosafot on Eruvin 11a:1:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 53,
+    "line_index_2": 341,
+    "heRef_2": "עירובין יא:, ו",
+    "ref_2": "Eruvin 11b:6",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 55,
+    "line_index_2": 387,
+    "heRef_2": "עירובין יב., כג",
+    "ref_2": "Eruvin 12a:23",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 56,
+    "line_index_2": 405,
+    "heRef_2": "עירובין יב:, טז",
+    "ref_2": "Eruvin 12b:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 57,
+    "line_index_2": 405,
+    "heRef_2": "עירובין יב:, טז",
+    "ref_2": "Eruvin 12b:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 58,
+    "line_index_2": 405,
+    "heRef_2": "עירובין יב:, טז",
+    "ref_2": "Eruvin 12b:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 59,
+    "line_index_2": 405,
+    "heRef_2": "עירובין יב:, טז",
+    "ref_2": "Eruvin 12b:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 60,
+    "line_index_2": 524,
+    "heRef_2": "רש\"י על עירובין יב:, ט, ב",
+    "ref_2": "Rashi on Eruvin 12b:9:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 65,
+    "line_index_2": 465,
+    "heRef_2": "עירובין יד., טז",
+    "ref_2": "Eruvin 14a:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 68,
+    "line_index_2": 506,
+    "heRef_2": "עירובין טו., יב",
+    "ref_2": "Eruvin 15a:12",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 69,
+    "line_index_2": 514,
+    "heRef_2": "עירובין טו., כ",
+    "ref_2": "Eruvin 15a:20",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 70,
+    "line_index_2": 142,
+    "heRef_2": "תוספות על עירובין טו., ד, א",
+    "ref_2": "Tosafot on Eruvin 15a:4:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 71,
+    "line_index_2": 525,
+    "heRef_2": "עירובין טו:, י",
+    "ref_2": "Eruvin 15b:10",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 72,
+    "line_index_2": 525,
+    "heRef_2": "עירובין טו:, י",
+    "ref_2": "Eruvin 15b:10",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 73,
+    "line_index_2": 525,
+    "heRef_2": "עירובין טו:, י",
+    "ref_2": "Eruvin 15b:10",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 75,
+    "line_index_2": 163,
+    "heRef_2": "תוספות על עירובין יז., ז, א",
+    "ref_2": "Tosafot on Eruvin 17a:7:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 76,
+    "line_index_2": 163,
+    "heRef_2": "תוספות על עירובין יז., ז, א",
+    "ref_2": "Tosafot on Eruvin 17a:7:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 77,
+    "line_index_2": 621,
+    "heRef_2": "עירובין יז:, יא",
+    "ref_2": "Eruvin 17b:11",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 79,
+    "line_index_2": 810,
+    "heRef_2": "רש\"י על עירובין יח., ב, ה",
+    "ref_2": "Rashi on Eruvin 18a:2:5",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 81,
+    "line_index_2": 711,
+    "heRef_2": "עירובין יט:, ח",
+    "ref_2": "Eruvin 19b:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 83,
+    "line_index_2": 205,
+    "heRef_2": "תוספות על עירובין כ., יט, א",
+    "ref_2": "Tosafot on Eruvin 20a:19:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 84,
+    "line_index_2": 759,
+    "heRef_2": "עירובין כ:, ה",
+    "ref_2": "Eruvin 20b:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 85,
+    "line_index_2": 759,
+    "heRef_2": "עירובין כ:, ה",
+    "ref_2": "Eruvin 20b:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 87,
+    "line_index_2": 779,
+    "heRef_2": "עירובין כא., ב",
+    "ref_2": "Eruvin 21a:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 89,
+    "line_index_2": 880,
+    "heRef_2": "עירובין כג., ה",
+    "ref_2": "Eruvin 23a:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 90,
+    "line_index_2": 880,
+    "heRef_2": "עירובין כג., ה",
+    "ref_2": "Eruvin 23a:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 92,
+    "line_index_2": 1097,
+    "heRef_2": "רש\"י על עירובין כג:, טו, ב",
+    "ref_2": "Rashi on Eruvin 23b:15:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 93,
+    "line_index_2": 1097,
+    "heRef_2": "רש\"י על עירובין כג:, טו, ב",
+    "ref_2": "Rashi on Eruvin 23b:15:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 101,
+    "line_index_2": 974,
+    "heRef_2": "עירובין כה:, ה",
+    "ref_2": "Eruvin 25b:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 103,
+    "line_index_2": 1014,
+    "heRef_2": "עירובין כו:, יז",
+    "ref_2": "Eruvin 26b:17",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 104,
+    "line_index_2": 1016,
+    "heRef_2": "עירובין כו:, יט",
+    "ref_2": "Eruvin 26b:19",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 110,
+    "line_index_2": 305,
+    "heRef_2": "תוספות על עירובין כח., יג, א",
+    "ref_2": "Tosafot on Eruvin 28a:13:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 112,
+    "line_index_2": 1100,
+    "heRef_2": "עירובין כט., ז",
+    "ref_2": "Eruvin 29a:7",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 113,
+    "line_index_2": 1110,
+    "heRef_2": "עירובין כט., יז",
+    "ref_2": "Eruvin 29a:17",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 114,
+    "line_index_2": 318,
+    "heRef_2": "תוספות על עירובין כט., יח, א",
+    "ref_2": "Tosafot on Eruvin 29a:18:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 115,
+    "line_index_2": 1128,
+    "heRef_2": "עירובין כט:, טו",
+    "ref_2": "Eruvin 29b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 116,
+    "line_index_2": 1128,
+    "heRef_2": "עירובין כט:, טו",
+    "ref_2": "Eruvin 29b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 117,
+    "line_index_2": 1390,
+    "heRef_2": "רש\"י על עירובין כט:, ה, ד",
+    "ref_2": "Rashi on Eruvin 29b:5:4",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 119,
+    "line_index_2": 1137,
+    "heRef_2": "עירובין ל., ח",
+    "ref_2": "Eruvin 30a:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 120,
+    "line_index_2": 1141,
+    "heRef_2": "עירובין ל., יב",
+    "ref_2": "Eruvin 30a:12",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 121,
+    "line_index_2": 1141,
+    "heRef_2": "עירובין ל., יב",
+    "ref_2": "Eruvin 30a:12",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 122,
+    "line_index_2": 1141,
+    "heRef_2": "עירובין ל., יב",
+    "ref_2": "Eruvin 30a:12",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 123,
+    "line_index_2": 1141,
+    "heRef_2": "עירובין ל., יב",
+    "ref_2": "Eruvin 30a:12",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 125,
+    "line_index_2": 1182,
+    "heRef_2": "עירובין לא., יא",
+    "ref_2": "Eruvin 31a:11",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 127,
+    "line_index_2": 1198,
+    "heRef_2": "עירובין לא:, יד",
+    "ref_2": "Eruvin 31b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 128,
+    "line_index_2": 1198,
+    "heRef_2": "עירובין לא:, יד",
+    "ref_2": "Eruvin 31b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 129,
+    "line_index_2": 1198,
+    "heRef_2": "עירובין לא:, יד",
+    "ref_2": "Eruvin 31b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 130,
+    "line_index_2": 1198,
+    "heRef_2": "עירובין לא:, יד",
+    "ref_2": "Eruvin 31b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 131,
+    "line_index_2": 1198,
+    "heRef_2": "עירובין לא:, יד",
+    "ref_2": "Eruvin 31b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 132,
+    "line_index_2": 1198,
+    "heRef_2": "עירובין לא:, יד",
+    "ref_2": "Eruvin 31b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 133,
+    "line_index_2": 1198,
+    "heRef_2": "עירובין לא:, יד",
+    "ref_2": "Eruvin 31b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 134,
+    "line_index_2": 1198,
+    "heRef_2": "עירובין לא:, יד",
+    "ref_2": "Eruvin 31b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 135,
+    "line_index_2": 348,
+    "heRef_2": "תוספות על עירובין לא:, טו, א",
+    "ref_2": "Tosafot on Eruvin 31b:15:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 136,
+    "line_index_2": 348,
+    "heRef_2": "תוספות על עירובין לא:, טו, א",
+    "ref_2": "Tosafot on Eruvin 31b:15:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 137,
+    "line_index_2": 348,
+    "heRef_2": "תוספות על עירובין לא:, טו, א",
+    "ref_2": "Tosafot on Eruvin 31b:15:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 138,
+    "line_index_2": 350,
+    "heRef_2": "תוספות על עירובין לא:, יט, א",
+    "ref_2": "Tosafot on Eruvin 31b:19:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 144,
+    "line_index_2": 1250,
+    "heRef_2": "עירובין לג:, ח",
+    "ref_2": "Eruvin 33b:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 146,
+    "line_index_2": 1254,
+    "heRef_2": "עירובין לד., ב",
+    "ref_2": "Eruvin 34a:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 147,
+    "line_index_2": 1270,
+    "heRef_2": "עירובין לד:, י",
+    "ref_2": "Eruvin 34b:10",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 148,
+    "line_index_2": 1274,
+    "heRef_2": "עירובין לד:, יד",
+    "ref_2": "Eruvin 34b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 150,
+    "line_index_2": 1281,
+    "heRef_2": "עירובין לה., ב",
+    "ref_2": "Eruvin 35a:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 151,
+    "line_index_2": 1282,
+    "heRef_2": "עירובין לה., ג",
+    "ref_2": "Eruvin 35a:3",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 152,
+    "line_index_2": 1282,
+    "heRef_2": "עירובין לה., ג",
+    "ref_2": "Eruvin 35a:3",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 153,
+    "line_index_2": 1294,
+    "heRef_2": "עירובין לה., טו",
+    "ref_2": "Eruvin 35a:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 154,
+    "line_index_2": 387,
+    "heRef_2": "תוספות על עירובין לה., א, א",
+    "ref_2": "Tosafot on Eruvin 35a:1:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 155,
+    "line_index_2": 1308,
+    "heRef_2": "עירובין לה:, ח",
+    "ref_2": "Eruvin 35b:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 157,
+    "line_index_2": 1695,
+    "heRef_2": "רש\"י על עירובין לו., ח, א",
+    "ref_2": "Rashi on Eruvin 36a:8:1",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 158,
+    "line_index_2": 1695,
+    "heRef_2": "רש\"י על עירובין לו., ח, א",
+    "ref_2": "Rashi on Eruvin 36a:8:1",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 160,
+    "line_index_2": 1351,
+    "heRef_2": "עירובין לז., ד",
+    "ref_2": "Eruvin 37a:4",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 161,
+    "line_index_2": 1363,
+    "heRef_2": "עירובין לז:, ט",
+    "ref_2": "Eruvin 37b:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 162,
+    "line_index_2": 1363,
+    "heRef_2": "עירובין לז:, ט",
+    "ref_2": "Eruvin 37b:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 163,
+    "line_index_2": 1363,
+    "heRef_2": "עירובין לז:, ט",
+    "ref_2": "Eruvin 37b:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 164,
+    "line_index_2": 1363,
+    "heRef_2": "עירובין לז:, ט",
+    "ref_2": "Eruvin 37b:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 166,
+    "line_index_2": 431,
+    "heRef_2": "תוספות על עירובין לח., יג, א",
+    "ref_2": "Tosafot on Eruvin 38a:13:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 167,
+    "line_index_2": 432,
+    "heRef_2": "תוספות על עירובין לח., יג, ב",
+    "ref_2": "Tosafot on Eruvin 38a:13:2",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 168,
+    "line_index_2": 1408,
+    "heRef_2": "עירובין לח:, טז",
+    "ref_2": "Eruvin 38b:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 169,
+    "line_index_2": 1408,
+    "heRef_2": "עירובין לח:, טז",
+    "ref_2": "Eruvin 38b:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 170,
+    "line_index_2": 1412,
+    "heRef_2": "עירובין לח:, כ",
+    "ref_2": "Eruvin 38b:20",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 171,
+    "line_index_2": 1412,
+    "heRef_2": "עירובין לח:, כ",
+    "ref_2": "Eruvin 38b:20",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 173,
+    "line_index_2": 1423,
+    "heRef_2": "עירובין לט., ח",
+    "ref_2": "Eruvin 39a:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 174,
+    "line_index_2": 1423,
+    "heRef_2": "עירובין לט., ח",
+    "ref_2": "Eruvin 39a:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 175,
+    "line_index_2": 1423,
+    "heRef_2": "עירובין לט., ח",
+    "ref_2": "Eruvin 39a:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 176,
+    "line_index_2": 1423,
+    "heRef_2": "עירובין לט., ח",
+    "ref_2": "Eruvin 39a:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 177,
+    "line_index_2": 1423,
+    "heRef_2": "עירובין לט., ח",
+    "ref_2": "Eruvin 39a:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 178,
+    "line_index_2": 1426,
+    "heRef_2": "עירובין לט., יא",
+    "ref_2": "Eruvin 39a:11",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 179,
+    "line_index_2": 441,
+    "heRef_2": "תוספות על עירובין לט., יב, א",
+    "ref_2": "Tosafot on Eruvin 39a:12:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 181,
+    "line_index_2": 1433,
+    "heRef_2": "עירובין לט:, ד",
+    "ref_2": "Eruvin 39b:4",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 183,
+    "line_index_2": 1452,
+    "heRef_2": "עירובין מ., י",
+    "ref_2": "Eruvin 40a:10",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 185,
+    "line_index_2": 1476,
+    "heRef_2": "עירובין מ:, טז",
+    "ref_2": "Eruvin 40b:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 186,
+    "line_index_2": 1468,
+    "heRef_2": "עירובין מ:, ח",
+    "ref_2": "Eruvin 40b:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 188,
+    "line_index_2": 463,
+    "heRef_2": "תוספות על עירובין מא:, כח, א",
+    "ref_2": "Tosafot on Eruvin 41b:28:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 190,
+    "line_index_2": 482,
+    "heRef_2": "תוספות על עירובין מג:, א, א",
+    "ref_2": "Tosafot on Eruvin 43b:1:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 191,
+    "line_index_2": 484,
+    "heRef_2": "תוספות על עירובין מג:, ח, א",
+    "ref_2": "Tosafot on Eruvin 43b:8:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 192,
+    "line_index_2": 485,
+    "heRef_2": "תוספות על עירובין מג:, יא, א",
+    "ref_2": "Tosafot on Eruvin 43b:11:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 194,
+    "line_index_2": 1610,
+    "heRef_2": "עירובין מד., ח",
+    "ref_2": "Eruvin 44a:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 195,
+    "line_index_2": 1610,
+    "heRef_2": "עירובין מד., ח",
+    "ref_2": "Eruvin 44a:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 197,
+    "line_index_2": 497,
+    "heRef_2": "תוספות על עירובין מד:, יג, א",
+    "ref_2": "Tosafot on Eruvin 44b:13:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 203,
+    "line_index_2": 1683,
+    "heRef_2": "עירובין מה:, כ",
+    "ref_2": "Eruvin 45b:20",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 204,
+    "line_index_2": 503,
+    "heRef_2": "תוספות על עירובין מה:, טז, א",
+    "ref_2": "Tosafot on Eruvin 45b:16:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 205,
+    "line_index_2": 503,
+    "heRef_2": "תוספות על עירובין מה:, טז, א",
+    "ref_2": "Tosafot on Eruvin 45b:16:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 206,
+    "line_index_2": 503,
+    "heRef_2": "תוספות על עירובין מה:, טז, א",
+    "ref_2": "Tosafot on Eruvin 45b:16:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 208,
+    "line_index_2": 1695,
+    "heRef_2": "עירובין מו., ט",
+    "ref_2": "Eruvin 46a:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 209,
+    "line_index_2": 1695,
+    "heRef_2": "עירובין מו., ט",
+    "ref_2": "Eruvin 46a:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 210,
+    "line_index_2": 1695,
+    "heRef_2": "עירובין מו., ט",
+    "ref_2": "Eruvin 46a:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 211,
+    "line_index_2": 513,
+    "heRef_2": "תוספות על עירובין מו., יט, א",
+    "ref_2": "Tosafot on Eruvin 46a:19:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 212,
+    "line_index_2": 1709,
+    "heRef_2": "עירובין מו:, ב",
+    "ref_2": "Eruvin 46b:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 213,
+    "line_index_2": 515,
+    "heRef_2": "תוספות על עירובין מו:, ב, א",
+    "ref_2": "Tosafot on Eruvin 46b:2:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 215,
+    "line_index_2": 1754,
+    "heRef_2": "עירובין מז:, ג",
+    "ref_2": "Eruvin 47b:3",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 216,
+    "line_index_2": 1759,
+    "heRef_2": "עירובין מז:, ח",
+    "ref_2": "Eruvin 47b:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 217,
+    "line_index_2": 1759,
+    "heRef_2": "עירובין מז:, ח",
+    "ref_2": "Eruvin 47b:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 218,
+    "line_index_2": 1759,
+    "heRef_2": "עירובין מז:, ח",
+    "ref_2": "Eruvin 47b:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 219,
+    "line_index_2": 1767,
+    "heRef_2": "עירובין מז:, טז",
+    "ref_2": "Eruvin 47b:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 220,
+    "line_index_2": 524,
+    "heRef_2": "תוספות על עירובין מז:, יז, א",
+    "ref_2": "Tosafot on Eruvin 47b:17:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 223,
+    "line_index_2": 1791,
+    "heRef_2": "עירובין מח., כב",
+    "ref_2": "Eruvin 48a:22",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 224,
+    "line_index_2": 1792,
+    "heRef_2": "עירובין מח., כג",
+    "ref_2": "Eruvin 48a:23",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 226,
+    "line_index_2": 1803,
+    "heRef_2": "עירובין מח:, ח",
+    "ref_2": "Eruvin 48b:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 228,
+    "line_index_2": 1833,
+    "heRef_2": "עירובין מט:, ב",
+    "ref_2": "Eruvin 49b:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 230,
+    "line_index_2": 1872,
+    "heRef_2": "עירובין נ:, י",
+    "ref_2": "Eruvin 50b:10",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 231,
+    "line_index_2": 1872,
+    "heRef_2": "עירובין נ:, י",
+    "ref_2": "Eruvin 50b:10",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 236,
+    "line_index_2": 1947,
+    "heRef_2": "עירובין נב:, טז",
+    "ref_2": "Eruvin 52b:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 238,
+    "line_index_2": 1950,
+    "heRef_2": "עירובין נג., ב",
+    "ref_2": "Eruvin 53a:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 239,
+    "line_index_2": 1950,
+    "heRef_2": "עירובין נג., ב",
+    "ref_2": "Eruvin 53a:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 241,
+    "line_index_2": 2001,
+    "heRef_2": "עירובין נד., ב",
+    "ref_2": "Eruvin 54a:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 243,
+    "line_index_2": 580,
+    "heRef_2": "תוספות על עירובין נה., י, ב",
+    "ref_2": "Tosafot on Eruvin 55a:10:2",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 244,
+    "line_index_2": 2082,
+    "heRef_2": "עירובין נה:, טו",
+    "ref_2": "Eruvin 55b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 245,
+    "line_index_2": 2082,
+    "heRef_2": "עירובין נה:, טו",
+    "ref_2": "Eruvin 55b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 247,
+    "line_index_2": 2150,
+    "heRef_2": "עירובין נז:, טו",
+    "ref_2": "Eruvin 57b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 249,
+    "line_index_2": 2820,
+    "heRef_2": "רש\"י על עירובין נח., טו, ב",
+    "ref_2": "Rashi on Eruvin 58a:15:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 250,
+    "line_index_2": 2820,
+    "heRef_2": "רש\"י על עירובין נח., טו, ב",
+    "ref_2": "Rashi on Eruvin 58a:15:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 252,
+    "line_index_2": 2181,
+    "heRef_2": "עירובין נח:, יב",
+    "ref_2": "Eruvin 58b:12",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 254,
+    "line_index_2": 2203,
+    "heRef_2": "עירובין נט:, ח",
+    "ref_2": "Eruvin 59b:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 255,
+    "line_index_2": 2204,
+    "heRef_2": "עירובין נט:, ט",
+    "ref_2": "Eruvin 59b:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 257,
+    "line_index_2": 2229,
+    "heRef_2": "עירובין ס., יח",
+    "ref_2": "Eruvin 60a:18",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 258,
+    "line_index_2": 2229,
+    "heRef_2": "עירובין ס., יח",
+    "ref_2": "Eruvin 60a:18",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 259,
+    "line_index_2": 2230,
+    "heRef_2": "עירובין ס., יט",
+    "ref_2": "Eruvin 60a:19",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 261,
+    "line_index_2": 2280,
+    "heRef_2": "עירובין סא:, יא",
+    "ref_2": "Eruvin 61b:11",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 262,
+    "line_index_2": 2280,
+    "heRef_2": "עירובין סא:, יא",
+    "ref_2": "Eruvin 61b:11",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 264,
+    "line_index_2": 2287,
+    "heRef_2": "עירובין סב., ג",
+    "ref_2": "Eruvin 62a:3",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 265,
+    "line_index_2": 2294,
+    "heRef_2": "עירובין סב., י",
+    "ref_2": "Eruvin 62a:10",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 266,
+    "line_index_2": 2294,
+    "heRef_2": "עירובין סב., י",
+    "ref_2": "Eruvin 62a:10",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 267,
+    "line_index_2": 2294,
+    "heRef_2": "עירובין סב., י",
+    "ref_2": "Eruvin 62a:10",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 269,
+    "line_index_2": 664,
+    "heRef_2": "תוספות על עירובין סג:, ו, א",
+    "ref_2": "Tosafot on Eruvin 63b:6:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 270,
+    "line_index_2": 666,
+    "heRef_2": "תוספות על עירובין סג:, יב, א",
+    "ref_2": "Tosafot on Eruvin 63b:12:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 271,
+    "line_index_2": 666,
+    "heRef_2": "תוספות על עירובין סג:, יב, א",
+    "ref_2": "Tosafot on Eruvin 63b:12:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 273,
+    "line_index_2": 2364,
+    "heRef_2": "עירובין סד., ז",
+    "ref_2": "Eruvin 64a:7",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 274,
+    "line_index_2": 2365,
+    "heRef_2": "עירובין סד., ח",
+    "ref_2": "Eruvin 64a:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 275,
+    "line_index_2": 668,
+    "heRef_2": "תוספות על עירובין סד., א, א",
+    "ref_2": "Tosafot on Eruvin 64a:1:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 276,
+    "line_index_2": 668,
+    "heRef_2": "תוספות על עירובין סד., א, א",
+    "ref_2": "Tosafot on Eruvin 64a:1:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 277,
+    "line_index_2": 668,
+    "heRef_2": "תוספות על עירובין סד., א, א",
+    "ref_2": "Tosafot on Eruvin 64a:1:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 278,
+    "line_index_2": 668,
+    "heRef_2": "תוספות על עירובין סד., א, א",
+    "ref_2": "Tosafot on Eruvin 64a:1:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 279,
+    "line_index_2": 668,
+    "heRef_2": "תוספות על עירובין סד., א, א",
+    "ref_2": "Tosafot on Eruvin 64a:1:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 281,
+    "line_index_2": 690,
+    "heRef_2": "תוספות על עירובין סו., א, א",
+    "ref_2": "Tosafot on Eruvin 66a:1:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 283,
+    "line_index_2": 2457,
+    "heRef_2": "עירובין סו:, יא",
+    "ref_2": "Eruvin 66b:11",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 285,
+    "line_index_2": 2529,
+    "heRef_2": "עירובין סח:, טו",
+    "ref_2": "Eruvin 68b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 286,
+    "line_index_2": 2529,
+    "heRef_2": "עירובין סח:, טו",
+    "ref_2": "Eruvin 68b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 287,
+    "line_index_2": 2529,
+    "heRef_2": "עירובין סח:, טו",
+    "ref_2": "Eruvin 68b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 288,
+    "line_index_2": 2529,
+    "heRef_2": "עירובין סח:, טו",
+    "ref_2": "Eruvin 68b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 289,
+    "line_index_2": 2529,
+    "heRef_2": "עירובין סח:, טו",
+    "ref_2": "Eruvin 68b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 291,
+    "line_index_2": 2618,
+    "heRef_2": "עירובין עא., טו",
+    "ref_2": "Eruvin 71a:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 292,
+    "line_index_2": 2618,
+    "heRef_2": "עירובין עא., טו",
+    "ref_2": "Eruvin 71a:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 293,
+    "line_index_2": 2618,
+    "heRef_2": "עירובין עא., טו",
+    "ref_2": "Eruvin 71a:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 294,
+    "line_index_2": 2618,
+    "heRef_2": "עירובין עא., טו",
+    "ref_2": "Eruvin 71a:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 295,
+    "line_index_2": 2620,
+    "heRef_2": "עירובין עא., יז",
+    "ref_2": "Eruvin 71a:17",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 296,
+    "line_index_2": 2635,
+    "heRef_2": "עירובין עא:, יא",
+    "ref_2": "Eruvin 71b:11",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 297,
+    "line_index_2": 2635,
+    "heRef_2": "עירובין עא:, יא",
+    "ref_2": "Eruvin 71b:11",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 299,
+    "line_index_2": 2642,
+    "heRef_2": "עירובין עב., ה",
+    "ref_2": "Eruvin 72a:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 301,
+    "line_index_2": 2765,
+    "heRef_2": "עירובין עו., ז",
+    "ref_2": "Eruvin 76a:7",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 302,
+    "line_index_2": 2767,
+    "heRef_2": "עירובין עו., ט",
+    "ref_2": "Eruvin 76a:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 303,
+    "line_index_2": 2769,
+    "heRef_2": "עירובין עו., יא",
+    "ref_2": "Eruvin 76a:11",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 305,
+    "line_index_2": 2790,
+    "heRef_2": "עירובין עו:, יד",
+    "ref_2": "Eruvin 76b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 306,
+    "line_index_2": 2790,
+    "heRef_2": "עירובין עו:, יד",
+    "ref_2": "Eruvin 76b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 308,
+    "line_index_2": 2950,
+    "heRef_2": "עירובין פא., א",
+    "ref_2": "Eruvin 81a:1",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 313,
+    "line_index_2": 3247,
+    "heRef_2": "עירובין פט., ד",
+    "ref_2": "Eruvin 89a:4",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 314,
+    "line_index_2": 939,
+    "heRef_2": "תוספות על עירובין פט., יד, א",
+    "ref_2": "Tosafot on Eruvin 89a:14:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 315,
+    "line_index_2": 948,
+    "heRef_2": "תוספות על עירובין צ., ח, א",
+    "ref_2": "Tosafot on Eruvin 90a:8:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 316,
+    "line_index_2": 948,
+    "heRef_2": "תוספות על עירובין צ., ח, א",
+    "ref_2": "Tosafot on Eruvin 90a:8:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 318,
+    "line_index_2": 4366,
+    "heRef_2": "רש\"י על עירובין צב., י, ב",
+    "ref_2": "Rashi on Eruvin 92a:10:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 320,
+    "line_index_2": 3370,
+    "heRef_2": "עירובין צג:, א",
+    "ref_2": "Eruvin 93b:1",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 321,
+    "line_index_2": 4442,
+    "heRef_2": "רש\"י על עירובין צג:, יג, ב",
+    "ref_2": "Rashi on Eruvin 93b:13:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 323,
+    "line_index_2": 993,
+    "heRef_2": "תוספות על עירובין צד., כד, א",
+    "ref_2": "Tosafot on Eruvin 94a:24:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 324,
+    "line_index_2": 995,
+    "heRef_2": "תוספות על עירובין צד., כד, ג",
+    "ref_2": "Tosafot on Eruvin 94a:24:3",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 326,
+    "line_index_2": 1005,
+    "heRef_2": "תוספות על עירובין צה., כב, א",
+    "ref_2": "Tosafot on Eruvin 95a:22:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 328,
+    "line_index_2": 3467,
+    "heRef_2": "עירובין צה:, טז",
+    "ref_2": "Eruvin 95b:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 329,
+    "line_index_2": 4518,
+    "heRef_2": "רש\"י על עירובין צה:, ח, א",
+    "ref_2": "Rashi on Eruvin 95b:8:1",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 331,
+    "line_index_2": 1009,
+    "heRef_2": "תוספות על עירובין צה:, ד, א",
+    "ref_2": "Tosafot on Eruvin 95b:4:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 335,
+    "line_index_2": 3479,
+    "heRef_2": "עירובין צו., ה",
+    "ref_2": "Eruvin 96a:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 336,
+    "line_index_2": 3479,
+    "heRef_2": "עירובין צו., ה",
+    "ref_2": "Eruvin 96a:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 337,
+    "line_index_2": 3479,
+    "heRef_2": "עירובין צו., ה",
+    "ref_2": "Eruvin 96a:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 338,
+    "line_index_2": 3479,
+    "heRef_2": "עירובין צו., ה",
+    "ref_2": "Eruvin 96a:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 339,
+    "line_index_2": 4553,
+    "heRef_2": "רש\"י על עירובין צו., יג, ב",
+    "ref_2": "Rashi on Eruvin 96a:13:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 340,
+    "line_index_2": 4553,
+    "heRef_2": "רש\"י על עירובין צו., יג, ב",
+    "ref_2": "Rashi on Eruvin 96a:13:2",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 341,
+    "line_index_2": 1016,
+    "heRef_2": "תוספות על עירובין צו., ו, ב",
+    "ref_2": "Tosafot on Eruvin 96a:6:2",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 342,
+    "line_index_2": 1016,
+    "heRef_2": "תוספות על עירובין צו., ו, ב",
+    "ref_2": "Tosafot on Eruvin 96a:6:2",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 343,
+    "line_index_2": 1022,
+    "heRef_2": "תוספות על עירובין צו:, ה, א",
+    "ref_2": "Tosafot on Eruvin 96b:5:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 344,
+    "line_index_2": 1022,
+    "heRef_2": "תוספות על עירובין צו:, ה, א",
+    "ref_2": "Tosafot on Eruvin 96b:5:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 345,
+    "line_index_2": 1022,
+    "heRef_2": "תוספות על עירובין צו:, ה, א",
+    "ref_2": "Tosafot on Eruvin 96b:5:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 346,
+    "line_index_2": 1024,
+    "heRef_2": "תוספות על עירובין צו:, ט, א",
+    "ref_2": "Tosafot on Eruvin 96b:9:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 347,
+    "line_index_2": 1024,
+    "heRef_2": "תוספות על עירובין צו:, ט, א",
+    "ref_2": "Tosafot on Eruvin 96b:9:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 349,
+    "line_index_2": 3508,
+    "heRef_2": "עירובין צז., ב",
+    "ref_2": "Eruvin 97a:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 350,
+    "line_index_2": 3508,
+    "heRef_2": "עירובין צז., ב",
+    "ref_2": "Eruvin 97a:2",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 351,
+    "line_index_2": 3511,
+    "heRef_2": "עירובין צז., ה",
+    "ref_2": "Eruvin 97a:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 352,
+    "line_index_2": 3511,
+    "heRef_2": "עירובין צז., ה",
+    "ref_2": "Eruvin 97a:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 353,
+    "line_index_2": 1028,
+    "heRef_2": "תוספות על עירובין צז., ד, א",
+    "ref_2": "Tosafot on Eruvin 97a:4:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 354,
+    "line_index_2": 1028,
+    "heRef_2": "תוספות על עירובין צז., ד, א",
+    "ref_2": "Tosafot on Eruvin 97a:4:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 355,
+    "line_index_2": 3525,
+    "heRef_2": "עירובין צז:, א",
+    "ref_2": "Eruvin 97b:1",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 356,
+    "line_index_2": 3539,
+    "heRef_2": "עירובין צז:, טו",
+    "ref_2": "Eruvin 97b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 357,
+    "line_index_2": 3532,
+    "heRef_2": "עירובין צז:, ח",
+    "ref_2": "Eruvin 97b:8",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 358,
+    "line_index_2": 3542,
+    "heRef_2": "עירובין צז:, יח",
+    "ref_2": "Eruvin 97b:18",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 359,
+    "line_index_2": 1034,
+    "heRef_2": "תוספות על עירובין צז:, א, א",
+    "ref_2": "Tosafot on Eruvin 97b:1:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 361,
+    "line_index_2": 1039,
+    "heRef_2": "תוספות על עירובין צח., ד, א",
+    "ref_2": "Tosafot on Eruvin 98a:4:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 362,
+    "line_index_2": 1039,
+    "heRef_2": "תוספות על עירובין צח., ד, א",
+    "ref_2": "Tosafot on Eruvin 98a:4:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 363,
+    "line_index_2": 1039,
+    "heRef_2": "תוספות על עירובין צח., ד, א",
+    "ref_2": "Tosafot on Eruvin 98a:4:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 364,
+    "line_index_2": 3570,
+    "heRef_2": "עירובין צח:, ו",
+    "ref_2": "Eruvin 98b:6",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 365,
+    "line_index_2": 3570,
+    "heRef_2": "עירובין צח:, ו",
+    "ref_2": "Eruvin 98b:6",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 367,
+    "line_index_2": 3599,
+    "heRef_2": "עירובין צט., יח",
+    "ref_2": "Eruvin 99a:18",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 368,
+    "line_index_2": 4679,
+    "heRef_2": "רש\"י על עירובין צט., יא, ד",
+    "ref_2": "Rashi on Eruvin 99a:11:4",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 369,
+    "line_index_2": 3609,
+    "heRef_2": "עירובין צט:, ה",
+    "ref_2": "Eruvin 99b:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 370,
+    "line_index_2": 4724,
+    "heRef_2": "רש\"י על עירובין צט:, כג, א",
+    "ref_2": "Rashi on Eruvin 99b:23:1",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 372,
+    "line_index_2": 3644,
+    "heRef_2": "עירובין ק., טז",
+    "ref_2": "Eruvin 100a:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 373,
+    "line_index_2": 3644,
+    "heRef_2": "עירובין ק., טז",
+    "ref_2": "Eruvin 100a:16",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 374,
+    "line_index_2": 3682,
+    "heRef_2": "עירובין ק:, ל",
+    "ref_2": "Eruvin 100b:30",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 376,
+    "line_index_2": 3706,
+    "heRef_2": "עירובין קא:, ז",
+    "ref_2": "Eruvin 101b:7",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 378,
+    "line_index_2": 3719,
+    "heRef_2": "עירובין קב., ד",
+    "ref_2": "Eruvin 102a:4",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 379,
+    "line_index_2": 3741,
+    "heRef_2": "עירובין קב:, ה",
+    "ref_2": "Eruvin 102b:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 380,
+    "line_index_2": 3741,
+    "heRef_2": "עירובין קב:, ה",
+    "ref_2": "Eruvin 102b:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 381,
+    "line_index_2": 3741,
+    "heRef_2": "עירובין קב:, ה",
+    "ref_2": "Eruvin 102b:5",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 382,
+    "line_index_2": 3750,
+    "heRef_2": "עירובין קב:, יד",
+    "ref_2": "Eruvin 102b:14",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 383,
+    "line_index_2": 3751,
+    "heRef_2": "עירובין קב:, טו",
+    "ref_2": "Eruvin 102b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 384,
+    "line_index_2": 3751,
+    "heRef_2": "עירובין קב:, טו",
+    "ref_2": "Eruvin 102b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 385,
+    "line_index_2": 4924,
+    "heRef_2": "רש\"י על עירובין קב:, יג, א",
+    "ref_2": "Rashi on Eruvin 102b:13:1",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 387,
+    "line_index_2": 3782,
+    "heRef_2": "עירובין קג:, ג",
+    "ref_2": "Eruvin 103b:3",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 388,
+    "line_index_2": 3792,
+    "heRef_2": "עירובין קג:, יג",
+    "ref_2": "Eruvin 103b:13",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 389,
+    "line_index_2": 3792,
+    "heRef_2": "עירובין קג:, יג",
+    "ref_2": "Eruvin 103b:13",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 390,
+    "line_index_2": 3792,
+    "heRef_2": "עירובין קג:, יג",
+    "ref_2": "Eruvin 103b:13",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 391,
+    "line_index_2": 3792,
+    "heRef_2": "עירובין קג:, יג",
+    "ref_2": "Eruvin 103b:13",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 392,
+    "line_index_2": 4978,
+    "heRef_2": "רש\"י על עירובין קג:, ח, א",
+    "ref_2": "Rashi on Eruvin 103b:8:1",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 393,
+    "line_index_2": 4978,
+    "heRef_2": "רש\"י על עירובין קג:, ח, א",
+    "ref_2": "Rashi on Eruvin 103b:8:1",
+    "path_2": "רש\"י על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 395,
+    "line_index_2": 3808,
+    "heRef_2": "עירובין קד., יא",
+    "ref_2": "Eruvin 104a:11",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 397,
+    "line_index_2": 1101,
+    "heRef_2": "תוספות על עירובין קד., ג, א",
+    "ref_2": "Tosafot on Eruvin 104a:3:1",
+    "path_2": "תוספות על עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 398,
+    "line_index_2": 3830,
+    "heRef_2": "עירובין קד:, ו",
+    "ref_2": "Eruvin 104b:6",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 399,
+    "line_index_2": 3833,
+    "heRef_2": "עירובין קד:, ט",
+    "ref_2": "Eruvin 104b:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 400,
+    "line_index_2": 3833,
+    "heRef_2": "עירובין קד:, ט",
+    "ref_2": "Eruvin 104b:9",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 401,
+    "line_index_2": 3839,
+    "heRef_2": "עירובין קד:, טו",
+    "ref_2": "Eruvin 104b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 402,
+    "line_index_2": 3839,
+    "heRef_2": "עירובין קד:, טו",
+    "ref_2": "Eruvin 104b:15",
+    "path_2": "עירובין.txt",
+    "Conection Type": "source"
+  }
+]
