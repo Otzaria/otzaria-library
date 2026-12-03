@@ -90014,6 +90014,20 @@
       },
       "commit": null,
       "changeSetId": "6b0f0beab055102a709baddd"
+    },
+    {
+      "id": 6661,
+      "kind": "rename",
+      "old": {
+        "bookName": "שמירת שבת כהלכתה - מפתחות",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "שמירת שבת כהלכתה - מפתחות",
+        "authorName": "הרב יהושע ישעיה נויבירט"
+      },
+      "commit": null,
+      "changeSetId": "6b0f0c02b055102a709bae1e"
     }
   ]
 }
