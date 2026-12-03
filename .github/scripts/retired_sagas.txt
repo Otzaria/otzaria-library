@@ -24,3 +24,9 @@
 # books). Fixed in cc019429a, but the bounded recovery budget was already spent;
 # the next cycle supersedes this lineage.
 39843446809
+# 2026-12-03 export 2026-12-03_17-18-47136540548-1: the root succeeded on attempt 4
+# but its Otzaria child 47176274251 failed on release toolchain drift (the runner
+# image moved zstd 1.5.7 -> 1.6.0). The saga is pinned to commit 336e64cc6, whose
+# packaging_toolchain.json still says 1.5.7, so no rerun can pass; the pin was
+# raised to 1.6.0 on main (ff0d9898c) and a fresh weekly pipeline replaces this cycle.
+47144695383
