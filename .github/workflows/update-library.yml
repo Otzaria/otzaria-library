@@ -47,11 +47,16 @@ jobs:
           CORRELATION: ${{ inputs.correlation_id }}
           SAGA_RUN_ID: ${{ inputs.saga_run_id }}
           SAGA_RUN_ATTEMPT: ${{ inputs.saga_run_attempt }}
+          WORKFLOW_REF: ${{ github.ref }}
         shell: bash
         run: |
           set -euo pipefail
           case "$MODE" in
             prepare_only)
+              [[ "$WORKFLOW_REF" == refs/heads/main ]] || {
+                echo "::error::prepare_only must be dispatched from main"
+                exit 2
+              }
               [[ -z "$EXPECTED" ]]
               [[ -z "$SAGA_RUN_ID" && -z "$SAGA_RUN_ATTEMPT" ]]
               [[ -z "$CORRELATION" || "$CORRELATION" =~ ^weekly:[1-9][0-9]*:[1-9][0-9]*:prepare$ ]]
@@ -81,6 +86,7 @@ jobs:
       - name: Checkout main with LFS
         uses: actions/checkout@v5
         with:
+          ref: main
           lfs: true
           token: ${{ secrets.PIPELINE_TOKEN || github.token }}
       - uses: actions/setup-python@v6
@@ -96,31 +102,66 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          [[ "$(git symbolic-ref --quiet --short HEAD)" == main ]] || {
+            echo "::error::refusing to publish a checkout other than main"
+            exit 2
+          }
           git config user.name github-actions[bot]
           git config user.email github-actions[bot]@users.noreply.github.com
           # main moves while this job runs: the ForDB workflow advances
           # fordb_latest_pointer.json after every ForDB push, and people push books.
-          # A rejected push is not a failure.  Rebuild the prepared state on the new
-          # main and push again.  Never rebase the generated commit: SourcesBooks.csv
+          # Rebuild only when main actually advances. A transport failure retries
+          # the same commit; an explicit server rejection cannot heal by rebuilding.
+          # Never rebase the generated commit: SourcesBooks.csv
           # and the manifests describe the whole tree, so they are regenerated on the
           # tree they land on.
           max_pushes=5
-          for attempt in $(seq 1 "$max_pushes"); do
+          prepared_base=$(git rev-parse HEAD)
+          push_log=$(mktemp "$RUNNER_TEMP/prepare-push.XXXXXX")
+          trap 'rm -f "$push_log"' EXIT
+          commit_prepared_state() {
             git add -A
             git diff --cached --quiet || git commit -q -m "עדכון מקורות הספרייה"
-            if git push origin HEAD:main; then
+          }
+          commit_prepared_state
+          for attempt in $(seq 1 "$max_pushes"); do
+            if LC_ALL=C git push --porcelain origin HEAD:refs/heads/main >"$push_log" 2>&1; then
+              cat "$push_log"
+              exit 0
+            fi
+            cat "$push_log" >&2
+            # A ref can also move after the server advertised it. Git reports that
+            # race as "remote rejected / failed to update ref", not "rejected".
+            if LC_ALL=C grep -Eq '\[remote rejected\]|Authentication failed|Permission .*denied|Write access to repository not granted|HTTP (401|403)|requested URL returned error: (401|403)|could not read Username' "$push_log" &&
+                ! LC_ALL=C grep -Eq 'failed to update ref|cannot lock ref' "$push_log"; then
+              echo "::error::push rejected by the server or credentials; not rebuilding or retrying"
+              exit 1
+            fi
+            git fetch origin refs/heads/main:refs/remotes/origin/main
+            remote_head=$(git rev-parse refs/remotes/origin/main)
+            if [ "$remote_head" = "$(git rev-parse HEAD)" ]; then
+              echo "push was accepted despite the missing acknowledgement"
               exit 0
             fi
             [ "$attempt" -lt "$max_pushes" ] || break
-            echo "::warning::push $attempt/$max_pushes rejected: main moved; rebuilding the prepared state on the new main"
-            sleep $((attempt * 20))
-            git fetch origin main
-            git reset -q --hard origin/main
+            if [ "$remote_head" = "$prepared_base" ]; then
+              echo "::warning::push $attempt/$max_pushes failed while main stayed unchanged; retrying the same prepared commit"
+              sleep $((attempt * 5))
+              continue
+            fi
+            git merge-base --is-ancestor "$prepared_base" "$remote_head" || {
+              echo "::error::main history diverged; refusing to discard the prepared base"
+              exit 1
+            }
+            echo "::warning::push $attempt/$max_pushes raced with main; rebuilding on $remote_head"
+            git reset -q --hard "$remote_head"
             git clean -fdq
+            prepared_base=$remote_head
             python3 sync_and_merge_folders.py
             python3 .github/scripts/write_prepare_manifests.py
+            commit_prepared_state
           done
-          echo "::error::main kept moving: no push succeeded in $max_pushes attempts"
+          echo "::error::no push could be confirmed after $max_pushes attempts; see the push errors above"
           exit 1
 
   package:
@@ -194,27 +235,34 @@ jobs:
           set -euo pipefail
           zstd_version() { "$1" --version | sed -nE 's/.* v([0-9.]+).*/\1/p'; }
           want=$(jq -er .zstd packaging_toolchain.json)
-          have=$(zstd_version zstd)
+          have=$(zstd_version zstd 2>/dev/null || true)
           if [ "$have" = "$want" ]; then
             echo "zstd $have already matches the pin"
             exit 0
           fi
-          # sha256 of the upstream source tarball, checked against its .sha256 file.
+          # SHA-256 of the upstream source tarball (verified against its release).
           case "$want" in
             1.5.7) sha=eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3 ;;
             1.6.0) sha=2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8 ;;
             *) echo "::error::no source checksum for zstd $want: add it to this step"; exit 1 ;;
           esac
           echo "runner has zstd $have, the pin says $want: building $want"
-          cd "$RUNNER_TEMP"
-          curl -fsSL --retry 3 -o zstd.tar.gz \
+          build_dir=$(mktemp -d "$RUNNER_TEMP/zstd-build.XXXXXX")
+          trap 'rm -rf "$build_dir"' EXIT
+          cd "$build_dir"
+          curl -fsSL --retry 3 --connect-timeout 30 --max-time 300 -o zstd.tar.gz \
             "https://github.com/facebook/zstd/releases/download/v$want/zstd-$want.tar.gz"
           echo "$sha  zstd.tar.gz" | sha256sum -c -
           tar -xzf zstd.tar.gz
           make -C "zstd-$want" -j"$(nproc)" zstd >/dev/null
-          sudo install -m 0755 "zstd-$want/programs/zstd" /usr/local/bin/zstd
-          sudo ln -sf zstd /usr/local/bin/unzstd
-          [ "$(command -v zstd)" = /usr/local/bin/zstd ]
+          bin="$RUNNER_TEMP/otzaria-zstd-$want/bin"
+          mkdir -p "$bin"
+          install -m 0755 "zstd-$want/programs/zstd" "$bin/zstd"
+          ln -sf zstd "$bin/unzstd"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          hash -r
+          [ "$(command -v zstd)" = "$bin/zstd" ]
           [ "$(zstd_version zstd)" = "$want" ]
       - name: Validate and build reproducible archives
         run: |

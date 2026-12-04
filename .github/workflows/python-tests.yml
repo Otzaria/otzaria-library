@@ -151,4 +151,6 @@ jobs:
             test_reconcile_sagas \
             test_release_consumers \
             test_saga_continue_workflow \
-            test_weekly_pipeline
+            test_weekly_pipeline \
+            test_update_library \
+            test_install_pinned_zstd

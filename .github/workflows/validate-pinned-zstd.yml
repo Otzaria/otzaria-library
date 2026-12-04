@@ -1,0 +1,50 @@
+name: Validate pinned zstd builds
+
+# Source builds need a real Linux compiler and upstream downloads. Run only when
+# the installer or its tests change; normal Python suites remain fully offline.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/update-library.yml'
+      - '.github/workflows/validate-pinned-zstd.yml'
+      - '.github/scripts/test_install_pinned_zstd.py'
+      - '.github/scripts/test_update_library.py'
+      - 'packaging_toolchain.json'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-library.yml'
+      - '.github/workflows/validate-pinned-zstd.yml'
+      - '.github/scripts/test_install_pinned_zstd.py'
+      - '.github/scripts/test_update_library.py'
+      - 'packaging_toolchain.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-pinned-zstd-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and verify zstd ${{ matrix.zstd }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        zstd: ['1.5.7', '1.6.0']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          filter: blob:none
+          sparse-checkout: .github
+          lfs: false
+          persist-credentials: false
+      - name: Build the pin through the production workflow step
+        working-directory: .github/scripts
+        env:
+          ZSTD_BUILD_VERSION: ${{ matrix.zstd }}
+        run: python3 -m unittest -v test_install_pinned_zstd.ZstdBuildSmokeTest
