@@ -4,6 +4,8 @@ import tempfile
 import unittest
 import os
 import json
+import time
+import saga_reconcile_state as observation_state
 
 
 SCRIPT = Path(__file__).with_name("reconcile_sagas.sh")
@@ -41,9 +43,6 @@ NEEDS_LF_RULE = unittest.skipIf(
 SETTINGS = (
     "export SAGA_SINCE=2026-08-01T00:00:00Z\n"
     "export SAGA_FIND_CHILD_ATTEMPTS=1\n"
-    # A fixed alert cutoff: the GNU `date -d` default is neither portable nor
-    # deterministic.  Runs that concluded before it are past the window.
-    "export SAGA_ALERT_CUTOFF=2026-09-18T00:00:00Z\n"
     "export SAGA_RELAUNCH_CUTOFF=2026-09-18T00:00:00Z\n"
 )
 
@@ -180,7 +179,6 @@ class ReconcileSagasContractTest(unittest.TestCase):
             env["PATH"] = str(bindir) + os.pathsep + env["PATH"]
             env["SAGA_SINCE"] = "2026-08-01T00:00:00Z"
             env["SAGA_RETIRED_FILE"] = str(retired)
-            env["SAGA_ALERT_CUTOFF"] = "2026-09-18T00:00:00Z"
             env["SAGA_RELAUNCH_CUTOFF"] = "2026-09-18T00:00:00Z"
             result = subprocess.run(
                 ["bash", str(SCRIPT)], capture_output=True, env=env, cwd=tmp
@@ -443,7 +441,7 @@ class ReconcileSagasContractTest(unittest.TestCase):
         self.assertIn("return 1", helper)
         rerun = source.split("rerun_failed_child() {", 1)[1].split("\n}\n", 1)[0]
         self.assertIn('report_stuck "$label $rid exhausted the bounded', rerun)
-        self.assertIn('echo "::error::$SAGA_REF: continuation $rid exhausted', source)
+        self.assertIn('report_stuck "continuation $rid exhausted', source)
         self.assertNotIn('echo "::warning::$label $rid exhausted', source)
         self.assertNotIn('echo "::warning::continuation $rid exhausted', source)
 
@@ -488,26 +486,14 @@ class ReconcileSagasContractTest(unittest.TestCase):
             "printf 'STATUS=%s QUIETED=%s\\n' \"$?\" \"$QUIETED\"",
         )
 
-    def test_an_exhausted_state_goes_quiet_after_the_alert_window(self):
-        """2026-09-18: a Seforim child that burned its budget at 23:50Z kept the
-        scheduled tick red about eight times a day, re-announcing a state the first
-        tick had already reported and no tick could change.  Past the window it is
-        still named -- as a warning and in the tail count -- but fails nothing."""
+    def test_an_old_unobserved_failure_still_alerts(self):
         result = self.exhausted_child("2026-09-17T23:50:21Z")
         out = result.stdout + result.stderr
-        self.assertIn("STATUS=0 QUIETED=1", result.stdout, result.stderr)
-        self.assertIn(
-            "::warning::saga=35282394990 "
-            "(https://github.com/Otzaria/otzaria-library/actions/runs/35282394990): "
-            "Seforim child 35284011355 exhausted the bounded 2-attempt recovery budget "
-            "at 2026-09-17T23:50:21Z; still awaiting operator recovery",
-            result.stdout,
-        )
-        self.assertNotIn("::error::", out)
-        # Quiet is not a licence to retry: the budget is still spent.
+        self.assertIn("STATUS=1 QUIETED=0", result.stdout, out)
+        self.assertIn("::error::saga=35282394990", out)
         self.assertNotIn("RERAN", out)
 
-    def test_an_exhausted_state_inside_the_window_still_fails_the_tick(self):
+    def test_a_recent_unobserved_failure_still_alerts(self):
         """The first ticks after the budget runs out are the announcement."""
         result = self.exhausted_child("2026-09-18T06:00:00Z")
         out = result.stdout + result.stderr
@@ -524,8 +510,7 @@ class ReconcileSagasContractTest(unittest.TestCase):
                 self.assertIn("::error::saga=35282394990", result.stdout)
 
     def test_an_exhausted_continuation_goes_quiet_as_reported_not_failed(self):
-        """Same window for a continuation, returned as 2 -- reported, nothing
-        delivered -- so the caller neither counts a failure nor logs a recovery."""
+        """Only an actually announced state may be quieted on the next observation."""
         result = run_functions(
             continuation_stub(
                 "77\\tcompleted\\tfailure\\t2\\t2026-09-17T23:50:21Z",
@@ -534,23 +519,22 @@ class ReconcileSagasContractTest(unittest.TestCase):
             "SAGA_ATTEMPT_STARTED_AT=2026-09-17T23:30:00Z; "
             "SAGA_REF=$(saga_ref 35282394990); "
             "ensure_continuation seforim-published corr 35282394990 1 99; "
+            "ensure_continuation seforim-published corr 35282394990 1 99; "
             "printf 'STATUS=%s QUIETED=%s\\n' \"$?\" \"$QUIETED\"",
         )
         out = result.stdout + result.stderr
         self.assertIn("STATUS=2 QUIETED=1", result.stdout, result.stderr)
         self.assertIn("::warning::saga=35282394990", result.stdout)
-        self.assertNotIn("::error::", out)
+        self.assertEqual(out.count("::error::"), 1, out)
         self.assertNotIn("RERAN", out)
         self.assertNotIn("DISPATCHED", out)
 
-    def test_the_alert_window_outlasts_the_tick_gap(self):
-        """GitHub delivers the schedule about eight times a day, median gap ~3 h.
-        A window shorter than the widest gap could let a state go quiet before a
-        single tick had failed for it."""
+    def test_alerts_do_not_infer_observation_from_a_previous_tick(self):
         source = SCRIPT.read_text(encoding="utf-8")
-        self.assertIn("ALERT_WINDOW_HOURS=${SAGA_ALERT_WINDOW_HOURS:-12}", source)
-        self.assertIn("SAGA_ALERT_WINDOW_HOURS must be a positive integer", source)
-        self.assertIn("SAGA_ALERT_CUTOFF must be an RFC3339 UTC instant", source)
+        self.assertNotIn("PREVIOUS_TICK", source)
+        self.assertNotIn("past_alert_window", source)
+        self.assertIn("observation seen-alert", source)
+        self.assertIn("observation record-alert", source)
 
     def test_a_continuation_is_identified_by_correlation_and_root_attempt(self):
         """Narrowing by the reconciler's own checkout cut on an axis with no
@@ -765,6 +749,7 @@ class ReconcileSagasContractTest(unittest.TestCase):
 # dispatch) are only recorded on stderr; any read without a fixture fails loudly.
 FIXTURE_GH = r"""
 gh() {
+  [ -z "${FX_CALLS:-}" ] || printf '%s\n' "$*" >> "$FX_CALLS"
   if [ "$1" = run ] && [ "$2" = view ]; then cat "${FX_LOG:-/dev/null}"; return 0; fi
   if [ "$1" = run ] && [ "$2" = rerun ]; then echo "RERAN $*" >&2; return 0; fi
   if [ "$1" = workflow ]; then echo "DISPATCHED $*" >&2; return 0; fi
@@ -788,6 +773,9 @@ gh() {
   esac
   [ -n "$f" ] && [ -f "$f" ] || { echo "unexpected gh call: $*" >&2; return 99; }
   jq -r "$filter" "$f"
+  if [[ "$path" = *relink.yml/runs* ]] && [[ " $* " = *" --paginate "* ]] && [ -n "${FX_RELINK_NEXT:-}" ]; then
+    jq -r "$filter" "$FX_RELINK_NEXT"
+  fi
 }
 """
 
@@ -817,7 +805,7 @@ class SmarterRecoveryTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.env = {}
+        self.env = {"SAGA_RECONCILE_STATE_FILE": str(Path(self.tmp.name) / "observations.json")}
 
     def fixture(self, name, content):
         path = Path(self.tmp.name) / name
@@ -827,7 +815,7 @@ class SmarterRecoveryTest(unittest.TestCase):
 
     def run_snippet(self, snippet):
         exports = "".join(f"export {k}='{v}'\n" for k, v in self.env.items())
-        result = run_functions(FIXTURE_GH, exports + "SAGA_REF=$(saga_ref 47197456927)\n" + snippet)
+        result = run_functions(exports + FIXTURE_GH, "SAGA_REF=$(saga_ref 47197456927)\n" + snippet)
         return result, result.stdout + result.stderr
 
     # classify_failure -------------------------------------------------------
@@ -853,6 +841,55 @@ class SmarterRecoveryTest(unittest.TestCase):
     def test_no_log_is_unknown_never_deterministic(self):
         self.assertEqual(self.classify(""), "unknown\t\n")
 
+    def test_unrecognised_errors_keep_the_fallback_retry(self):
+        out = self.classify("##[error]Process completed with exit code 1.\n")
+        self.assertEqual(out, "unknown\t\n")
+
+    def test_curl_and_python_transport_errors_are_transient(self):
+        for error in (
+            "curl: (28) Operation timed out after 300000 milliseconds",
+            "curl: (6) Could not resolve host: github.com",
+            "curl: (22) The requested URL returned error: 503",
+            "TimeoutError: timed out",
+        ):
+            with self.subTest(error=error):
+                Path(self.env["SAGA_RECONCILE_STATE_FILE"]).unlink(missing_ok=True)
+                out = self.classify(error + "\n##[error]Process completed with exit code 1.\n")
+                self.assertTrue(out.startswith("transient\t"), out)
+
+    def test_http_client_errors_are_not_blindly_treated_as_transient(self):
+        out = self.classify("curl: (22) The requested URL returned error: 404\n"
+                            "##[error]Process completed with exit code 22.\n")
+        self.assertEqual(out, "unknown\t\n")
+
+    def test_positive_determinism_wins_over_an_incidental_transport_message(self):
+        out = self.classify(TLS_LOG + COLLISION_LOG)
+        self.assertTrue(out.startswith("deterministic\t"), out)
+
+    def test_a_known_failure_is_read_once_across_separate_ticks(self):
+        calls = Path(self.fixture("calls", ""))
+        first = self.classify(COLLISION_LOG)
+        # A second cold shell uses the saved verdict even if logs disappear.
+        second = self.classify("")
+        self.assertEqual(first, second)
+        self.assertEqual(calls.read_text().count("run view "), 1)
+        # A new attempt must be classified independently.
+        result, out = self.run_snippet("classify_failure Otzaria/SeforimLibrary 47563770338 2\n")
+        self.assertEqual(result.stdout, "unknown\t\n", out)
+        self.assertEqual(calls.read_text().count("run view "), 2)
+
+    def test_unknown_failures_are_not_cached(self):
+        self.assertEqual(self.classify(""), "unknown\t\n")
+        self.assertTrue(self.classify(TLS_LOG).startswith("transient\t"))
+
+    def test_losing_or_corrupting_cache_repeats_the_alert(self):
+        for content in ("not json", '{"schema_version":true}', '{"schema_version":1,"failures":[]}'):
+            with self.subTest(content=content):
+                Path(self.env["SAGA_RECONCILE_STATE_FILE"]).write_text(content)
+                result, out = self.rerun(COLLISION_LOG, 1, "2026-09-17T23:00:00Z")
+                self.assertIn("STATUS=1 QUIETED=0", result.stdout, out)
+                self.assertIn("::error::", out)
+
     def test_a_lost_runner_reported_only_in_annotations_is_transient(self):
         out = self.classify(
             "",
@@ -873,10 +910,11 @@ class SmarterRecoveryTest(unittest.TestCase):
             "printf 'STATUS=%s QUIETED=%s\\n' \"$?\" \"$QUIETED\"\n"
         )
 
-    def test_a_transport_failure_reruns_only_the_failed_jobs(self):
+    def test_a_transport_failure_reruns_the_result_producer_too(self):
         result, out = self.rerun(TLS_LOG, 1, "2026-09-18T06:00:00Z")
         self.assertIn("STATUS=0", result.stdout, out)
-        self.assertIn("RERAN run rerun 47563770338 -R Otzaria/SeforimLibrary --failed", out)
+        self.assertIn("RERAN run rerun 47563770338 -R Otzaria/SeforimLibrary\n", out)
+        self.assertNotIn("--failed", out)
         self.assertNotIn("::error::", out)
 
     def test_a_transport_failure_has_a_bounded_budget(self):
@@ -890,18 +928,23 @@ class SmarterRecoveryTest(unittest.TestCase):
         self.assertIn("::error::saga=47197456927", out)
         self.assertIn("failed deterministically", out)
         self.assertNotIn("RERAN", out)
-        # Concluded before the previous tick started: already announced.
-        result, out = self.rerun(COLLISION_LOG, 1, "2026-09-17T23:00:00Z")
+        # Same exact state, now recorded by the previous observation.
+        result, out = self.rerun(COLLISION_LOG, 1, "2026-09-18T06:00:00Z")
         self.assertIn("STATUS=0 QUIETED=1", result.stdout, out)
         self.assertIn("::warning::saga=47197456927", out)
         self.assertNotIn("::error::", out)
         self.assertNotIn("RERAN", out)
 
-    def test_the_alert_cutoff_is_the_previous_tick(self):
-        source = SCRIPT.read_text(encoding="utf-8")
-        self.assertIn('"repos/$REPO/actions/workflows/reconcile-sagas.yml/runs" -f status=completed', source)
-        self.assertIn("select((.id|tostring) != env.SELF)", source)
-        self.assertIn("ALERT_CUTOFF=$PREVIOUS_TICK", source)
+    def test_a_new_failed_attempt_alerts_again(self):
+        self.rerun(COLLISION_LOG, 1, "2026-09-17T23:00:00Z")
+        result, out = self.rerun(COLLISION_LOG, 2, "2026-09-18T06:00:00Z")
+        self.assertIn("STATUS=1 QUIETED=0", result.stdout, out)
+
+    def test_fallback_reruns_the_result_producer_too(self):
+        result, out = self.rerun("##[error]Something unfamiliar happened\n", 1, "2026-09-17T23:00:00Z")
+        self.assertIn("STATUS=0", result.stdout, out)
+        self.assertIn("RERAN run rerun 47563770338 -R Otzaria/SeforimLibrary\n", out)
+        self.assertNotIn("--failed", out)
 
     # find_seforim_child -----------------------------------------------------
 
@@ -950,6 +993,57 @@ class SmarterRecoveryTest(unittest.TestCase):
         self.assertNotIn("RERAN", out)
         self.assertNotIn("DISPATCHED", out)
 
+    def test_a_failed_operator_recovery_is_announced_even_for_an_old_parent(self):
+        rows = self.children(("47", "completed", "failure", FAILED_HEAD))
+        self.recoveries((902, "relink-recovery request=r parent=47:1", "in_progress", None))
+        _, out = self.run_snippet(rows + "handle_failed_seforim_child 47 77 corr 47197456927 1\n")
+        self.assertNotIn("::error::", out)
+        self.recoveries((902, "relink-recovery request=r parent=47:1", "completed", "failure"))
+        self.fixture("run", {"head_sha": FAILED_HEAD, "run_attempt": 1, "updated_at": "2026-09-17T23:00:00Z"})
+        self.fixture("ref", {"object": {"sha": FAILED_HEAD}})
+        self.fixture("log", COLLISION_LOG)
+        self.fixture("jobs", {"jobs": []})
+        result, out = self.run_snippet(rows + "if handle_failed_seforim_child 47 77 corr 47197456927 1; then status=0; else status=$?; fi\n"
+                                      "printf 'STATUS=%s QUIETED=%s\\n' \"$status\" \"$QUIETED\"\n")
+        self.assertIn("STATUS=1 QUIETED=0", result.stdout, out)
+        self.assertIn("::error::", out)
+        self.assertNotIn("RERAN", out)
+
+    def test_a_failed_recovery_after_a_previous_parent_alert_alerts_again(self):
+        rows = self.children(("47", "completed", "failure", FAILED_HEAD))
+        self.fixture("run", {"head_sha": FAILED_HEAD, "run_attempt": 1, "updated_at": "2026-09-17T23:00:00Z"})
+        self.fixture("ref", {"object": {"sha": FAILED_HEAD}})
+        self.fixture("log", COLLISION_LOG)
+        self.fixture("jobs", {"jobs": []})
+        self.recoveries()
+        command = rows + "if handle_failed_seforim_child 47 77 corr 47197456927 1; then status=0; else status=$?; fi\n" \
+                  "printf 'STATUS=%s\\n' \"$status\"\n"
+        first, out = self.run_snippet(command)
+        self.assertIn("STATUS=1", first.stdout, out)
+        second, out = self.run_snippet(command)
+        self.assertIn("STATUS=0", second.stdout, out)
+        self.recoveries((902, "relink-recovery request=r parent=47:1", "in_progress", None))
+        self.run_snippet(command)
+        self.recoveries((902, "relink-recovery request=r parent=47:1", "completed", "failure"))
+        third, out = self.run_snippet(command)
+        self.assertIn("STATUS=1", third.stdout, out)
+
+    def test_a_broken_recovery_listing_never_means_no_recovery(self):
+        rows = self.children(("47", "completed", "failure", FAILED_HEAD))
+        self.env["FX_RELINK"] = str(Path(self.tmp.name) / "unreadable")
+        result, out = self.run_snippet(rows + "handle_failed_seforim_child 47 77 corr 47197456927 1\n"
+                                      "printf 'STATUS=%s\\n' \"$?\"\n")
+        self.assertIn("STATUS=1", result.stdout, out)
+        self.assertNotIn("RERAN", out)
+        self.assertNotIn("DISPATCHED", out)
+
+    def test_recovery_discovery_reads_later_pages_and_sorts_by_run_id(self):
+        self.recoveries((10, "relink-recovery request=r parent=47:1", "completed", "success"))
+        self.fixture("relink_next", {"workflow_runs": [
+            {"id": 20, "display_title": "relink-recovery request=r parent=47:1", "status": "in_progress", "conclusion": None}]})
+        result, out = self.run_snippet("relink_recoveries 47\n")
+        self.assertEqual(result.stdout, "20\tin_progress\t-\t1\n10\tcompleted\tsuccess\t1\n", out)
+
     def relaunch(self, committed="2026-09-17T12:00:00Z", files=(".github/workflows/m.yml", "README.md"),
                  s1_created="2026-09-16T00:00:00Z", extra_row=None):
         rows = [("47", "completed", "failure", FAILED_HEAD), ("46", "completed", "failure", FAILED_HEAD)]
@@ -962,7 +1056,7 @@ class SmarterRecoveryTest(unittest.TestCase):
         self.fixture("commit", {"commit": {"committer": {"date": committed}}})
         self.fixture("s1", {"workflow_runs": [{
             "id": 5, "display_title": "saga-continue stage=otzaria-published correlation=corr",
-            "created_at": s1_created, "updated_at": s1_created, "status": "completed", "conclusion": "success"}]})
+            "created_at": s1_created, "updated_at": s1_created, "status": "completed", "conclusion": "success", "run_attempt": 1}]})
         self.recoveries(
             (904, "relink-recovery request=r parent=12:1", "completed", "success"),
             (902, "relink-recovery request=r parent=47:2", "completed", "success"),
@@ -1002,6 +1096,38 @@ class SmarterRecoveryTest(unittest.TestCase):
         self.assertIn("already requested (5)", out)
         self.assertNotIn("DISPATCHED", out)
 
+    def test_relaunch_ignores_continuations_from_a_superseded_root_attempt(self):
+        self.relaunch(s1_created="2026-09-17T11:00:00Z")
+        rows = self.children(("47", "completed", "failure", FAILED_HEAD))
+        result, out = self.run_snippet(rows + "SAGA_ATTEMPT_STARTED_AT=2026-09-17T12:00:00Z\n"
+                                      "relaunch_seforim_child 47 77 corr 47197456927 3\n")
+        self.assertEqual(result.returncode, 0, out)
+        self.assertIn("DISPATCHED", out)
+        self.assertIn("-f saga_run_attempt=3", out)
+
+    def test_a_failed_relaunch_delivery_has_a_bounded_retry(self):
+        self.relaunch()
+        rows = self.children(("47", "completed", "failure", FAILED_HEAD))
+        for attempt, expected in ((1, 0), (2, 1)):
+            self.fixture("s1", {"workflow_runs": [{
+                "id": 5, "display_title": "saga-continue stage=otzaria-published correlation=corr",
+                "created_at": "2026-09-17T11:00:00Z", "updated_at": "2026-09-17T11:10:00Z",
+                "status": "completed", "conclusion": "failure", "run_attempt": attempt}]})
+            result, out = self.run_snippet(rows + "relaunch_seforim_child 47 77 corr 47197456927 2\n"
+                                          "printf 'STATUS=%s\\n' \"$?\"\n")
+            self.assertIn(f"STATUS={expected}", result.stdout, out)
+            self.assertEqual("RERAN run rerun 5" in out, attempt == 1, out)
+            self.assertNotIn("DISPATCHED", out)
+
+    def test_a_recovery_that_starts_before_dispatch_is_waited_on(self):
+        self.relaunch()
+        rows = self.children(("47", "completed", "failure", FAILED_HEAD))
+        self.recoveries((902, "relink-recovery request=r parent=47:1", "in_progress", None))
+        result, out = self.run_snippet(rows + "relaunch_seforim_child 47 77 corr 47197456927 2\n")
+        self.assertEqual(result.returncode, 0, out)
+        self.assertIn("became active", out)
+        self.assertNotIn("DISPATCHED", out)
+
     def test_a_child_already_at_the_control_head_is_left_to_the_rerun_policy(self):
         result, out = self.relaunch(extra_row=("48", "completed", "failure", CONTROL_HEAD))
         self.assertIn("STATUS=3", result.stdout, out)
@@ -1011,6 +1137,49 @@ class SmarterRecoveryTest(unittest.TestCase):
         loop = SCRIPT.read_text(encoding="utf-8").split("for saga_run in $RUNS; do", 1)[1]
         self.assertIn('handle_failed_seforim_child "$sef_run" "$ot_run"', loop)
         self.assertNotIn('rerun_failed_child Otzaria/SeforimLibrary "$sef_run"', loop)
+
+
+class ObservationStateTest(unittest.TestCase):
+    def test_expired_and_future_observations_never_suppress_work(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            now = int(time.time())
+            path.write_text(json.dumps({"schema_version": 1, "alerts": {
+                "expired": {"at": now - observation_state.MAX_AGE - 1},
+                "future": {"at": now + 1},
+                "current": {"at": now},
+            }, "failures": {}}))
+            state = observation_state.load(path, now)
+            self.assertEqual(set(state["alerts"]), {"current"})
+
+    def test_storage_is_bounded_and_can_replace_an_existing_snapshot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "nested/state.json"
+            now = int(time.time())
+            state = {"schema_version": 1, "failures": {}, "alerts": {
+                str(i): {"at": now - i} for i in range(observation_state.MAX_ENTRIES + 10)}}
+            observation_state.save(path, state)
+            restored = observation_state.load(path, now)
+            self.assertEqual(len(restored["alerts"]), observation_state.MAX_ENTRIES)
+            self.assertIn("0", restored["alerts"])
+            self.assertNotIn(str(observation_state.MAX_ENTRIES + 9), restored["alerts"])
+            restored["alerts"] = {}
+            observation_state.save(path, restored)
+            self.assertEqual(observation_state.load(path, now)["alerts"], {})
+            self.assertEqual(list(path.parent.iterdir()), [path])
+
+    def test_cache_save_runs_on_the_first_red_tick_and_is_optional(self):
+        # The scheduled self-test has no third-party dependencies.
+        steps = WORKFLOW.read_text().split("      - name: ")
+        restore = next(s for s in steps if "uses: actions/cache/restore@" in s)
+        save = next(s for s in steps if "uses: actions/cache/save@" in s)
+        reconcile = next(s for s in steps if "run: bash .github/scripts/reconcile_sagas.sh" in s)
+        self.assertIn("        if: always()\n", save)
+        for step in (save, restore):
+            self.assertIn("        continue-on-error: true\n", step)
+            self.assertIn("key: saga-observations-v1-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}", step)
+        self.assertIn("saga-observations-v1-${{ github.ref }}-\n", restore)
+        self.assertIn("SAGA_RECONCILE_STATE_FILE:", reconcile)
 
 
 if __name__ == "__main__":
