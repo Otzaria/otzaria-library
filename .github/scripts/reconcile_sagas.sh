@@ -72,9 +72,48 @@ STATE_CONTRACT_COMMIT=${SAGA_STATE_CONTRACT_COMMIT:-d887f442b3c358da28e62506fae9
   echo "::error::SAGA_MAX_RERUN_ATTEMPTS must be a positive integer"; exit 2; }
 [[ "$ALERT_WINDOW_HOURS" =~ ^[1-9][0-9]*$ ]] || {
   echo "::error::SAGA_ALERT_WINDOW_HOURS must be a positive integer"; exit 2; }
-ALERT_CUTOFF=${SAGA_ALERT_CUTOFF:-$(date -u -d "$ALERT_WINDOW_HOURS hours ago" +%Y-%m-%dT%H:%M:%SZ)}
-[[ "$ALERT_CUTOFF" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]] || {
+RFC3339_RE='^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$'
+# The window is an upper bound only.  The schedule is now delivered every 15
+# minutes, so a 12 h window meant ~48 red runs for one stuck state.  A state is
+# announced by the first tick that sees it: anything that concluded before the
+# previous completed tick started has already been announced by that tick, and is
+# from then on a warning.  When the previous tick cannot be read, the window rules.
+if [ -n "${SAGA_ALERT_CUTOFF:-}" ]; then
+  ALERT_CUTOFF=$SAGA_ALERT_CUTOFF
+else
+  ALERT_CUTOFF=$(date -u -d "$ALERT_WINDOW_HOURS hours ago" +%Y-%m-%dT%H:%M:%SZ)
+  PREVIOUS_TICK=$(SELF="${GITHUB_RUN_ID:-0}" gh api -X GET \
+      "repos/$REPO/actions/workflows/reconcile-sagas.yml/runs" -f status=completed -f per_page=5 \
+      --jq 'first(.workflow_runs[] | select((.id|tostring) != env.SELF) | .run_started_at) // empty' \
+      2>/dev/null) || PREVIOUS_TICK=""
+  if [[ "$PREVIOUS_TICK" =~ $RFC3339_RE ]] && [[ "$PREVIOUS_TICK" > "$ALERT_CUTOFF" ]]; then
+    ALERT_CUTOFF=$PREVIOUS_TICK
+  fi
+fi
+[[ "$ALERT_CUTOFF" =~ $RFC3339_RE ]] || {
   echo "::error::SAGA_ALERT_CUTOFF must be an RFC3339 UTC instant"; exit 2; }
+# A transport failure (TLS/DNS/timeouts, HTTP 5xx, a lost runner) is retried
+# with `gh run rerun --failed` up to this many attempts in all.  A failure whose
+# log shows no transport fault is deterministic: a rerun replays the same head
+# and fails the same way ~80 minutes later, so it is never rerun.
+MAX_TRANSIENT_ATTEMPTS=${SAGA_MAX_TRANSIENT_ATTEMPTS:-3}
+[[ "$MAX_TRANSIENT_ATTEMPTS" =~ ^[1-9][0-9]*$ ]] || {
+  echo "::error::SAGA_MAX_TRANSIENT_ATTEMPTS must be a positive integer"; exit 2; }
+# A failed Seforim build is relaunched at a newer SeforimLibrary control head --
+# the only way a fix reaches a saga whose payload is pinned -- once that head has
+# been in place this long.  The grace leaves an operator who is about to
+# dispatch by hand the first move, and lets a pair of fixes land together.
+RELAUNCH_CUTOFF=${SAGA_RELAUNCH_CUTOFF:-$(date -u -d "${SAGA_RELAUNCH_GRACE_MINUTES:-20} minutes ago" +%Y-%m-%dT%H:%M:%SZ)}
+[[ "$RELAUNCH_CUTOFF" =~ $RFC3339_RE ]] || {
+  echo "::error::SAGA_RELAUNCH_CUTOFF must be an RFC3339 UTC instant"; exit 2; }
+# No saga relaunches its Seforim build without bound: past this many children an
+# operator decides.
+MAX_SEFORIM_CHILDREN=${SAGA_MAX_SEFORIM_CHILDREN:-10}
+[[ "$MAX_SEFORIM_CHILDREN" =~ ^[1-9][0-9]*$ ]] || {
+  echo "::error::SAGA_MAX_SEFORIM_CHILDREN must be a positive integer"; exit 2; }
+SEFORIM_TOOL_REF=${SAGA_SEFORIM_TOOL_REF:-}
+# Lines of failure context classified per error, and the transport signatures.
+TRANSIENT_RE='TLS handshake timeout|i/o timeout|Client\.Timeout|context deadline exceeded|connection reset|connection refused|broken pipe|unexpected EOF|no such host|temporary failure in name resolution|server misbehaving|stream error|http2: |HTTP 5[0-9][0-9]|HTTP 429|secondary rate limit|502 Bad Gateway|503 Service|504 Gateway|runner has received a shutdown signal|lost communication with the server|The hosted runner encountered an error|The runner has received a shutdown'
 # Operator-action states past their alert window, reported once at the end.
 QUIETED=0
 [[ "$FIND_CHILD_ATTEMPTS" =~ ^[1-9][0-9]*$ ]] || {
@@ -148,14 +187,12 @@ resolve_duplicate_child() {
   if [ -z "$canonical" ]; then
     active=$(printf '%s\n' "$rows" | awk -F'\t' '$3 ~ /^(requested|waiting|pending|queued|in_progress)$/ {print $1}')
     count=$(printf '%s\n' "$active" | awk 'NF' | wc -l | tr -d ' ')
-    if [ "$count" -gt 1 ]; then
-      # Adopting one live delivery while another is still writing, or rerunning
-      # either of them, can only manufacture a third child of the same identity.
-      echo "::error::$SAGA_REF: duplicate exact children $duplicates are still active; refusing to guess" >&2
-      return 1
-    fi
-    if [ "$count" -eq 1 ]; then
-      canonical="$active"
+    if [ "$count" -ge 1 ]; then
+      # Several live deliveries: the caller only waits on an active child -- it
+      # neither reruns nor dispatches -- so adopting the newest is safe, and the
+      # first success later wins by the rule above.  Failing the tick instead
+      # changed nothing but turned every tick red until they finished.
+      canonical=$(printf '%s\n' "$active" | awk 'NF' | sort -n | tail -1)
     else
       failed=$(printf '%s\n' "$rows" | awk -F'\t' '$3=="completed" && $4!="success" {print $1}')
       canonical=$(printf '%s\n' "$failed" | awk 'NF' | sort -n | tail -1)
@@ -228,6 +265,8 @@ find_seforim_child() {
       identical|ahead) allowed+="$id"$'\t'"$status"$'\t'"$conclusion"$'\t'"$head"$'\n' ;;
     esac
   done <<< "$rows"
+  # Every exact child, for the relaunch and recovery decisions further down.
+  [ -z "${SEFORIM_ROWS_FILE:-}" ] || printf '%s' "$allowed" > "$SEFORIM_ROWS_FILE"
   successes=$(printf '%s' "$allowed" | awk -F'\t' '$2=="completed" && $3=="success" {print $1}')
   if [ -n "$successes" ]; then
     printf '%s\n' "$successes" | sort -n | tail -1
@@ -235,13 +274,13 @@ find_seforim_child() {
   fi
   active=$(printf '%s' "$allowed" | awk -F'\t' '$2 ~ /^(requested|waiting|pending|queued|in_progress)$/ {print $1}')
   count=$(printf '%s\n' "$active" | awk 'NF' | wc -l | tr -d ' ')
-  if [ "$count" -eq 1 ]; then
-    printf '%s\n' "$active"
+  if [ "$count" -ge 1 ]; then
+    # An active child is only waited on, so with several the newest is adopted:
+    # the first to succeed wins above on a later tick.  Failing here could not
+    # stop either of them and only turned every tick red until they finished.
+    [ "$count" -eq 1 ] || echo "::warning::$SAGA_REF: $count Seforim children are active at once ($(printf '%s\n' "$active" | awk 'NF' | sort -n | paste -sd, -)); waiting on them" >&2
+    printf '%s\n' "$active" | awk 'NF' | sort -n | tail -1
     return 0
-  fi
-  if [ "$count" -gt 1 ]; then
-    echo "::error::$SAGA_REF: multiple active Seforim children descend from the pinned payload; refusing to guess" >&2
-    return 3
   fi
   failed=$(printf '%s' "$allowed" | awk -F'\t' '$2=="completed" && $3!="success" {print $1}')
   if [ -n "$failed" ]; then
@@ -258,7 +297,7 @@ dispatch_continuation() {
   local stage="$1" corr="$2" saga="$3" saga_attempt="$4" child="$5"
   gh workflow run saga-continue.yml -R "$REPO" \
     -f stage="$stage" -f correlation_id="$corr" -f saga_run_id="$saga" \
-    -f saga_run_attempt="$saga_attempt" -f child_run_id="$child"
+    -f saga_run_attempt="$saga_attempt" -f child_run_id="$child" "${@:6}"
 }
 
 # Return a stage to service without creating an unbounded queue of identical
@@ -348,29 +387,195 @@ past_alert_window() {
     [[ "$1" < "$ALERT_CUTOFF" ]]
 }
 
+# Append one line to the job summary, the page an operator opens first.
+summary() {
+  [ -z "${GITHUB_STEP_SUMMARY:-}" ] || printf -- '- %s\n' "$*" >> "$GITHUB_STEP_SUMMARY"
+}
+
+# A state no tick can clear is announced, then left alone: red on the first tick
+# that sees it, a warning naming it on every tick after.  0 = quieted, 1 = red.
+report_stuck() {
+  local message="$1" concluded="$2" hint="${3:-}"
+  summary "$SAGA_REF: $message$hint"
+  if past_alert_window "$concluded"; then
+    echo "::warning::$SAGA_REF: $message at $concluded; still awaiting operator recovery (announced by an earlier tick)$hint"
+    QUIETED=$((QUIETED+1))
+    return 0
+  fi
+  echo "::error::$SAGA_REF: $message; awaiting operator recovery$hint"
+  return 1
+}
+
+# Why did attempt N of a run fail?  Prints `transient<TAB>evidence`,
+# `deterministic<TAB>evidence` or `unknown<TAB>`.  Reads only the failed steps'
+# log (tens of KB) and the failed jobs' annotations, where a lost runner is
+# reported.  The lines just before each `##[error]` are the evidence: a transport
+# fault there is transient; any other failure is deterministic.  No log at all is
+# unknown, never deterministic.
+classify_failure() {
+  local repo="$1" rid="$2" attempt="$3" log jobs job notes="" context hit
+  log=$(gh run view "$rid" -R "$repo" --attempt "$attempt" --log-failed 2>/dev/null) || log=""
+  if jobs=$(gh api "repos/$repo/actions/runs/$rid/attempts/$attempt/jobs" \
+      --jq '.jobs[] | select(.conclusion=="failure") | .id' 2>/dev/null); then
+    for job in $jobs; do
+      [[ "$job" =~ ^[1-9][0-9]*$ ]] || continue
+      notes+=$(gh api "repos/$repo/check-runs/$job/annotations" \
+        --jq '.[] | select(.annotation_level=="failure") | .message' 2>/dev/null || true)
+      notes+=$'\n'
+    done
+  fi
+  context=$(awk -v n=15 '
+      { sub(/^[^\t]*\t[^\t]*\t/, ""); sub(/^[0-9]{4}-[0-9-]+T[0-9:.]+Z /, ""); gsub(/\033\[[0-9;]*m/, "")
+        buf[NR % n] = $0 }
+      /##\[error\]/ { for (i = NR - n + 1; i <= NR; i++) if (i > 0) print buf[i % n] }' <<< "$log")
+  context+=$'\n'"$notes"
+  if hit=$(grep -E -- "$TRANSIENT_RE" <<< "$context" | awk 'NR==1'); [ -n "$hit" ]; then
+    printf 'transient\t%s\n' "${hit:0:240}"
+  elif grep -q '##\[error\]' <<< "$log"; then
+    hit=$(grep -v -E '^[[:space:]]*$|Process completed with exit code|^##\[(group|endgroup)\]' <<< "$context" |
+      grep -E -i 'error|exception|fail|collision|denied|not found|invalid' | awk 'NR==1')
+    printf 'deterministic\t%s\n' "${hit:0:240}"
+  else
+    printf 'unknown\t\n'
+  fi
+}
+
+# LinkerToOtzaria relink-recovery runs whose parent is one of the given Seforim
+# children (comma-separated ids), newest first: id, status, conclusion.
+relink_recoveries() {
+  IDS="$1" gh api -X GET "repos/Otzaria/LinkerToOtzaria/actions/workflows/relink.yml/runs" -f per_page=100 \
+    --jq '(env.IDS | split(",")) as $ids | .workflow_runs[]
+      | select(.display_title | startswith("relink-recovery "))
+      | (.display_title | capture(" parent=(?<p>[0-9]+):").p) as $p
+      | select($ids | index($p))
+      | [(.id|tostring), .status, (.conclusion//"-")] | @tsv'
+}
+
+# The one way a fix reaches a saga whose payload is pinned is a new build at a
+# newer SeforimLibrary control head: replaying the failed run replays its old
+# workflow.  So once the control head moves past the failed child with a change
+# to the control plane (.github/), dispatch a fresh S1 continuation; S1 is
+# idempotent per head and dispatches the build with the saga's pinned inputs.  A
+# successful relink-recovery of this saga is handed on, so the rebuild skips the
+# full relink.  Returns 0 when handled (relaunched, or pending), 1 on a failure,
+# 3 when it does not apply and the rerun policy decides.
+relaunch_seforim_child() {
+  local rid="$1" ot_run="$2" corr="$3" saga="$4" saga_attempt="$5"
+  local meta failed_head failed_at ref control cmp relation touched n committed s1rows ids recovery
+  meta=$(gh api "repos/Otzaria/SeforimLibrary/actions/runs/$rid" --jq '[.head_sha,(.updated_at//"")] | @tsv') || {
+    echo "::error::$SAGA_REF: cannot read Seforim child $rid"; return 1; }
+  IFS=$'\t' read -r failed_head failed_at <<< "$meta"
+  ref=$SEFORIM_TOOL_REF
+  [ -n "$ref" ] || ref=$(jq -r .seforim_tool_ref "$HERE/../../manual_links_sync.json" 2>/dev/null) || ref=""
+  [[ "$ref" =~ ^refs/heads/[A-Za-z0-9._/-]+$ ]] || {
+    echo "::warning::$SAGA_REF: cannot read the SeforimLibrary control ref; no relaunch"; return 3; }
+  control=$(gh api "repos/Otzaria/SeforimLibrary/git/ref/${ref#refs/}" --jq .object.sha) || control=""
+  [[ "$control" =~ ^[0-9a-f]{40}$ ]] || {
+    echo "::warning::$SAGA_REF: cannot read the SeforimLibrary control head; no relaunch this tick"; return 3; }
+  [ "$control" != "$failed_head" ] || return 3
+  # A child already ran at this head, so the rerun policy owns it.
+  ! awk -F'\t' -v h="$control" '$4==h {found=1} END{exit !found}' "$SEFORIM_ROWS_FILE" || return 3
+  cmp=$(gh api "repos/Otzaria/SeforimLibrary/compare/$failed_head...$control" \
+      --jq '[.status, ([.files[]?.filename | select(startswith(".github/"))] | length | tostring)] | @tsv') || {
+    echo "::warning::$SAGA_REF: cannot compare SeforimLibrary $failed_head...$control; no relaunch this tick"; return 3; }
+  IFS=$'\t' read -r relation touched <<< "$cmp"
+  [ "$relation" = ahead ] || return 3
+  if ! [[ "$touched" =~ ^[1-9][0-9]*$ ]]; then
+    echo "$SAGA_REF: SeforimLibrary moved to $control without a control-plane (.github/) change, which cannot reach the pinned build; no relaunch"
+    return 3
+  fi
+  n=$(awk -F'\t' 'NF' "$SEFORIM_ROWS_FILE" | wc -l | tr -d ' ')
+  if [ "$n" -ge "$MAX_SEFORIM_CHILDREN" ]; then
+    echo "::warning::$SAGA_REF: already $n Seforim children; the relaunch budget of $MAX_SEFORIM_CHILDREN is spent"
+    return 3
+  fi
+  committed=$(gh api "repos/Otzaria/SeforimLibrary/commits/$control" --jq .commit.committer.date) || committed=""
+  if ! [[ "$committed" =~ $RFC3339_RE ]] || [[ "$committed" > "$RELAUNCH_CUTOFF" ]]; then
+    echo "$SAGA_REF: control-plane change $control (committed ${committed:-at an unknown time}) is inside the relaunch grace; relaunching on a later tick"
+    summary "$SAGA_REF: relaunch at $control pending (grace)"
+    return 0
+  fi
+  # One relaunch per failure: an S1 continuation created after the failed child
+  # concluded is that relaunch, whatever became of it.
+  s1rows=$(TITLE="saga-continue stage=otzaria-published correlation=$corr" SINCE="$failed_at" \
+      gh api --paginate -X GET "repos/$REPO/actions/workflows/saga-continue.yml/runs" -f per_page=100 \
+      --jq '.workflow_runs[] | select(.display_title==env.TITLE and .created_at>env.SINCE) | [(.id|tostring),.status,(.conclusion//"-"),(.updated_at//"")] | @tsv') || {
+    echo "::error::$SAGA_REF: cannot list its S1 continuations"; return 1; }
+  if [ -n "$s1rows" ]; then
+    if awk -F'\t' '$2!="completed" || $3=="success" {found=1} END{exit !found}' <<< "$s1rows"; then
+      echo "$SAGA_REF: relaunch of the Seforim build already requested ($(cut -f1 <<< "$s1rows" | paste -sd, -)); waiting for its child"
+      return 0
+    fi
+    report_stuck "the S1 continuation that relaunches Seforim child $rid failed ($(cut -f1 <<< "$s1rows" | paste -sd, -))" \
+      "$(cut -f4 <<< "$s1rows" | sort | tail -1)"
+    return
+  fi
+  ids=$(cut -f1 "$SEFORIM_ROWS_FILE" | awk 'NF' | paste -sd, -)
+  recovery=$(relink_recoveries "$ids" | awk -F'\t' '$2=="completed" && $3=="success" && !found++ {print $1}') || recovery=""
+  dispatch_continuation otzaria-published "$corr" "$saga" "$saga_attempt" "$ot_run" \
+      ${recovery:+-f relink_recovery_run_id="$recovery"} || {
+    echo "::error::$SAGA_REF: cannot dispatch the S1 continuation that relaunches its Seforim build"; return 1; }
+  echo "relaunched the Seforim build of $SAGA_REF at control head $control (failed child $rid at $failed_head${recovery:+, reusing relink recovery $recovery})"
+  summary "$SAGA_REF: relaunched at $control${recovery:+ with relink recovery $recovery}"
+}
+
+# A failed Seforim child, in order: an operator recovery already under way is
+# waited on; a control-plane fix is relaunched; otherwise the rerun policy.
+handle_failed_seforim_child() {
+  local rid="$1" ids active rc
+  ids=$(cut -f1 "$SEFORIM_ROWS_FILE" | awk 'NF' | paste -sd, -)
+  if active=$(relink_recoveries "$ids" | awk -F'\t' '$2 ~ /^(requested|waiting|pending|queued|in_progress)$/ {print $1}'); then
+    if [ -n "$active" ]; then
+      echo "$SAGA_REF: Seforim child $rid failed, and relink recovery $(paste -sd, - <<< "$active") is under way; waiting on it"
+      summary "$SAGA_REF: relink recovery $(paste -sd, - <<< "$active") under way"
+      return 0
+    fi
+  else
+    echo "::warning::$SAGA_REF: cannot list LinkerToOtzaria relink-recovery runs"
+  fi
+  set +e
+  relaunch_seforim_child "$@"
+  rc=$?
+  set -e
+  [ "$rc" -eq 3 ] || return "$rc"
+  rerun_failed_child Otzaria/SeforimLibrary "$rid" "Seforim child"
+}
+
+# The rerun policy for a failed child: a transport failure is rerun (failed jobs
+# only) up to MAX_TRANSIENT_ATTEMPTS; a deterministic one never, since a rerun
+# replays the same head; an unclassifiable one once, up to MAX_RERUN_ATTEMPTS.
 rerun_failed_child() {
-  local repo="$1" rid="$2" label="$3" meta attempt concluded
+  local repo="$1" rid="$2" label="$3" meta attempt concluded verdict kind evidence hint=""
   meta=$(gh api "repos/$repo/actions/runs/$rid" --jq '[(.run_attempt|tostring),(.updated_at//"")] | @tsv') || {
     echo "::error::$SAGA_REF: cannot read the run attempt of $label $rid"; return 1; }
   IFS=$'\t' read -r attempt concluded <<< "$meta"
   [[ "$attempt" =~ ^[1-9][0-9]*$ ]] || {
     echo "::error::$SAGA_REF: $label $rid returned an invalid run_attempt"; return 1; }
-  if [ "$attempt" -ge "$MAX_RERUN_ATTEMPTS" ]; then
-    # No further rerun can clear this: the child needs an operator.  Report it
-    # as a failure naming the saga, its root run and the stuck child.  A
-    # watchdog that stays green over a saga nobody is recovering is useless --
-    # but one that is red all week over a state it already announced gets muted,
-    # which is worse.  So: red inside the alert window, named ever after.
-    if past_alert_window "$concluded"; then
-      echo "::warning::$SAGA_REF: $label $rid exhausted the bounded $MAX_RERUN_ATTEMPTS-attempt recovery budget at $concluded; still awaiting operator recovery (alert window of ${ALERT_WINDOW_HOURS}h passed)"
-      QUIETED=$((QUIETED+1))
-      return 0
-    fi
-    echo "::error::$SAGA_REF: $label $rid exhausted the bounded $MAX_RERUN_ATTEMPTS-attempt recovery budget; awaiting operator recovery"
-    return 1
-  fi
-  gh run rerun "$rid" -R "$repo"
-  echo "reran failed $label $rid (next attempt $((attempt+1)))"
+  verdict=$(classify_failure "$repo" "$rid" "$attempt")
+  IFS=$'\t' read -r kind evidence <<< "$verdict"
+  [ "$repo" != Otzaria/SeforimLibrary ] ||
+    hint=". A fix to the SeforimLibrary control plane (.github/) is relaunched by this reconciler on its own"
+  case "$kind" in
+    transient)
+      if [ "$attempt" -lt "$MAX_TRANSIENT_ATTEMPTS" ]; then
+        gh run rerun "$rid" -R "$repo" --failed || {
+          echo "::error::$SAGA_REF: cannot rerun $label $rid"; return 1; }
+        echo "reran the failed jobs of $label $rid after a transport failure (next attempt $((attempt+1))): $evidence"
+        summary "$SAGA_REF: reran $label $rid (transport failure)"
+        return 0
+      fi
+      report_stuck "$label $rid failed on transport in all $attempt attempts (last: $evidence)" "$concluded" "$hint" ;;
+    deterministic)
+      report_stuck "$label $rid failed deterministically in attempt $attempt, so a rerun would only replay it (${evidence:-see its log})" "$concluded" "$hint" ;;
+    *)
+      if [ "$attempt" -lt "$MAX_RERUN_ATTEMPTS" ]; then
+        gh run rerun "$rid" -R "$repo" --failed || {
+          echo "::error::$SAGA_REF: cannot rerun $label $rid"; return 1; }
+        echo "reran failed $label $rid (next attempt $((attempt+1)))"
+        return 0
+      fi
+      report_stuck "$label $rid exhausted the bounded $MAX_RERUN_ATTEMPTS-attempt recovery budget" "$concluded" "$hint" ;;
+  esac
 }
 
 for saga_run in $RUNS; do
@@ -497,6 +702,8 @@ for saga_run in $RUNS; do
   esac
 
   sef_title="manual-generate-release correlation=$corr"
+  SEFORIM_ROWS_FILE="$state_dir/seforim-children.tsv"
+  : > "$SEFORIM_ROWS_FILE"
   set +e
   sef_run=$(find_seforim_child "$sef_title" "$tool")
   rc=$?
@@ -524,7 +731,8 @@ for saga_run in $RUNS; do
     echo "::error::$SAGA_REF: cannot read the state of Seforim child $sef_run"
     FAILURES=$((FAILURES+1)); continue; }
   case "$sef_state" in
-    requested:*|waiting:*|pending:*|queued:*|in_progress:*) ;;
+    requested:*|waiting:*|pending:*|queued:*|in_progress:*)
+      echo "$SAGA_REF: waiting on active Seforim child $sef_run" ;;
     completed:success)
       set +e
       ensure_continuation seforim-published "$corr" "$saga_run" "$saga_attempt" "$sef_run"
@@ -538,7 +746,8 @@ for saga_run in $RUNS; do
         2) ;;
         *) FAILURES=$((FAILURES+1)) ;;
       esac ;;
-    *) rerun_failed_child Otzaria/SeforimLibrary "$sef_run" "Seforim child" || FAILURES=$((FAILURES+1)) ;;
+    *) handle_failed_seforim_child "$sef_run" "$ot_run" "$corr" "$saga_run" "$saga_attempt" ||
+         FAILURES=$((FAILURES+1)) ;;
   esac
 done
 

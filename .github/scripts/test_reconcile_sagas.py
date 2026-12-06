@@ -3,6 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import os
+import json
 
 
 SCRIPT = Path(__file__).with_name("reconcile_sagas.sh")
@@ -43,6 +44,7 @@ SETTINGS = (
     # A fixed alert cutoff: the GNU `date -d` default is neither portable nor
     # deterministic.  Runs that concluded before it are past the window.
     "export SAGA_ALERT_CUTOFF=2026-09-18T00:00:00Z\n"
+    "export SAGA_RELAUNCH_CUTOFF=2026-09-18T00:00:00Z\n"
 )
 
 
@@ -179,6 +181,7 @@ class ReconcileSagasContractTest(unittest.TestCase):
             env["SAGA_SINCE"] = "2026-08-01T00:00:00Z"
             env["SAGA_RETIRED_FILE"] = str(retired)
             env["SAGA_ALERT_CUTOFF"] = "2026-09-18T00:00:00Z"
+            env["SAGA_RELAUNCH_CUTOFF"] = "2026-09-18T00:00:00Z"
             result = subprocess.run(
                 ["bash", str(SCRIPT)], capture_output=True, env=env, cwd=tmp
             )
@@ -368,18 +371,21 @@ class ReconcileSagasContractTest(unittest.TestCase):
         self.assertIn("STATUS=0 VALUE=33625936953\n", result.stdout, result.stderr)
 
     @NEEDS_LF_RULE
-    def test_several_active_duplicates_fail_closed_for_an_operator(self):
+    def test_several_active_duplicates_are_waited_on_not_failed(self):
+        """2026-12-05: two live builds of one identity kept every tick red until
+        they finished, though an active child is only ever waited on.  The newest
+        is adopted and named; the first success wins on a later tick."""
         result = self.resolve_duplicates(
             f"{NEWER}\\tin_progress\\t-", f"{OLDER}\\tqueued\\t-"
         )
-        self.assertIn("STATUS=1 VALUE=\n", result.stdout, result.stderr)
+        self.assertIn("STATUS=0 VALUE=33625936953\n", result.stdout, result.stderr)
         self.assertIn(
-            "::error::saga=33550764239 "
+            "::warning::saga=33550764239 "
             "(https://github.com/Otzaria/otzaria-library/actions/runs/33550764239): "
-            "duplicate exact children 33551831316,33625936953 are still active",
+            "duplicate exact children 33551831316,33625936953",
             result.stderr,
         )
-        self.assertNotIn("::warning::", result.stderr)
+        self.assertNotIn("::error::", result.stderr)
 
     @NEEDS_LF_RULE
     def test_wholly_failed_duplicates_resolve_to_the_newest_database_id(self):
@@ -431,7 +437,12 @@ class ReconcileSagasContractTest(unittest.TestCase):
         """A watchdog that stays green over a saga nobody is recovering is useless."""
         source = SCRIPT.read_text(encoding="utf-8")
         self.assertIn("MAX_RERUN_ATTEMPTS=${SAGA_MAX_RERUN_ATTEMPTS:-2}", source)
-        self.assertIn('echo "::error::$SAGA_REF: $label $rid exhausted', source)
+        # Every stuck child is announced through one helper, red on its first tick.
+        helper = source.split("report_stuck() {", 1)[1].split("\n}\n", 1)[0]
+        self.assertIn('echo "::error::$SAGA_REF: $message; awaiting operator recovery$hint"', helper)
+        self.assertIn("return 1", helper)
+        rerun = source.split("rerun_failed_child() {", 1)[1].split("\n}\n", 1)[0]
+        self.assertIn('report_stuck "$label $rid exhausted the bounded', rerun)
         self.assertIn('echo "::error::$SAGA_REF: continuation $rid exhausted', source)
         self.assertNotIn('echo "::warning::$label $rid exhausted', source)
         self.assertNotIn('echo "::warning::continuation $rid exhausted', source)
@@ -747,6 +758,259 @@ class ReconcileSagasContractTest(unittest.TestCase):
         self.assertEqual(len(around), 2)
         self.assertIn("id: selftest", around[0])
         self.assertIn("steps.selftest.outcome", around[1])
+
+
+# A `gh` that answers every API read by running the reconciler's own `--jq`
+# filter over a JSON fixture, so the filters are exercised too.  Writes (rerun,
+# dispatch) are only recorded on stderr; any read without a fixture fails loudly.
+FIXTURE_GH = r"""
+gh() {
+  if [ "$1" = run ] && [ "$2" = view ]; then cat "${FX_LOG:-/dev/null}"; return 0; fi
+  if [ "$1" = run ] && [ "$2" = rerun ]; then echo "RERAN $*" >&2; return 0; fi
+  if [ "$1" = workflow ]; then echo "DISPATCHED $*" >&2; return 0; fi
+  local path="" filter="." prev="" a f=""
+  for a in "$@"; do
+    [ "$prev" != --jq ] || filter="$a"
+    case "$a" in repos/*) [ -n "$path" ] || path="$a" ;; esac
+    prev="$a"
+  done
+  case "$path" in
+    *sync-manual-links.yml/runs*) return 0 ;;
+    *relink.yml/runs*) f="${FX_RELINK:-}" ;;
+    *saga-continue.yml/runs*) f="${FX_S1:-}" ;;
+    *manual-generate-release.yml/runs*) f="${FX_SEF:-}" ;;
+    */git/ref/heads/*) f="${FX_REF:-}" ;;
+    */compare/*) f="${FX_CMP:-}" ;;
+    */commits/*) f="${FX_COMMIT:-}" ;;
+    */attempts/*/jobs) f="${FX_JOBS:-}" ;;
+    */check-runs/*) f="${FX_ANN:-}" ;;
+    */actions/runs/*) f="${FX_RUN:-}" ;;
+  esac
+  [ -n "$f" ] && [ -f "$f" ] || { echo "unexpected gh call: $*" >&2; return 99; }
+  jq -r "$filter" "$f"
+}
+"""
+
+FAILED_HEAD = "a" * 40
+CONTROL_HEAD = "b" * 40
+
+TLS_LOG = (
+    "build\tApply LINKER links (Phase-2)\t2026-12-05T21:05:13.4824993Z "
+    'Get "https://release-assets.githubusercontent.com/x": net/http: TLS handshake timeout\n'
+    "build\tApply LINKER links (Phase-2)\t2026-12-05T21:05:13.4890069Z "
+    "##[error]Process completed with exit code 1.\n"
+)
+COLLISION_LOG = (
+    "build\tProduce + verify patch fan\t2026-12-05T22:12:41.9800000Z Exception in thread \"main\" "
+    "java.lang.IllegalStateException: Secondary UNIQUE collision detected in 'generation'\n"
+    "build\tProduce + verify patch fan\t2026-12-05T22:12:41.9810991Z \tat "
+    "io.github.kdroidfilter.seforimlibrary.common.patch.PatchDbProducer.produce(PatchDbProducer.kt:171)\n"
+    "build\tProduce + verify patch fan\t2026-12-05T22:12:41.9819830Z "
+    "##[error]anchor v41 (v41-20261126162443): producePatchAndVerify failed with exit code 1\n"
+)
+
+
+class SmarterRecoveryTest(unittest.TestCase):
+    """The 2026-12-05 week: a transport blip, then a deterministic failure, then
+    a fix that only a relaunch at a newer control head could deliver."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.env = {}
+
+    def fixture(self, name, content):
+        path = Path(self.tmp.name) / name
+        path.write_text(content if isinstance(content, str) else json.dumps(content), encoding="utf-8")
+        self.env["FX_" + name.upper()] = str(path)
+        return str(path)
+
+    def run_snippet(self, snippet):
+        exports = "".join(f"export {k}='{v}'\n" for k, v in self.env.items())
+        result = run_functions(FIXTURE_GH, exports + "SAGA_REF=$(saga_ref 47197456927)\n" + snippet)
+        return result, result.stdout + result.stderr
+
+    # classify_failure -------------------------------------------------------
+
+    def classify(self, log, jobs=None, annotations=None):
+        self.fixture("log", log)
+        self.fixture("jobs", {"jobs": jobs or []})
+        self.fixture("ann", annotations or [])
+        result, _ = self.run_snippet("classify_failure Otzaria/SeforimLibrary 47563770338 1\n")
+        return result.stdout
+
+    def test_a_transport_fault_before_the_error_is_transient(self):
+        out = self.classify(TLS_LOG)
+        self.assertTrue(out.startswith("transient\t"), out)
+        self.assertIn("TLS handshake timeout", out)
+        self.assertNotIn("2026-12-05T21:05", out)
+
+    def test_an_exception_before_the_error_is_deterministic(self):
+        out = self.classify(COLLISION_LOG)
+        self.assertTrue(out.startswith("deterministic\t"), out)
+        self.assertIn("Secondary UNIQUE collision", out)
+
+    def test_no_log_is_unknown_never_deterministic(self):
+        self.assertEqual(self.classify(""), "unknown\t\n")
+
+    def test_a_lost_runner_reported_only_in_annotations_is_transient(self):
+        out = self.classify(
+            "",
+            jobs=[{"id": 145811927227, "conclusion": "failure"}],
+            annotations=[{"annotation_level": "failure",
+                          "message": "The runner has received a shutdown signal."}],
+        )
+        self.assertTrue(out.startswith("transient\t"), out)
+
+    # rerun_failed_child -----------------------------------------------------
+
+    def rerun(self, log, attempt, concluded):
+        self.fixture("log", log)
+        self.fixture("jobs", {"jobs": []})
+        self.fixture("run", {"run_attempt": attempt, "updated_at": concluded})
+        return self.run_snippet(
+            "rerun_failed_child Otzaria/SeforimLibrary 47563770338 'Seforim child'\n"
+            "printf 'STATUS=%s QUIETED=%s\\n' \"$?\" \"$QUIETED\"\n"
+        )
+
+    def test_a_transport_failure_reruns_only_the_failed_jobs(self):
+        result, out = self.rerun(TLS_LOG, 1, "2026-09-18T06:00:00Z")
+        self.assertIn("STATUS=0", result.stdout, out)
+        self.assertIn("RERAN run rerun 47563770338 -R Otzaria/SeforimLibrary --failed", out)
+        self.assertNotIn("::error::", out)
+
+    def test_a_transport_failure_has_a_bounded_budget(self):
+        result, out = self.rerun(TLS_LOG, 3, "2026-09-18T06:00:00Z")
+        self.assertIn("STATUS=1", result.stdout, out)
+        self.assertNotIn("RERAN", out)
+
+    def test_a_deterministic_failure_is_never_rerun_and_announced_once(self):
+        result, out = self.rerun(COLLISION_LOG, 1, "2026-09-18T06:00:00Z")
+        self.assertIn("STATUS=1 QUIETED=0", result.stdout, out)
+        self.assertIn("::error::saga=47197456927", out)
+        self.assertIn("failed deterministically", out)
+        self.assertNotIn("RERAN", out)
+        # Concluded before the previous tick started: already announced.
+        result, out = self.rerun(COLLISION_LOG, 1, "2026-09-17T23:00:00Z")
+        self.assertIn("STATUS=0 QUIETED=1", result.stdout, out)
+        self.assertIn("::warning::saga=47197456927", out)
+        self.assertNotIn("::error::", out)
+        self.assertNotIn("RERAN", out)
+
+    def test_the_alert_cutoff_is_the_previous_tick(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('"repos/$REPO/actions/workflows/reconcile-sagas.yml/runs" -f status=completed', source)
+        self.assertIn("select((.id|tostring) != env.SELF)", source)
+        self.assertIn("ALERT_CUTOFF=$PREVIOUS_TICK", source)
+
+    # find_seforim_child -----------------------------------------------------
+
+    def test_several_active_seforim_children_are_waited_on(self):
+        """2026-12-05 17:55Z: two live builds turned the tick red for an hour."""
+        title = "manual-generate-release correlation=c"
+        self.fixture("sef", {"workflow_runs": [
+            {"id": 47544238843, "display_title": title, "status": "in_progress", "head_sha": FAILED_HEAD},
+            {"id": 47544226660, "display_title": title, "status": "queued", "head_sha": FAILED_HEAD},
+        ]})
+        self.fixture("cmp", {"status": "identical", "files": []})
+        result, out = self.run_snippet(
+            "value=$(find_seforim_child '" + title + "' payload); status=$?\n"
+            "printf '%s|%s\\n' \"$status\" \"$value\"\n"
+        )
+        self.assertIn("0|47544238843", result.stdout, out)
+        self.assertIn("::warning::saga=47197456927", out)
+        self.assertIn("2 Seforim children are active at once", out)
+        self.assertNotIn("::error::", out)
+
+    # handle_failed_seforim_child / relaunch_seforim_child -------------------
+
+    def children(self, *rows):
+        path = self.fixture("rows", "".join("\t".join(r) + "\n" for r in rows))
+        return f"SEFORIM_ROWS_FILE='{path}'\nSEFORIM_TOOL_REF=refs/heads/otzaria\n"
+
+    def recoveries(self, *runs):
+        self.fixture("relink", {"workflow_runs": [
+            {"id": rid, "display_title": title, "status": status, "conclusion": conclusion}
+            for rid, title, status, conclusion in runs
+        ]})
+
+    def test_a_relink_recovery_under_way_is_waited_on(self):
+        rows = self.children(("47", "completed", "failure", FAILED_HEAD))
+        self.recoveries(
+            (903, "relink-recovery request=r parent=12:1", "in_progress", None),
+            (902, "relink-recovery request=r parent=47:2", "queued", None),
+        )
+        result, out = self.run_snippet(
+            rows + "handle_failed_seforim_child 47 77 corr 47197456927 2\n"
+            "printf 'STATUS=%s\\n' \"$?\"\n"
+        )
+        self.assertIn("STATUS=0", result.stdout, out)
+        self.assertIn("relink recovery 902 is under way", out)
+        self.assertNotIn("903", out)
+        self.assertNotIn("RERAN", out)
+        self.assertNotIn("DISPATCHED", out)
+
+    def relaunch(self, committed="2026-09-17T12:00:00Z", files=(".github/workflows/m.yml", "README.md"),
+                 s1_created="2026-09-16T00:00:00Z", extra_row=None):
+        rows = [("47", "completed", "failure", FAILED_HEAD), ("46", "completed", "failure", FAILED_HEAD)]
+        if extra_row:
+            rows.append(extra_row)
+        setup = self.children(*rows)
+        self.fixture("run", {"head_sha": FAILED_HEAD, "updated_at": "2026-09-17T10:00:00Z"})
+        self.fixture("ref", {"object": {"sha": CONTROL_HEAD}})
+        self.fixture("cmp", {"status": "ahead", "files": [{"filename": f} for f in files]})
+        self.fixture("commit", {"commit": {"committer": {"date": committed}}})
+        self.fixture("s1", {"workflow_runs": [{
+            "id": 5, "display_title": "saga-continue stage=otzaria-published correlation=corr",
+            "created_at": s1_created, "updated_at": s1_created, "status": "completed", "conclusion": "success"}]})
+        self.recoveries(
+            (904, "relink-recovery request=r parent=12:1", "completed", "success"),
+            (902, "relink-recovery request=r parent=47:2", "completed", "success"),
+            (901, "relink-recovery request=r parent=46:1", "completed", "success"),
+            (900, "relink request=r parent=47:1", "completed", "success"),
+        )
+        return self.run_snippet(
+            setup + "relaunch_seforim_child 47 77 corr 47197456927 2\n"
+            "printf 'STATUS=%s\\n' \"$?\"\n"
+        )
+
+    def test_a_control_plane_fix_relaunches_through_s1_with_the_recovery(self):
+        result, out = self.relaunch()
+        self.assertIn("STATUS=0", result.stdout, out)
+        dispatched = [l for l in out.splitlines() if l.startswith("DISPATCHED")]
+        self.assertEqual(len(dispatched), 1, out)
+        self.assertIn("saga-continue.yml", dispatched[0])
+        self.assertIn("-f stage=otzaria-published", dispatched[0])
+        self.assertIn("-f child_run_id=77", dispatched[0])
+        self.assertTrue(dispatched[0].endswith("-f relink_recovery_run_id=902"), dispatched[0])
+        self.assertIn("relaunched the Seforim build", out)
+
+    def test_a_relaunch_waits_out_the_grace(self):
+        result, out = self.relaunch(committed="2026-09-18T01:00:00Z")
+        self.assertIn("STATUS=0", result.stdout, out)
+        self.assertIn("inside the relaunch grace", out)
+        self.assertNotIn("DISPATCHED", out)
+
+    def test_a_change_outside_the_control_plane_is_not_relaunched(self):
+        result, out = self.relaunch(files=("generator/src/Main.kt",))
+        self.assertIn("STATUS=3", result.stdout, out)
+        self.assertNotIn("DISPATCHED", out)
+
+    def test_one_relaunch_per_failure(self):
+        result, out = self.relaunch(s1_created="2026-09-17T11:00:00Z")
+        self.assertIn("STATUS=0", result.stdout, out)
+        self.assertIn("already requested (5)", out)
+        self.assertNotIn("DISPATCHED", out)
+
+    def test_a_child_already_at_the_control_head_is_left_to_the_rerun_policy(self):
+        result, out = self.relaunch(extra_row=("48", "completed", "failure", CONTROL_HEAD))
+        self.assertIn("STATUS=3", result.stdout, out)
+        self.assertNotIn("DISPATCHED", out)
+
+    def test_failed_seforim_children_go_through_the_new_handler(self):
+        loop = SCRIPT.read_text(encoding="utf-8").split("for saga_run in $RUNS; do", 1)[1]
+        self.assertIn('handle_failed_seforim_child "$sef_run" "$ot_run"', loop)
+        self.assertNotIn('rerun_failed_child Otzaria/SeforimLibrary "$sef_run"', loop)
 
 
 if __name__ == "__main__":
