@@ -34,6 +34,16 @@ jobs:
             .github/scripts
             .github/workflows
           persist-credentials: false
+      # Observations only: cache loss repeats an alert/log read. Live API reads
+      # still authorize every dispatch and prove every completed stage.
+      - name: Restore reconciler observations
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/saga-reconciler
+          key: saga-observations-v1-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            saga-observations-v1-${{ github.ref }}-
       # The contract self-test guards the reconciler, but it must never stand
       # between a stuck saga and its recovery: it reports separately and the
       # job is failed at the end instead of before any API call is made.
@@ -44,7 +54,17 @@ jobs:
       - name: Reconcile every open retained saga
         env:
           GH_TOKEN: ${{ secrets.PIPELINE_TOKEN }}
+          SAGA_RECONCILE_STATE_FILE: ${{ runner.temp }}/saga-reconciler/observations.json
         run: bash .github/scripts/reconcile_sagas.sh
+      # The first observation intentionally fails the job. Save it on that path
+      # too, or every cold hosted runner would announce the same state again.
+      - name: Save reconciler observations even after a failed tick
+        if: always()
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/saga-reconciler
+          key: saga-observations-v1-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Fail on a failed reconciler self-test
         # `always()`: the annotation must survive a reconciler failure in the
         # same job, or a broken self-test would be invisible exactly when it matters.

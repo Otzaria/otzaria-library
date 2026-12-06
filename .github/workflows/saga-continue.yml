@@ -22,6 +22,14 @@ on:
       child_run_id:
         required: true
         type: string
+      # Set only by reconcile-sagas when it relaunches a failed Seforim build at a
+      # newer control head: a successful LinkerToOtzaria relink-recovery run of
+      # this saga, so the rebuild reuses its links instead of a full relink.  The
+      # Seforim build's own preflight still decides whether the run is acceptable.
+      relink_recovery_run_id:
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -272,10 +280,17 @@ jobs:
           PRIVATE_REPO: ${{ vars.PRIVATE_BOOKS_REPO }}
           PRIVATE_TAG: ${{ vars.PRIVATE_BOOKS_TAG }}
           PRIVATE_ASSET_SHA: ${{ vars.PRIVATE_BOOKS_ASSET_SHA256 }}
+          RELINK_RECOVERY_RUN_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.relink_recovery_run_id || '' }}
         shell: bash
         run: |
           set -euo pipefail
           title="manual-generate-release correlation=$CORRELATION_ID"
+          recovery_args=()
+          if [ -n "$RELINK_RECOVERY_RUN_ID" ]; then
+            [[ "$RELINK_RECOVERY_RUN_ID" =~ ^[1-9][0-9]*$ ]] || {
+              echo "::error::relink_recovery_run_id must be a run id"; exit 1; }
+            recovery_args=(-f relink_recovery_run_id="$RELINK_RECOVERY_RUN_ID")
+          fi
           private_args=()
           if [ -n "$PRIVATE_REPO$PRIVATE_TAG$PRIVATE_ASSET_SHA" ]; then
             if ! [[ "$PRIVATE_REPO" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$ \
@@ -317,7 +332,7 @@ jobs:
             -f fordb_tag="$FORDB_TAG" -f fordb_archive_sha256="$FORDB_ARCHIVE_SHA" \
             -f expected_links_commit="$EXPECTED_COMMIT" -f otzaria_target_commit="$EXPECTED_COMMIT" \
             -f correlation_id="$CORRELATION_ID" -f saga_run_id="$SAGA_RUN_ID" \
-            -f saga_run_attempt="$SAGA_RUN_ATTEMPT" "${private_args[@]}"
+            -f saga_run_attempt="$SAGA_RUN_ATTEMPT" "${private_args[@]}" "${recovery_args[@]}"
           echo "Seforim child submission accepted; S1 complete."
       - name: Re-download authoritative Otzaria result for S2
         id: s2_otzaria

@@ -146,7 +146,7 @@ class SagaWorkflowContractTest(unittest.TestCase):
         reconciler = (self.root / ".github" / "scripts" / "reconcile_sagas.sh").read_text()
         self.assertIn('find_seforim_child', reconciler)
         self.assertIn('compare/$payload...$head', reconciler)
-        self.assertIn('multiple active Seforim children', reconciler)
+        self.assertIn('Seforim children are active at once', reconciler)
         self.assertIn('$2=="completed" && $3=="success"', reconciler)
         # The exact control-head match was deliberately dropped: a hotfix may
         # advance the workflow head while the pinned build is still running, so

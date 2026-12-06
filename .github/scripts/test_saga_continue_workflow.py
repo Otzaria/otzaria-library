@@ -69,6 +69,16 @@ class SagaContinueWorkflowContractTest(unittest.TestCase):
         self.assertIn("pipeline-result-run-$CALLBACK_CHILD_RUN_ID-$CALLBACK_CHILD_RUN_ATTEMPT", self.workflow)
         self.assertIn("saga-state-$correlation_sha-attempt-$REQUEST_SAGA_RUN_ATTEMPT", self.workflow)
 
+    def test_s1_hands_a_relink_recovery_on_to_the_seforim_build(self):
+        self.assertIn("      relink_recovery_run_id:\n        required: false\n", self.workflow)
+        step = self.step("Idempotently dispatch exact pinned Seforim build")
+        self.assertIn("inputs.relink_recovery_run_id", step)
+        self.assertIn('[[ "$RELINK_RECOVERY_RUN_ID" =~ ^[1-9][0-9]*$ ]]', step)
+        self.assertIn('recovery_args=(-f relink_recovery_run_id="$RELINK_RECOVERY_RUN_ID")', step)
+        self.assertIn('"${private_args[@]}" "${recovery_args[@]}"', step)
+        # The run name is the continuation's identity; the new input stays out of it.
+        self.assertNotIn("relink_recovery", self.workflow.split("\n", 2)[1])
+
 
 if __name__ == "__main__":
     unittest.main()
