@@ -90028,6 +90028,19 @@
       },
       "commit": null,
       "changeSetId": "6b0f0c02b055102a709bae1e"
+    },
+    {
+      "id": 6662,
+      "kind": "rename",
+      "old": {
+        "bookName": "שו״ת מהר״ף",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "שו״ת מהרי״ף",
+        "authorName": ""
+      },
+      "commit": "99a7cc0c83aa940cc75a292fddb0f3bb2dded9e1"
     }
   ]
 }
