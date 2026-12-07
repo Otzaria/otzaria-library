@@ -18,6 +18,7 @@ mapping = {
     "yam-HaHachmaToOtzaria": "yam-HaHachma",
     "National-LibraryToOtzaria": "National-Library",
     "BeitAharonVeYisraelToOtzaria": "Beit-Aharon-VeYisrael",
+    "hameshivToOtzaria": "Hameshiv",
 }
 
 
@@ -54,6 +55,7 @@ folders = (
     "yam-HaHachmaToOtzaria/ספרים/אוצריא",
     "National-LibraryToOtzaria/ספרים/אוצריא",
     "BeitAharonVeYisraelToOtzaria/ספרים/אוצריא",
+    "hameshivToOtzaria/ספרים/אוצריא",
 )
 
 folders_path = [Path(folder) for folder in folders]

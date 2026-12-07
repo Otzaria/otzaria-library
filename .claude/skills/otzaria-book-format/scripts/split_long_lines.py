@@ -40,6 +40,7 @@ BOOK_SOURCES = [
     'tashmaToOtzaria', 'sefariaToOtzaria/sefaria_export', 'sefariaToOtzaria/sefaria_api', 'MoreBooks', 'KSK',
     'wikiJewishBooksToOtzaria', 'wikisourceToOtzaria', 'ToratEmetToOtzaria', 'pninimToOtzaria',
     'National-LibraryToOtzaria', 'yam-HaHachmaToOtzaria', 'BeitAharonVeYisraelToOtzaria',
+    'hameshivToOtzaria',
 ]
 BOOK_ROOTS = [s + '/ספרים/' + OTZ for s in BOOK_SOURCES]
 # Same test as HearotCompanionMerge.isMergeableCompanionTitle in SeforimLibrary.

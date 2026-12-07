@@ -13,7 +13,8 @@ folders = (
     "wikiJewishBooksToOtzaria",
     "ToratEmetToOtzaria",
     "wikisourceToOtzaria",
-    "pninimToOtzaria"
+    "pninimToOtzaria",
+    "hameshivToOtzaria"
 )
 
 folders_path = [Path(folder) for folder in folders]

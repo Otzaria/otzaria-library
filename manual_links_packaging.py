@@ -48,6 +48,7 @@ BOOK_ROOTS = (
     "National-LibraryToOtzaria/ספרים/אוצריא",
     "yam-HaHachmaToOtzaria/ספרים/אוצריא",
     "BeitAharonVeYisraelToOtzaria/ספרים/אוצריא",
+    "hameshivToOtzaria/ספרים/אוצריא",
 )
 
 

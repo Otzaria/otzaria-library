@@ -221,6 +221,16 @@ the library for [otzaria](https://github.com/Otzaria/otzaria) app, with the scri
 
 ---
 
+#### המשיב (hameshiv) - תיקיית `hameshivToOtzaria`
+
+**טקסטים:** נקראו ב־OCR של [המשיב](https://hameshiv.com) מסריקות (רובן מ־HebrewBooks), ונמסרו לאוצריא
+בלי תנאים. בקשה אחת: קרדיט מפורש, והוא מוצג בבאנר בראש כל ספר.  
+**מקור:** [hameshiv-otzaria-books](https://github.com/MOSHEBUCK/hameshiv-otzaria-books)
+
+[פרטים נוספים](hameshivToOtzaria/README.md)
+
+---
+
 #### ספרים נוספים - תיקיית `MoreBooks`
 
 **טקסטים וסקריפטים:** Personal Use License 1.0 (שימוש אישי בלבד)

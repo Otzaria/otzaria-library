@@ -43,6 +43,7 @@ pninimToOtzaria/ספרים/אוצריא
 National-LibraryToOtzaria/ספרים/אוצריא
 yam-HaHachmaToOtzaria/ספרים/אוצריא
 BeitAharonVeYisraelToOtzaria/ספרים/אוצריא
+hameshivToOtzaria/ספרים/אוצריא
 ```
 
 אותה רשימה משוכפלת כ־`PACKAGED_PREFIXES` ב־[validate_fordb_book_names.py:186](.github/scripts/validate_fordb_book_names.py#L186)
@@ -75,7 +76,7 @@ BeitAharonVeYisraelToOtzaria/ספרים/אוצריא
 
 - **ספר של המאגר הזה** (Dicta / MoreBooks / OnYourWay / Orayta / ToratEmet /
   pninim / Ben-Yehuda / wikisource / tashma / wikiJewishBooks / National-Library /
-  yam-HaHachma / KSK / BeitAharonVeYisrael):
+  yam-HaHachma / KSK / BeitAharonVeYisrael / hameshiv):
   הקטגוריה נגזרת מ**נתיב התיקייה הפיזי בתוך `BOOK_ROOTS`**. מזיזים את הקובץ ב־git.
   `ForDB/book_moves.csv` **לא** מיועד לספרים אלה.
 - **ספר של ספריא** (`source.name='Sefaria'`): אין קובץ מקומי, הוא נוצר בזמן הבנייה

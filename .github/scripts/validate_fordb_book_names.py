@@ -252,6 +252,7 @@ PACKAGED_PREFIXES = (
     "National-LibraryToOtzaria/ספרים/אוצריא/",
     "yam-HaHachmaToOtzaria/ספרים/אוצריא/",
     "BeitAharonVeYisraelToOtzaria/ספרים/אוצריא/",
+    "hameshivToOtzaria/ספרים/אוצריא/",
 )
 
 # תיקיות הנארזות יחד ל-otzaria_latest.zip (בדיקת כפילויות שמות בתוך אותו ZIP).
