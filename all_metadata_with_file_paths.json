@@ -405336,14 +405336,16 @@
     "pubPlaceStringHe": null,
     "heCategories": [
       "הלכה",
-      "ספרי מצוות"
+      "ספרי מצוות",
+      "ספר מצוות גדול",
+      "מפרשים"
     ],
     "categories": [
       "Halakhah"
     ],
     "publisher": "ים החכמה",
     "Sourcefolder": "yam-HaHachma",
-    "file_path": "yam-HaHachmaToOtzaria/ספרים/אוצריא/הלכה/ספרי מצוות/הגהות רבי העשיל על הסמג.txt"
+    "file_path": "yam-HaHachmaToOtzaria/ספרים/אוצריא/הלכה/ספרי מצוות/ספר מצוות גדול/מפרשים/הגהות רבי העשיל על הסמג.txt"
   },
   {
     "heAuthors": [
@@ -405360,7 +405362,6 @@
     "pubPlaceStringHe": null,
     "heCategories": [
       "משנה",
-      "מפרשים",
       "אחרונים"
     ],
     "categories": [
@@ -405368,7 +405369,7 @@
     ],
     "publisher": "ים החכמה",
     "Sourcefolder": "yam-HaHachma",
-    "file_path": "yam-HaHachmaToOtzaria/ספרים/אוצריא/משנה/מפרשים/אחרונים/זכרון לאברהם.txt"
+    "file_path": "yam-HaHachmaToOtzaria/ספרים/אוצריא/משנה/אחרונים/זכרון לאברהם.txt"
   },
   {
     "heAuthors": [
