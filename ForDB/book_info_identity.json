@@ -90769,6 +90769,20 @@
       },
       "commit": null,
       "changeSetId": "baf81a20e123be38cd7db69f"
+    },
+    {
+      "id": 6715,
+      "kind": "rename",
+      "old": {
+        "bookName": "שו\"ת מהרש\"ם חלק ב",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "שו\"ת מהרש\"ם חלק ב",
+        "authorName": "שלום מרדכי ב\"ר משה הכהן שבדרון"
+      },
+      "commit": null,
+      "changeSetId": "6b19d006a61995c401bd0047"
     }
   ]
 }
