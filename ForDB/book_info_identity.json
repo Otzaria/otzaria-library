@@ -90797,6 +90797,20 @@
       },
       "commit": null,
       "changeSetId": "6b19cec1a61995c401bcff4e"
+    },
+    {
+      "id": 6717,
+      "kind": "rename",
+      "old": {
+        "bookName": "שו״ת מהרש״ם חלק ד",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "שו״ת מהרש״ם חלק ד",
+        "authorName": "רבי שלום מרדכי [המהרש\"ם] הכהן שבדרון"
+      },
+      "commit": null,
+      "changeSetId": "6b19cf72a61995c401bd0002"
     }
   ]
 }
