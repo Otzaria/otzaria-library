@@ -36,6 +36,11 @@
 `footnotes`. `HearotCompanionMerge` ב־SeforimLibrary ממזג אותם בבניית ה־DB ומדכא
 את ספר ההערות.
 
+מקור סרוק עם הערות בסוף כל עמוד (בלוק «הערות» באמצע הפסקה, גלישת הערה לבלוק הבא,
+ספרות ש־OCR שיבש): `.claude/skills/otzaria-book-format/scripts/footnotes_to_sidecar.py build`
+מפרק לשני הספרים ול־`_links.json`, מיישר את הסמנים מול ההערות ומפיק דוח של כל מה שדורש
+עין; `check` בודק שלישייה קיימת מול חוזה המיזוג.
+
 **אל תכתוב `<sup class="footnote-marker">` + `<i class="footnote">` לתוך שורת
 הבסיס** — `Generator.kt` (otzariasqlite, ~שורה 923) **פוסל** את המיזוג אם שורת
 הבסיס כבר נושאת `class="footnote`.
