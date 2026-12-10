@@ -113,10 +113,10 @@
   },
   {
     "line_index_1": 20,
-    "heRef_2": "גיטין ז., ז",
+    "heRef_2": "גיטין ז., יג",
     "path_2": "גיטין.txt",
-    "line_index_2": 160,
-    "ref_2": "Gittin 7a:7",
+    "line_index_2": 166,
+    "ref_2": "Gittin 7a:13",
     "Conection Type": "source"
   },
   {
@@ -144,11 +144,11 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 24,
-    "heRef_2": "גיטין ז., יג",
+    "line_index_1": 26,
+    "heRef_2": "גיטין ז., כ",
     "path_2": "גיטין.txt",
-    "line_index_2": 166,
-    "ref_2": "Gittin 7a:13",
+    "line_index_2": 173,
+    "ref_2": "Gittin 7a:20",
     "Conection Type": "source"
   },
   {
@@ -184,23 +184,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 31,
-    "heRef_2": "גיטין ז., כ",
-    "path_2": "גיטין.txt",
-    "line_index_2": 173,
-    "ref_2": "Gittin 7a:20",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 32,
-    "heRef_2": "גיטין ז., כ",
-    "path_2": "גיטין.txt",
-    "line_index_2": 173,
-    "ref_2": "Gittin 7a:20",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 35,
+    "line_index_1": 33,
     "heRef_2": "גיטין לה., ב",
     "path_2": "גיטין.txt",
     "line_index_2": 1015,
@@ -208,7 +192,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 36,
+    "line_index_1": 34,
     "heRef_2": "גיטין לה., ב",
     "path_2": "גיטין.txt",
     "line_index_2": 1015,
@@ -216,7 +200,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 43,
+    "line_index_1": 41,
     "heRef_2": "גיטין מה., כ",
     "path_2": "גיטין.txt",
     "line_index_2": 1378,
@@ -224,7 +208,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 44,
+    "line_index_1": 42,
     "heRef_2": "גיטין מה., כ",
     "path_2": "גיטין.txt",
     "line_index_2": 1378,
@@ -232,7 +216,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 50,
+    "line_index_1": 48,
     "heRef_2": "גיטין נב., יג",
     "path_2": "גיטין.txt",
     "line_index_2": 1618,
@@ -240,7 +224,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 68,
+    "line_index_1": 65,
     "heRef_2": "גיטין נו., ו",
     "path_2": "גיטין.txt",
     "line_index_2": 1766,
@@ -248,11 +232,35 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 69,
+    "line_index_1": 66,
     "heRef_2": "גיטין נו., ו",
     "path_2": "גיטין.txt",
     "line_index_2": 1766,
     "ref_2": "Gittin 56a:6",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 67,
+    "heRef_2": "גיטין נו., ח",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1768,
+    "ref_2": "Gittin 56a:8",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 68,
+    "heRef_2": "גיטין נו., ח",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1768,
+    "ref_2": "Gittin 56a:8",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 69,
+    "heRef_2": "גיטין נו., ח",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1768,
+    "ref_2": "Gittin 56a:8",
     "Conection Type": "source"
   },
   {
@@ -329,78 +337,46 @@
   },
   {
     "line_index_1": 79,
-    "heRef_2": "גיטין נו., ח",
+    "heRef_2": "גיטין נו., יא",
     "path_2": "גיטין.txt",
-    "line_index_2": 1768,
-    "ref_2": "Gittin 56a:8",
+    "line_index_2": 1771,
+    "ref_2": "Gittin 56a:11",
     "Conection Type": "source"
   },
   {
     "line_index_1": 80,
-    "heRef_2": "גיטין נו., ח",
+    "heRef_2": "גיטין נו., יא",
     "path_2": "גיטין.txt",
-    "line_index_2": 1768,
-    "ref_2": "Gittin 56a:8",
+    "line_index_2": 1771,
+    "ref_2": "Gittin 56a:11",
     "Conection Type": "source"
   },
   {
     "line_index_1": 81,
-    "heRef_2": "גיטין נו., ח",
+    "heRef_2": "גיטין נו., יא",
     "path_2": "גיטין.txt",
-    "line_index_2": 1768,
-    "ref_2": "Gittin 56a:8",
+    "line_index_2": 1771,
+    "ref_2": "Gittin 56a:11",
     "Conection Type": "source"
   },
   {
     "line_index_1": 82,
-    "heRef_2": "גיטין נו., ח",
+    "heRef_2": "גיטין נו., טו",
     "path_2": "גיטין.txt",
-    "line_index_2": 1768,
-    "ref_2": "Gittin 56a:8",
+    "line_index_2": 1775,
+    "ref_2": "Gittin 56a:15",
     "Conection Type": "source"
   },
   {
     "line_index_1": 83,
-    "heRef_2": "גיטין נו., יא",
+    "heRef_2": "גיטין נו., טו",
     "path_2": "גיטין.txt",
-    "line_index_2": 1771,
-    "ref_2": "Gittin 56a:11",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 84,
-    "heRef_2": "גיטין נו., יא",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1771,
-    "ref_2": "Gittin 56a:11",
+    "line_index_2": 1775,
+    "ref_2": "Gittin 56a:15",
     "Conection Type": "source"
   },
   {
     "line_index_1": 85,
-    "heRef_2": "גיטין נו., יא",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1771,
-    "ref_2": "Gittin 56a:11",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 86,
-    "heRef_2": "גיטין נו., טו",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1775,
-    "ref_2": "Gittin 56a:15",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 87,
-    "heRef_2": "גיטין נו., טו",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1775,
-    "ref_2": "Gittin 56a:15",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 89,
     "heRef_2": "גיטין נו:, ג",
     "path_2": "גיטין.txt",
     "line_index_2": 1782,
@@ -408,31 +384,39 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 90,
+    "line_index_1": 86,
     "heRef_2": "גיטין נו:, ה",
     "path_2": "גיטין.txt",
     "line_index_2": 1784,
     "ref_2": "Gittin 56b:5",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 87,
+    "heRef_2": "גיטין נו:, ה",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1784,
+    "ref_2": "Gittin 56b:5",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 90,
+    "heRef_2": "גיטין נו:, ט",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1788,
+    "ref_2": "Gittin 56b:9",
     "Conection Type": "source"
   },
   {
     "line_index_1": 91,
-    "heRef_2": "גיטין נו:, ה",
+    "heRef_2": "גיטין נו:, ט",
     "path_2": "גיטין.txt",
-    "line_index_2": 1784,
-    "ref_2": "Gittin 56b:5",
+    "line_index_2": 1788,
+    "ref_2": "Gittin 56b:9",
     "Conection Type": "source"
   },
   {
     "line_index_1": 92,
-    "heRef_2": "גיטין נו:, ה",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1784,
-    "ref_2": "Gittin 56b:5",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 96,
     "heRef_2": "גיטין נו:, ט",
     "path_2": "גיטין.txt",
     "line_index_2": 1788,
@@ -440,23 +424,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 97,
-    "heRef_2": "גיטין נו:, ט",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1788,
-    "ref_2": "Gittin 56b:9",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 98,
-    "heRef_2": "גיטין נו:, ט",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1788,
-    "ref_2": "Gittin 56b:9",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 99,
+    "line_index_1": 93,
     "heRef_2": "גיטין נו:, יא",
     "path_2": "גיטין.txt",
     "line_index_2": 1790,
@@ -464,7 +432,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 100,
+    "line_index_1": 94,
     "heRef_2": "גיטין נו:, יג",
     "path_2": "גיטין.txt",
     "line_index_2": 1792,
@@ -472,7 +440,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 101,
+    "line_index_1": 95,
     "heRef_2": "גיטין נו:, יג",
     "path_2": "גיטין.txt",
     "line_index_2": 1792,
@@ -480,7 +448,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 103,
+    "line_index_1": 97,
     "heRef_2": "גיטין נו:, טו",
     "path_2": "גיטין.txt",
     "line_index_2": 1794,
@@ -488,71 +456,71 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 104,
+    "line_index_1": 98,
     "heRef_2": "גיטין נו:, יז",
     "path_2": "גיטין.txt",
     "line_index_2": 1796,
     "ref_2": "Gittin 56b:17",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 99,
+    "heRef_2": "גיטין נו:, יז",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1796,
+    "ref_2": "Gittin 56b:17",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 100,
+    "heRef_2": "גיטין נו:, יז",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1796,
+    "ref_2": "Gittin 56b:17",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 101,
+    "heRef_2": "גיטין נו:, יח",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1797,
+    "ref_2": "Gittin 56b:18",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 102,
+    "heRef_2": "גיטין נו:, יח",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1797,
+    "ref_2": "Gittin 56b:18",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 103,
+    "heRef_2": "גיטין נו:, יח",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1797,
+    "ref_2": "Gittin 56b:18",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 104,
+    "heRef_2": "גיטין נו:, יח",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1797,
+    "ref_2": "Gittin 56b:18",
     "Conection Type": "source"
   },
   {
     "line_index_1": 105,
-    "heRef_2": "גיטין נו:, יז",
+    "heRef_2": "גיטין נו:, יח",
     "path_2": "גיטין.txt",
-    "line_index_2": 1796,
-    "ref_2": "Gittin 56b:17",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 106,
-    "heRef_2": "גיטין נו:, יז",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1796,
-    "ref_2": "Gittin 56b:17",
+    "line_index_2": 1797,
+    "ref_2": "Gittin 56b:18",
     "Conection Type": "source"
   },
   {
     "line_index_1": 107,
-    "heRef_2": "גיטין נו:, יח",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1797,
-    "ref_2": "Gittin 56b:18",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 108,
-    "heRef_2": "גיטין נו:, יח",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1797,
-    "ref_2": "Gittin 56b:18",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 109,
-    "heRef_2": "גיטין נו:, יח",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1797,
-    "ref_2": "Gittin 56b:18",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 110,
-    "heRef_2": "גיטין נו:, יח",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1797,
-    "ref_2": "Gittin 56b:18",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 111,
-    "heRef_2": "גיטין נו:, יח",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1797,
-    "ref_2": "Gittin 56b:18",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 113,
     "heRef_2": "גיטין נז., א",
     "path_2": "גיטין.txt",
     "line_index_2": 1799,
@@ -560,63 +528,63 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 115,
+    "line_index_1": 109,
     "heRef_2": "גיטין נז., ד",
     "path_2": "גיטין.txt",
     "line_index_2": 1802,
     "ref_2": "Gittin 57a:4",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 110,
+    "heRef_2": "גיטין נז., ד",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1802,
+    "ref_2": "Gittin 57a:4",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 111,
+    "heRef_2": "גיטין נז., ד",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1802,
+    "ref_2": "Gittin 57a:4",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 112,
+    "heRef_2": "גיטין נז., ד",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1802,
+    "ref_2": "Gittin 57a:4",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 113,
+    "heRef_2": "גיטין נז., ו",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1804,
+    "ref_2": "Gittin 57a:6",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 114,
+    "heRef_2": "גיטין נז., ו",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1804,
+    "ref_2": "Gittin 57a:6",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 115,
+    "heRef_2": "גיטין נז., ו",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1804,
+    "ref_2": "Gittin 57a:6",
     "Conection Type": "source"
   },
   {
     "line_index_1": 116,
-    "heRef_2": "גיטין נז., ד",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1802,
-    "ref_2": "Gittin 57a:4",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 117,
-    "heRef_2": "גיטין נז., ד",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1802,
-    "ref_2": "Gittin 57a:4",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 118,
-    "heRef_2": "גיטין נז., ד",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1802,
-    "ref_2": "Gittin 57a:4",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 119,
-    "heRef_2": "גיטין נז., ו",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1804,
-    "ref_2": "Gittin 57a:6",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 120,
-    "heRef_2": "גיטין נז., ו",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1804,
-    "ref_2": "Gittin 57a:6",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 121,
-    "heRef_2": "גיטין נז., ו",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1804,
-    "ref_2": "Gittin 57a:6",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 122,
     "heRef_2": "גיטין נז., ט",
     "path_2": "גיטין.txt",
     "line_index_2": 1807,
@@ -624,11 +592,59 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 123,
+    "line_index_1": 117,
     "heRef_2": "גיטין נז., י",
     "path_2": "גיטין.txt",
     "line_index_2": 1808,
     "ref_2": "Gittin 57a:10",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 118,
+    "heRef_2": "גיטין נז., יא",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1809,
+    "ref_2": "Gittin 57a:11",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 119,
+    "heRef_2": "גיטין נז., יא",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1809,
+    "ref_2": "Gittin 57a:11",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 120,
+    "heRef_2": "גיטין נז., יא",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1809,
+    "ref_2": "Gittin 57a:11",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 121,
+    "heRef_2": "גיטין נז., יא",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1809,
+    "ref_2": "Gittin 57a:11",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 122,
+    "heRef_2": "גיטין נז., יא",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1809,
+    "ref_2": "Gittin 57a:11",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 123,
+    "heRef_2": "גיטין נז., יא",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1809,
+    "ref_2": "Gittin 57a:11",
     "Conection Type": "source"
   },
   {
@@ -657,118 +673,70 @@
   },
   {
     "line_index_1": 127,
-    "heRef_2": "גיטין נז., יא",
+    "heRef_2": "גיטין נז., יד",
     "path_2": "גיטין.txt",
-    "line_index_2": 1809,
-    "ref_2": "Gittin 57a:11",
+    "line_index_2": 1812,
+    "ref_2": "Gittin 57a:14",
     "Conection Type": "source"
   },
   {
     "line_index_1": 128,
-    "heRef_2": "גיטין נז., יא",
+    "heRef_2": "גיטין נז., יד",
     "path_2": "גיטין.txt",
-    "line_index_2": 1809,
-    "ref_2": "Gittin 57a:11",
+    "line_index_2": 1812,
+    "ref_2": "Gittin 57a:14",
     "Conection Type": "source"
   },
   {
     "line_index_1": 129,
-    "heRef_2": "גיטין נז., יא",
+    "heRef_2": "גיטין נז., יד",
     "path_2": "גיטין.txt",
-    "line_index_2": 1809,
-    "ref_2": "Gittin 57a:11",
+    "line_index_2": 1812,
+    "ref_2": "Gittin 57a:14",
     "Conection Type": "source"
   },
   {
     "line_index_1": 130,
-    "heRef_2": "גיטין נז., יא",
+    "heRef_2": "גיטין נז., כא",
     "path_2": "גיטין.txt",
-    "line_index_2": 1809,
-    "ref_2": "Gittin 57a:11",
+    "line_index_2": 1819,
+    "ref_2": "Gittin 57a:21",
     "Conection Type": "source"
   },
   {
     "line_index_1": 131,
-    "heRef_2": "גיטין נז., יא",
+    "heRef_2": "גיטין נז., כא",
     "path_2": "גיטין.txt",
-    "line_index_2": 1809,
-    "ref_2": "Gittin 57a:11",
+    "line_index_2": 1819,
+    "ref_2": "Gittin 57a:21",
     "Conection Type": "source"
   },
   {
     "line_index_1": 132,
-    "heRef_2": "גיטין נז., יא",
+    "heRef_2": "גיטין נז., כב",
     "path_2": "גיטין.txt",
-    "line_index_2": 1809,
-    "ref_2": "Gittin 57a:11",
+    "line_index_2": 1820,
+    "ref_2": "Gittin 57a:22",
     "Conection Type": "source"
   },
   {
     "line_index_1": 133,
-    "heRef_2": "גיטין נז., יד",
+    "heRef_2": "גיטין נז., כב",
     "path_2": "גיטין.txt",
-    "line_index_2": 1812,
-    "ref_2": "Gittin 57a:14",
+    "line_index_2": 1820,
+    "ref_2": "Gittin 57a:22",
     "Conection Type": "source"
   },
   {
     "line_index_1": 134,
-    "heRef_2": "גיטין נז., יד",
+    "heRef_2": "גיטין נז., כב",
     "path_2": "גיטין.txt",
-    "line_index_2": 1812,
-    "ref_2": "Gittin 57a:14",
+    "line_index_2": 1820,
+    "ref_2": "Gittin 57a:22",
     "Conection Type": "source"
   },
   {
     "line_index_1": 135,
-    "heRef_2": "גיטין נז., יד",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1812,
-    "ref_2": "Gittin 57a:14",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 136,
-    "heRef_2": "גיטין נז., כא",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1819,
-    "ref_2": "Gittin 57a:21",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 137,
-    "heRef_2": "גיטין נז., כא",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1819,
-    "ref_2": "Gittin 57a:21",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 138,
-    "heRef_2": "גיטין נז., כב",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1820,
-    "ref_2": "Gittin 57a:22",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 139,
-    "heRef_2": "גיטין נז., כב",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1820,
-    "ref_2": "Gittin 57a:22",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 140,
-    "heRef_2": "גיטין נז., כב",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1820,
-    "ref_2": "Gittin 57a:22",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 141,
     "heRef_2": "גיטין נז., כג",
     "path_2": "גיטין.txt",
     "line_index_2": 1821,
@@ -776,7 +744,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 143,
+    "line_index_1": 137,
     "heRef_2": "גיטין נז:, א",
     "path_2": "גיטין.txt",
     "line_index_2": 1823,
@@ -784,7 +752,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 144,
+    "line_index_1": 138,
     "heRef_2": "גיטין נז:, ו",
     "path_2": "גיטין.txt",
     "line_index_2": 1828,
@@ -792,7 +760,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 145,
+    "line_index_1": 139,
     "heRef_2": "גיטין נז:, ט",
     "path_2": "גיטין.txt",
     "line_index_2": 1831,
@@ -800,63 +768,63 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 146,
+    "line_index_1": 140,
     "heRef_2": "גיטין נז:, י",
     "path_2": "גיטין.txt",
     "line_index_2": 1832,
     "ref_2": "Gittin 57b:10",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 141,
+    "heRef_2": "גיטין נז:, י",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1832,
+    "ref_2": "Gittin 57b:10",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 142,
+    "heRef_2": "גיטין נז:, יא",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1833,
+    "ref_2": "Gittin 57b:11",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 143,
+    "heRef_2": "גיטין נז:, יא",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1833,
+    "ref_2": "Gittin 57b:11",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 144,
+    "heRef_2": "גיטין נז:, יא",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1833,
+    "ref_2": "Gittin 57b:11",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 145,
+    "heRef_2": "גיטין נז:, כ",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1842,
+    "ref_2": "Gittin 57b:20",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 146,
+    "heRef_2": "גיטין נז:, כ",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1842,
+    "ref_2": "Gittin 57b:20",
     "Conection Type": "source"
   },
   {
     "line_index_1": 147,
-    "heRef_2": "גיטין נז:, י",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1832,
-    "ref_2": "Gittin 57b:10",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 148,
-    "heRef_2": "גיטין נז:, יא",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1833,
-    "ref_2": "Gittin 57b:11",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 149,
-    "heRef_2": "גיטין נז:, יא",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1833,
-    "ref_2": "Gittin 57b:11",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 150,
-    "heRef_2": "גיטין נז:, יא",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1833,
-    "ref_2": "Gittin 57b:11",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 151,
-    "heRef_2": "גיטין נז:, כ",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1842,
-    "ref_2": "Gittin 57b:20",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 152,
-    "heRef_2": "גיטין נז:, כ",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1842,
-    "ref_2": "Gittin 57b:20",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 153,
     "heRef_2": "גיטין נז:, כב",
     "path_2": "גיטין.txt",
     "line_index_2": 1844,
@@ -864,7 +832,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 162,
+    "line_index_1": 155,
     "heRef_2": "גיטין נח., ד",
     "path_2": "גיטין.txt",
     "line_index_2": 1849,
@@ -872,7 +840,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 163,
+    "line_index_1": 156,
     "heRef_2": "גיטין נח., ד",
     "path_2": "גיטין.txt",
     "line_index_2": 1849,
@@ -880,7 +848,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 164,
+    "line_index_1": 157,
     "heRef_2": "גיטין נח., ד",
     "path_2": "גיטין.txt",
     "line_index_2": 1849,
@@ -888,7 +856,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 167,
+    "line_index_1": 160,
     "heRef_2": "גיטין נח., ט",
     "path_2": "גיטין.txt",
     "line_index_2": 1854,
@@ -896,7 +864,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 168,
+    "line_index_1": 161,
     "heRef_2": "גיטין נח., יד",
     "path_2": "גיטין.txt",
     "line_index_2": 1859,
@@ -904,7 +872,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 169,
+    "line_index_1": 162,
     "heRef_2": "גיטין נח., יד",
     "path_2": "גיטין.txt",
     "line_index_2": 1859,
@@ -912,7 +880,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 170,
+    "line_index_1": 163,
     "heRef_2": "גיטין נח., יד",
     "path_2": "גיטין.txt",
     "line_index_2": 1859,
@@ -920,7 +888,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 172,
+    "line_index_1": 165,
     "heRef_2": "גיטין ס:, ב",
     "path_2": "גיטין.txt",
     "line_index_2": 1950,
@@ -928,87 +896,87 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 173,
+    "line_index_1": 166,
     "heRef_2": "גיטין ס:, ה",
     "path_2": "גיטין.txt",
     "line_index_2": 1953,
     "ref_2": "Gittin 60b:5",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 167,
+    "heRef_2": "גיטין ס:, ה",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1953,
+    "ref_2": "Gittin 60b:5",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 168,
+    "heRef_2": "גיטין ס:, ה",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1953,
+    "ref_2": "Gittin 60b:5",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 169,
+    "heRef_2": "גיטין ס:, ו",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1954,
+    "ref_2": "Gittin 60b:6",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 170,
+    "heRef_2": "גיטין ס:, ו",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1954,
+    "ref_2": "Gittin 60b:6",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 171,
+    "heRef_2": "גיטין ס:, ו",
+    "path_2": "גיטין.txt",
+    "line_index_2": 1954,
+    "ref_2": "Gittin 60b:6",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 173,
+    "heRef_2": "גיטין סב., טו",
+    "path_2": "גיטין.txt",
+    "line_index_2": 2009,
+    "ref_2": "Gittin 62a:15",
     "Conection Type": "source"
   },
   {
     "line_index_1": 174,
-    "heRef_2": "גיטין ס:, ה",
+    "heRef_2": "גיטין סב., טו",
     "path_2": "גיטין.txt",
-    "line_index_2": 1953,
-    "ref_2": "Gittin 60b:5",
+    "line_index_2": 2009,
+    "ref_2": "Gittin 62a:15",
     "Conection Type": "source"
   },
   {
     "line_index_1": 175,
-    "heRef_2": "גיטין ס:, ה",
+    "heRef_2": "גיטין סב., טו",
     "path_2": "גיטין.txt",
-    "line_index_2": 1953,
-    "ref_2": "Gittin 60b:5",
+    "line_index_2": 2009,
+    "ref_2": "Gittin 62a:15",
     "Conection Type": "source"
   },
   {
     "line_index_1": 176,
-    "heRef_2": "גיטין ס:, ו",
+    "heRef_2": "גיטין סב., טז",
     "path_2": "גיטין.txt",
-    "line_index_2": 1954,
-    "ref_2": "Gittin 60b:6",
+    "line_index_2": 2010,
+    "ref_2": "Gittin 62a:16",
     "Conection Type": "source"
   },
   {
     "line_index_1": 177,
-    "heRef_2": "גיטין ס:, ו",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1954,
-    "ref_2": "Gittin 60b:6",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 178,
-    "heRef_2": "גיטין ס:, ו",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1954,
-    "ref_2": "Gittin 60b:6",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 179,
-    "heRef_2": "גיטין ס:, ו",
-    "path_2": "גיטין.txt",
-    "line_index_2": 1954,
-    "ref_2": "Gittin 60b:6",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 181,
-    "heRef_2": "גיטין סב., טו",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2009,
-    "ref_2": "Gittin 62a:15",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 182,
-    "heRef_2": "גיטין סב., טו",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2009,
-    "ref_2": "Gittin 62a:15",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 183,
-    "heRef_2": "גיטין סב., טו",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2009,
-    "ref_2": "Gittin 62a:15",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 184,
     "heRef_2": "גיטין סב., טז",
     "path_2": "גיטין.txt",
     "line_index_2": 2010,
@@ -1016,119 +984,95 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 185,
-    "heRef_2": "גיטין סב., טז",
+    "line_index_1": 191,
+    "heRef_2": "גיטין סח:, ג",
     "path_2": "גיטין.txt",
-    "line_index_2": 2010,
-    "ref_2": "Gittin 62a:16",
+    "line_index_2": 2231,
+    "ref_2": "Gittin 68b:3",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 192,
+    "heRef_2": "גיטין סח:, ג",
+    "path_2": "גיטין.txt",
+    "line_index_2": 2231,
+    "ref_2": "Gittin 68b:3",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 193,
+    "heRef_2": "גיטין סח:, ג",
+    "path_2": "גיטין.txt",
+    "line_index_2": 2231,
+    "ref_2": "Gittin 68b:3",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 194,
+    "heRef_2": "גיטין סח:, ג",
+    "path_2": "גיטין.txt",
+    "line_index_2": 2231,
+    "ref_2": "Gittin 68b:3",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 195,
+    "heRef_2": "גיטין סח:, ג",
+    "path_2": "גיטין.txt",
+    "line_index_2": 2231,
+    "ref_2": "Gittin 68b:3",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 196,
+    "heRef_2": "גיטין סח:, יד",
+    "path_2": "גיטין.txt",
+    "line_index_2": 2242,
+    "ref_2": "Gittin 68b:14",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 197,
+    "heRef_2": "גיטין סח:, יד",
+    "path_2": "גיטין.txt",
+    "line_index_2": 2242,
+    "ref_2": "Gittin 68b:14",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 198,
+    "heRef_2": "גיטין סח:, יד",
+    "path_2": "גיטין.txt",
+    "line_index_2": 2242,
+    "ref_2": "Gittin 68b:14",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 199,
+    "heRef_2": "גיטין סח:, טז",
+    "path_2": "גיטין.txt",
+    "line_index_2": 2244,
+    "ref_2": "Gittin 68b:16",
     "Conection Type": "source"
   },
   {
     "line_index_1": 200,
-    "heRef_2": "גיטין סח:, ג",
+    "heRef_2": "גיטין סח:, טז",
     "path_2": "גיטין.txt",
-    "line_index_2": 2231,
-    "ref_2": "Gittin 68b:3",
+    "line_index_2": 2244,
+    "ref_2": "Gittin 68b:16",
     "Conection Type": "source"
   },
   {
     "line_index_1": 201,
-    "heRef_2": "גיטין סח:, ג",
+    "heRef_2": "גיטין סח:, טז",
     "path_2": "גיטין.txt",
-    "line_index_2": 2231,
-    "ref_2": "Gittin 68b:3",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 202,
-    "heRef_2": "גיטין סח:, ג",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2231,
-    "ref_2": "Gittin 68b:3",
+    "line_index_2": 2244,
+    "ref_2": "Gittin 68b:16",
     "Conection Type": "source"
   },
   {
     "line_index_1": 203,
-    "heRef_2": "גיטין סח:, ג",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2231,
-    "ref_2": "Gittin 68b:3",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 204,
-    "heRef_2": "גיטין סח:, ג",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2231,
-    "ref_2": "Gittin 68b:3",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 205,
-    "heRef_2": "גיטין סח:, ג",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2231,
-    "ref_2": "Gittin 68b:3",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 206,
-    "heRef_2": "גיטין סח:, יד",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2242,
-    "ref_2": "Gittin 68b:14",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 207,
-    "heRef_2": "גיטין סח:, יד",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2242,
-    "ref_2": "Gittin 68b:14",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 208,
-    "heRef_2": "גיטין סח:, יד",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2242,
-    "ref_2": "Gittin 68b:14",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 209,
-    "heRef_2": "גיטין סח:, יד",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2242,
-    "ref_2": "Gittin 68b:14",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 210,
-    "heRef_2": "גיטין סח:, טז",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2244,
-    "ref_2": "Gittin 68b:16",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 211,
-    "heRef_2": "גיטין סח:, טז",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2244,
-    "ref_2": "Gittin 68b:16",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 212,
-    "heRef_2": "גיטין סח:, טז",
-    "path_2": "גיטין.txt",
-    "line_index_2": 2244,
-    "ref_2": "Gittin 68b:16",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 214,
     "heRef_2": "גיטין ע., יט",
     "path_2": "גיטין.txt",
     "line_index_2": 2307,
@@ -1136,7 +1080,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 217,
+    "line_index_1": 206,
     "heRef_2": "גיטין פח., טז",
     "path_2": "גיטין.txt",
     "line_index_2": 3081,
@@ -1144,7 +1088,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 218,
+    "line_index_1": 207,
     "heRef_2": "גיטין פח., כא",
     "path_2": "גיטין.txt",
     "line_index_2": 3086,
@@ -1152,7 +1096,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 220,
+    "line_index_1": 209,
     "heRef_2": "גיטין צ:, ז",
     "path_2": "גיטין.txt",
     "line_index_2": 3170,

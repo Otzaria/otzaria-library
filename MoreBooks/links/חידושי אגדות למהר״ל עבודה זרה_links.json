@@ -745,14 +745,6 @@
   },
   {
     "line_index_1": 110,
-    "heRef_2": "עבודה זרה יא:, ג",
-    "path_2": "עבודה זרה.txt",
-    "line_index_2": 311,
-    "ref_2": "Avodah Zarah 11b:3",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 111,
     "heRef_2": "עבודה זרה יא:, ד",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 312,
@@ -760,7 +752,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 113,
+    "line_index_1": 112,
     "heRef_2": "עבודה זרה יז., ד",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 464,
@@ -768,7 +760,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 114,
+    "line_index_1": 113,
     "heRef_2": "עבודה זרה יז., ז",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 467,
@@ -776,7 +768,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 115,
+    "line_index_1": 114,
     "heRef_2": "עבודה זרה יז., ג",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 463,
@@ -784,11 +776,19 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 116,
+    "line_index_1": 115,
     "heRef_2": "עבודה זרה יז., ח",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 468,
     "ref_2": "Avodah Zarah 17a:8",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 116,
+    "heRef_2": "עבודה זרה יז., יב",
+    "path_2": "עבודה זרה.txt",
+    "line_index_2": 472,
+    "ref_2": "Avodah Zarah 17a:12",
     "Conection Type": "source"
   },
   {
@@ -817,14 +817,6 @@
   },
   {
     "line_index_1": 120,
-    "heRef_2": "עבודה זרה יז., יב",
-    "path_2": "עבודה זרה.txt",
-    "line_index_2": 472,
-    "ref_2": "Avodah Zarah 17a:12",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 121,
     "heRef_2": "עבודה זרה יז., יג",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 473,
@@ -832,7 +824,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 122,
+    "line_index_1": 121,
     "heRef_2": "עבודה זרה יז., יד",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 474,
@@ -840,7 +832,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 124,
+    "line_index_1": 123,
     "heRef_2": "עבודה זרה יז:, ג",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 481,
@@ -848,11 +840,19 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 125,
+    "line_index_1": 124,
     "heRef_2": "עבודה זרה יז:, ה",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 483,
     "ref_2": "Avodah Zarah 17b:5",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 125,
+    "heRef_2": "עבודה זרה יז:, ו",
+    "path_2": "עבודה זרה.txt",
+    "line_index_2": 484,
+    "ref_2": "Avodah Zarah 17b:6",
     "Conection Type": "source"
   },
   {
@@ -881,14 +881,6 @@
   },
   {
     "line_index_1": 129,
-    "heRef_2": "עבודה זרה יז:, ו",
-    "path_2": "עבודה זרה.txt",
-    "line_index_2": 484,
-    "ref_2": "Avodah Zarah 17b:6",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 130,
     "heRef_2": "עבודה זרה יז:, יג",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 491,
@@ -896,7 +888,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 131,
+    "line_index_1": 130,
     "heRef_2": "עבודה זרה יז:, יד",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 492,
@@ -904,7 +896,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 132,
+    "line_index_1": 131,
     "heRef_2": "עבודה זרה יח., ה",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 498,
@@ -912,7 +904,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 133,
+    "line_index_1": 132,
+    "heRef_2": "עבודה זרה יח., ח",
+    "path_2": "עבודה זרה.txt",
+    "line_index_2": 501,
+    "ref_2": "Avodah Zarah 18a:8",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 134,
     "heRef_2": "עבודה זרה יח., ח",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 501,
@@ -929,18 +929,18 @@
   },
   {
     "line_index_1": 136,
-    "heRef_2": "עבודה זרה יח., ח",
-    "path_2": "עבודה זרה.txt",
-    "line_index_2": 501,
-    "ref_2": "Avodah Zarah 18a:8",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 137,
     "heRef_2": "עבודה זרה יח., י",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 503,
     "ref_2": "Avodah Zarah 18a:10",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 137,
+    "heRef_2": "עבודה זרה יח., יא",
+    "path_2": "עבודה זרה.txt",
+    "line_index_2": 504,
+    "ref_2": "Avodah Zarah 18a:11",
     "Conection Type": "source"
   },
   {
@@ -953,10 +953,10 @@
   },
   {
     "line_index_1": 139,
-    "heRef_2": "עבודה זרה יח., יא",
+    "heRef_2": "עבודה זרה יח., טז",
     "path_2": "עבודה זרה.txt",
-    "line_index_2": 504,
-    "ref_2": "Avodah Zarah 18a:11",
+    "line_index_2": 509,
+    "ref_2": "Avodah Zarah 18a:16",
     "Conection Type": "source"
   },
   {
@@ -984,15 +984,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 143,
-    "heRef_2": "עבודה זרה יח., טז",
-    "path_2": "עבודה זרה.txt",
-    "line_index_2": 509,
-    "ref_2": "Avodah Zarah 18a:16",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 145,
+    "line_index_1": 144,
     "heRef_2": "עבודה זרה יח:, יא",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 521,
@@ -1000,7 +992,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 146,
+    "line_index_1": 145,
     "heRef_2": "עבודה זרה יח:, יב",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 522,
@@ -1008,7 +1000,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 147,
+    "line_index_1": 146,
     "heRef_2": "עבודה זרה יח:, יג",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 523,
@@ -1016,11 +1008,19 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 148,
+    "line_index_1": 147,
     "heRef_2": "עבודה זרה יח:, יד",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 524,
     "ref_2": "Avodah Zarah 18b:14",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 148,
+    "heRef_2": "עבודה זרה יח:, טו",
+    "path_2": "עבודה זרה.txt",
+    "line_index_2": 525,
+    "ref_2": "Avodah Zarah 18b:15",
     "Conection Type": "source"
   },
   {
@@ -1033,10 +1033,10 @@
   },
   {
     "line_index_1": 150,
-    "heRef_2": "עבודה זרה יח:, טו",
+    "heRef_2": "עבודה זרה יח:, טז",
     "path_2": "עבודה זרה.txt",
-    "line_index_2": 525,
-    "ref_2": "Avodah Zarah 18b:15",
+    "line_index_2": 526,
+    "ref_2": "Avodah Zarah 18b:16",
     "Conection Type": "source"
   },
   {
@@ -1049,18 +1049,18 @@
   },
   {
     "line_index_1": 152,
-    "heRef_2": "עבודה זרה יח:, טז",
-    "path_2": "עבודה זרה.txt",
-    "line_index_2": 526,
-    "ref_2": "Avodah Zarah 18b:16",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 153,
     "heRef_2": "עבודה זרה יח:, יז",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 527,
     "ref_2": "Avodah Zarah 18b:17",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 153,
+    "heRef_2": "עבודה זרה יח:, יח",
+    "path_2": "עבודה זרה.txt",
+    "line_index_2": 528,
+    "ref_2": "Avodah Zarah 18b:18",
     "Conection Type": "source"
   },
   {
@@ -1072,15 +1072,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 155,
-    "heRef_2": "עבודה זרה יח:, יח",
-    "path_2": "עבודה זרה.txt",
-    "line_index_2": 528,
-    "ref_2": "Avodah Zarah 18b:18",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 157,
+    "line_index_1": 156,
     "heRef_2": "עבודה זרה יט., ג",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 532,
@@ -1088,7 +1080,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 158,
+    "line_index_1": 157,
     "heRef_2": "עבודה זרה יט., ה",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 534,
@@ -1096,7 +1088,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 159,
+    "line_index_1": 158,
     "heRef_2": "עבודה זרה יט., ז",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 536,
@@ -1104,7 +1096,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 160,
+    "line_index_1": 159,
     "heRef_2": "עבודה זרה יט., ט",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 538,
@@ -1112,7 +1104,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 161,
+    "line_index_1": 160,
     "heRef_2": "עבודה זרה יט., י",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 539,
@@ -1120,7 +1112,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 162,
+    "line_index_1": 161,
     "heRef_2": "עבודה זרה יט., ח",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 537,
@@ -1128,7 +1120,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 163,
+    "line_index_1": 162,
     "heRef_2": "עבודה זרה יט., יא",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 540,
@@ -1136,7 +1128,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 164,
+    "line_index_1": 163,
     "heRef_2": "עבודה זרה יט., יד",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 543,
@@ -1144,7 +1136,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 165,
+    "line_index_1": 164,
     "heRef_2": "עבודה זרה יט., טז",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 545,
@@ -1152,7 +1144,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 167,
+    "line_index_1": 166,
     "heRef_2": "עבודה זרה יט:, א",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 550,
@@ -1160,7 +1152,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 168,
+    "line_index_1": 167,
     "heRef_2": "עבודה זרה יט:, ג",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 552,
@@ -1168,7 +1160,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 169,
+    "line_index_1": 168,
     "heRef_2": "עבודה זרה יט:, ו",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 555,
@@ -1176,7 +1168,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 170,
+    "line_index_1": 169,
     "heRef_2": "עבודה זרה יט:, ד",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 553,
@@ -1184,11 +1176,19 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 171,
+    "line_index_1": 170,
     "heRef_2": "עבודה זרה יט:, ט",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 558,
     "ref_2": "Avodah Zarah 19b:9",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 172,
+    "heRef_2": "עבודה זרה כ:, ב",
+    "path_2": "עבודה זרה.txt",
+    "line_index_2": 581,
+    "ref_2": "Avodah Zarah 20b:2",
     "Conection Type": "source"
   },
   {
@@ -1217,10 +1217,10 @@
   },
   {
     "line_index_1": 176,
-    "heRef_2": "עבודה זרה כ:, ב",
+    "heRef_2": "עבודה זרה כ:, ז",
     "path_2": "עבודה זרה.txt",
-    "line_index_2": 581,
-    "ref_2": "Avodah Zarah 20b:2",
+    "line_index_2": 586,
+    "ref_2": "Avodah Zarah 20b:7",
     "Conection Type": "source"
   },
   {
@@ -1241,10 +1241,10 @@
   },
   {
     "line_index_1": 179,
-    "heRef_2": "עבודה זרה כ:, ז",
+    "heRef_2": "עבודה זרה כ:, י",
     "path_2": "עבודה זרה.txt",
-    "line_index_2": 586,
-    "ref_2": "Avodah Zarah 20b:7",
+    "line_index_2": 589,
+    "ref_2": "Avodah Zarah 20b:10",
     "Conection Type": "source"
   },
   {
@@ -1272,11 +1272,11 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 183,
-    "heRef_2": "עבודה זרה כ:, י",
+    "line_index_1": 185,
+    "heRef_2": "עבודה זרה כב:, יא",
     "path_2": "עבודה זרה.txt",
-    "line_index_2": 589,
-    "ref_2": "Avodah Zarah 20b:10",
+    "line_index_2": 643,
+    "ref_2": "Avodah Zarah 22b:11",
     "Conection Type": "source"
   },
   {
@@ -1288,11 +1288,11 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 187,
-    "heRef_2": "עבודה זרה כב:, יא",
+    "line_index_1": 188,
+    "heRef_2": "עבודה זרה כד:, יד",
     "path_2": "עבודה זרה.txt",
-    "line_index_2": 643,
-    "ref_2": "Avodah Zarah 22b:11",
+    "line_index_2": 703,
+    "ref_2": "Avodah Zarah 24b:14",
     "Conection Type": "source"
   },
   {
@@ -1304,19 +1304,19 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 190,
-    "heRef_2": "עבודה זרה כד:, יד",
-    "path_2": "עבודה זרה.txt",
-    "line_index_2": 703,
-    "ref_2": "Avodah Zarah 24b:14",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 192,
+    "line_index_1": 191,
     "heRef_2": "עבודה זרה כה., א",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 711,
     "ref_2": "Avodah Zarah 25a:1",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 192,
+    "heRef_2": "עבודה זרה כה., ד",
+    "path_2": "עבודה זרה.txt",
+    "line_index_2": 714,
+    "ref_2": "Avodah Zarah 25a:4",
     "Conection Type": "source"
   },
   {
@@ -1329,10 +1329,10 @@
   },
   {
     "line_index_1": 194,
-    "heRef_2": "עבודה זרה כה., ד",
+    "heRef_2": "עבודה זרה כה., ה",
     "path_2": "עבודה זרה.txt",
-    "line_index_2": 714,
-    "ref_2": "Avodah Zarah 25a:4",
+    "line_index_2": 715,
+    "ref_2": "Avodah Zarah 25a:5",
     "Conection Type": "source"
   },
   {
@@ -1344,15 +1344,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 196,
-    "heRef_2": "עבודה זרה כה., ה",
-    "path_2": "עבודה זרה.txt",
-    "line_index_2": 715,
-    "ref_2": "Avodah Zarah 25a:5",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 200,
+    "line_index_1": 199,
     "heRef_2": "עבודה זרה כה., יג",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 723,
@@ -1360,7 +1352,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 201,
+    "line_index_1": 200,
     "heRef_2": "עבודה זרה כה., ז",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 717,
@@ -1368,7 +1360,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 205,
+    "line_index_1": 204,
     "heRef_2": "עבודה זרה נד:, יג",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 1723,
@@ -1376,7 +1368,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 209,
+    "line_index_1": 208,
     "heRef_2": "עבודה זרה נה., ט",
     "path_2": "עבודה זרה.txt",
     "line_index_2": 1742,

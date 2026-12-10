@@ -121,10 +121,10 @@
   },
   {
     "line_index_1": 24,
-    "heRef_2": "זבחים קב., י",
+    "heRef_2": "זבחים קב., יד",
     "path_2": "זבחים.txt",
-    "line_index_2": 3336,
-    "ref_2": "Zevachim 102a:10",
+    "line_index_2": 3340,
+    "ref_2": "Zevachim 102a:14",
     "Conection Type": "source"
   },
   {
@@ -137,14 +137,6 @@
   },
   {
     "line_index_1": 26,
-    "heRef_2": "זבחים קב., יד",
-    "path_2": "זבחים.txt",
-    "line_index_2": 3340,
-    "ref_2": "Zevachim 102a:14",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 27,
     "heRef_2": "זבחים קב., יח",
     "path_2": "זבחים.txt",
     "line_index_2": 3344,
@@ -152,7 +144,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 29,
+    "line_index_1": 28,
     "heRef_2": "זבחים קיג:, ו",
     "path_2": "זבחים.txt",
     "line_index_2": 3796,
@@ -160,7 +152,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 30,
+    "line_index_1": 29,
     "heRef_2": "זבחים קיג:, ח",
     "path_2": "זבחים.txt",
     "line_index_2": 3798,
@@ -168,7 +160,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 31,
+    "line_index_1": 30,
     "heRef_2": "זבחים קיג:, יד",
     "path_2": "זבחים.txt",
     "line_index_2": 3804,
@@ -176,11 +168,19 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 32,
+    "line_index_1": 31,
     "heRef_2": "זבחים קיג:, טו",
     "path_2": "זבחים.txt",
     "line_index_2": 3805,
     "ref_2": "Zevachim 113b:15",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 34,
+    "heRef_2": "זבחים קטז., כא",
+    "path_2": "זבחים.txt",
+    "line_index_2": 3903,
+    "ref_2": "Zevachim 116a:21",
     "Conection Type": "source"
   },
   {
@@ -208,23 +208,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 38,
-    "heRef_2": "זבחים קטז., כא",
-    "path_2": "זבחים.txt",
-    "line_index_2": 3903,
-    "ref_2": "Zevachim 116a:21",
-    "Conection Type": "source"
-  },
-  {
     "line_index_1": 39,
-    "heRef_2": "זבחים קטז., כא",
+    "heRef_2": "זבחים קטז:, ב",
     "path_2": "זבחים.txt",
-    "line_index_2": 3903,
-    "ref_2": "Zevachim 116a:21",
+    "line_index_2": 3912,
+    "ref_2": "Zevachim 116b:2",
     "Conection Type": "source"
   },
   {
-    "line_index_1": 41,
+    "line_index_1": 40,
     "heRef_2": "זבחים קטז:, ב",
     "path_2": "זבחים.txt",
     "line_index_2": 3912,
@@ -233,46 +225,38 @@
   },
   {
     "line_index_1": 42,
-    "heRef_2": "זבחים קטז:, ב",
+    "heRef_2": "זבחים קיח:, ג",
     "path_2": "זבחים.txt",
-    "line_index_2": 3912,
-    "ref_2": "Zevachim 116b:2",
+    "line_index_2": 3974,
+    "ref_2": "Zevachim 118b:3",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 43,
+    "heRef_2": "זבחים קיח:, ג",
+    "path_2": "זבחים.txt",
+    "line_index_2": 3974,
+    "ref_2": "Zevachim 118b:3",
     "Conection Type": "source"
   },
   {
     "line_index_1": 44,
-    "heRef_2": "זבחים קיח:, ג",
+    "heRef_2": "זבחים קיח:, ח",
     "path_2": "זבחים.txt",
-    "line_index_2": 3974,
-    "ref_2": "Zevachim 118b:3",
+    "line_index_2": 3979,
+    "ref_2": "Zevachim 118b:8",
     "Conection Type": "source"
   },
   {
     "line_index_1": 45,
-    "heRef_2": "זבחים קיח:, ג",
+    "heRef_2": "זבחים קיח:, ח",
     "path_2": "זבחים.txt",
-    "line_index_2": 3974,
-    "ref_2": "Zevachim 118b:3",
+    "line_index_2": 3979,
+    "ref_2": "Zevachim 118b:8",
     "Conection Type": "source"
   },
   {
     "line_index_1": 46,
-    "heRef_2": "זבחים קיח:, ח",
-    "path_2": "זבחים.txt",
-    "line_index_2": 3979,
-    "ref_2": "Zevachim 118b:8",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 47,
-    "heRef_2": "זבחים קיח:, ח",
-    "path_2": "זבחים.txt",
-    "line_index_2": 3979,
-    "ref_2": "Zevachim 118b:8",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 48,
     "heRef_2": "זבחים קיח:, יא",
     "path_2": "זבחים.txt",
     "line_index_2": 3982,
