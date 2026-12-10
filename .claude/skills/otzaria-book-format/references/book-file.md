@@ -210,7 +210,10 @@
 - צבעים: שם צבע, `#RGB`, `#RRGGBB`, `#RRGGBBAA`, `rgb()`, `rgba()`, `hsl()`.
 - `text-decoration-thickness`: **אחוזים בלבד**.
 - `text-align`: **רק על תג בלוק** — `_blockOnlyProperties` בקוד מוציא אותה מ-`span`.
-- `direction: ltr`: עובד רק יחד עם `display:inline-block`.
+- `direction: ltr`: על `span` עובד רק יחד עם `display:inline-block` (תיבה אחת בשורה, ר' סעיף 6).
+  **שורה שלמה באנגלית** עוטפים בבלוק: `<div style="direction:ltr; text-align:left;">…</div>`.
+  תיבת `inline-block` נצמדת לימין כשהשורה קצרה, ו־`direction` בלי `text-align:left` מקבלת
+  את היישור לימין כש"יישור לשני הצדדים" כבוי. `scripts/mark_ltr_lines.py` (ADDING_BOOKS.md סעיף 13).
 - `text-shadow`: 2–4 ערכים לכל צל (5+ → כל התכונה נזרקת).
 - `display`: `inline-block`, `none` (טקסט מוסתר **נשאר בחיפוש**).
 

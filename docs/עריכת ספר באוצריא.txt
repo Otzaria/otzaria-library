@@ -437,6 +437,10 @@ margin - ריווח חיצוני, בין המסגרת לסביבה.
 לדוגמא: הקובץ נמצא ב<span style="direction:ltr; display:inline-block;">C:\Program Files\Otzaria\otzaria.exe</span> במחשב.
 הקובץ נמצא ב<span style="direction:ltr; display:inline-block;">C:\Program Files\Otzaria\otzaria.exe</span> במחשב.
 <b>אזהרה:</b> זו 'תיבה' - מותרת אחת בלבד בכל שורה. שני נתיבים כאלו באותה שורה יגרמו להיפוך. אם צריך שניים, יש לפצל לשתי שורות בקובץ.
+<b>שורה שלמה בלועזית</b> - פסקה באנגלית, גם אם יש בה מעט עברית באמצע, מוצגת כברירת מחדל מימין לשמאל: היא מיושרת לימין, והפיסוק שבקצותיה עובר לצד הלא נכון (סימן שאלה שבסוף המשפט מופיע בקצה הימני). את השורה כולה עוטפים בתג בלוק, עם שתי התכונות יחד:
+לדוגמא: &lt;div style="direction:ltr; text-align:left;"&gt;Is one permitted to ask?&lt;/div&gt;
+<div style="direction:ltr; text-align:left;">Is one permitted to ask?</div>
+התיבה &lt;span style="direction:ltr; display:inline-block;"&gt; אינה מתאימה לשורה שלמה: הטקסט שבתוכה מסודר נכון, אך כשהשורה קצרה מרוחב התצוגה התיבה נצמדת לימין. גם direction:ltr בלי text-align:left אינה מספיקה, כי מי שביטל 'יישור לשני הצדדים' יראה את השורה מיושרת לימין.
 <h2>הסתרת טקסט</h2>
 התכונה display:none מסתירה טקסט לחלוטין. הוא לא יוצג, ולא יתפוס מקום - <b>אך יישאר בקובץ ויימצא בחיפוש</b>.
 לפני <span style="display:none;">הטקסט הזה מוסתר לגמרי</span> ואחרי - אין ביניהם דבר.

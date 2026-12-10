@@ -147,6 +147,7 @@ python -X utf8 validate_sidecars.py --links "…/ספר_links.json" --book "ספ
 | `inspect_book.py` | עץ כותרות, מספרי שורות, סטטיסטיקה, חיפוש שורה |
 | `make_metadata.py` | רשומת מטא-דאטה, בדיקת התנגשות שם, מיזוג ל-`all_metadata.json`, שורות ForDB, שורת תיאור ל־`sefaria_metadata_changes.csv` |
 | `validate_sidecars.py` | ולידציה של `_links.json` / `_alt_toc.json` / `_headings.json` |
+| `mark_ltr_lines.py` | שורות שעיקרן אנגלית → עטיפת `<div style="direction:ltr; text-align:left;">` (בספר הערות: אחרי הסמן). `scan` / `apply`; לא משנה מספרי שורות |
 | `split_long_lines.py` | פיצול שורות של מעל 50,000 תווים ועדכון הקישורים, ה־alt_toc וה־headings שמצביעים עליהן |
 
 ## References
