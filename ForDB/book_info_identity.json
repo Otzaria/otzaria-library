@@ -90839,6 +90839,19 @@
       },
       "commit": null,
       "changeSetId": "6b19d006a61995c401bd0047"
+    },
+    {
+      "id": 6720,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי הרמב״ן על כתובות",
+        "authorName": "רמב״ן"
+      },
+      "new": {
+        "bookName": "חידושי הרמב\"ן על כתובות",
+        "authorName": "רמב״ן"
+      },
+      "commit": "b8b5022384e4f7e8b235f991ed5d52e448c9242f"
     }
   ]
 }
