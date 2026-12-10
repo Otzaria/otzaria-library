@@ -1,5 +1,12 @@
+"""Prepare-step lists: SourcesBooks.csv and the raw Dicta list.txt.
+
+Run from the repository root (update-library.yml, prepare_only).  Both files are
+committed, so both are deterministic -- independent of the filesystem's
+directory order -- and written only when their content really changes.
+"""
+
 import csv
-from collections.abc import Generator
+import io
 from pathlib import Path
 
 mapping = {
@@ -21,23 +28,6 @@ mapping = {
     "hameshivToOtzaria": "Hameshiv",
 }
 
-
-def get_files_list(folder_path: Path, target_folder_path: Path) -> Generator[list[str], None, None]:
-    source_key = folder_path.parts[0]
-    original_folder = mapping.get(source_key, source_key)
-    for root, _, files in folder_path.walk():
-        for file in files:
-            file_path = root / file
-            rel_file_path = file_path.relative_to(folder_path)
-            target_file_path = target_folder_path / rel_file_path
-            if not file.lower().endswith(".txt"):
-                continue
-            with file_path.open("r", encoding="utf-8") as f:
-                content = f.read().split("\n")
-            yield [file, str(target_file_path), original_folder, str(len(content))]
-
-
-target_folder = Path("אוצריא")
 folders = (
     "Ben-YehudaToOtzaria/ספרים/אוצריא",
     "DictaToOtzaria/ערוך/ספרים/אוצריא",
@@ -58,39 +48,119 @@ folders = (
     "hameshivToOtzaria/ספרים/אוצריא",
 )
 
-folders_path = [Path(folder) for folder in folders]
-
-new_csv_content = [["שם הקובץ", "נתיב הקובץ", "תיקיית המקור", "מספר שורות"]]
-dif = True
-for folder in folders_path:
-    for i in get_files_list(folder, target_folder):
-        new_csv_content.append(i)
-
-sources_books_file_path = Path("MoreBooks/ספרים/אוצריא") / "אודות התוכנה" / "SourcesBooks.csv"
-
-# השוואה כקבוצה: סדר המעבר על התיקיות אינו יציב בין מכונות, ושינוי סדר בלבד אינו עדכון.
-if sources_books_file_path.exists():
-    with sources_books_file_path.open("r", encoding="utf-8", newline="") as old_csvfile:
-        old_csv_reader = csv.reader(old_csvfile)
-        old_csv_values = list(old_csv_reader)
-        if all(row in old_csv_values for row in new_csv_content) and all(row in new_csv_content for row in old_csv_values):
-            dif = False
-if dif:
-    with sources_books_file_path.open("w", encoding="utf-8") as new_csv_file:
-        writer = csv.writer(new_csv_file)
-        writer.writerows(new_csv_content)
+target_folder = Path("אוצריא")
+SOURCES_BOOKS_PATH = Path("MoreBooks/ספרים/אוצריא") / "אודות התוכנה" / "SourcesBooks.csv"
+SOURCES_BOOKS_HEADER = ["שם הקובץ", "נתיב הקובץ", "תיקיית המקור", "מספר שורות"]
+DICTA_FOLDER = Path("DictaToOtzaria/לא ערוך/ספרים/אוצריא")
+DICTA_LIST_PATH = Path("DictaToOtzaria/לא ערוך/list.txt")
+LINE_COUNT_CHUNK = 1024 * 1024
 
 
-all_dicta_files = []
-dicta_folder = Path("DictaToOtzaria/לא ערוך/ספרים/אוצריא")
-for root, _, files in dicta_folder.walk():
-    for file in files:
-        file_path = root / file
-        if not file.lower().endswith(".txt"):
-            continue
-        rel_path = file_path.relative_to(dicta_folder)
-        all_dicta_files.append(str(rel_path))
+def path_order(relative: Path) -> bytes:
+    """The explicit order of both lists: the UTF-8 bytes of the POSIX path."""
+    return relative.as_posix().encode("utf-8")
 
-dicta_list_path = Path("DictaToOtzaria/לא ערוך/list.txt")
-with dicta_list_path.open("w", encoding="utf-8") as f:
-    f.write("\n".join(all_dicta_files))
+
+def count_lines(path: Path) -> int:
+    """``len(path.read_text(encoding="utf-8").split("\\n"))`` without the whole file in memory.
+
+    The same text-mode read: strict UTF-8, and universal newlines turn CRLF and
+    a lone CR into LF -- also a CR that ends one chunk before the LF that
+    starts the next.  An empty file counts 1; a final newline adds an empty
+    last line.
+    """
+    count = 1
+    with path.open("r", encoding="utf-8") as handle:
+        while chunk := handle.read(LINE_COUNT_CHUNK):
+            count += chunk.count("\n")
+    return count
+
+
+def get_files_list(folder_path: Path, target_folder_path: Path) -> list[list[str]]:
+    """One SourcesBooks row per ``.txt`` below ``folder_path``, in path order."""
+    source_key = folder_path.parts[0]
+    original_folder = mapping.get(source_key, source_key)
+    rows = []
+    for root, _, files in folder_path.walk():
+        for file in files:
+            if not file.lower().endswith(".txt"):
+                continue
+            file_path = root / file
+            rel_file_path = file_path.relative_to(folder_path)
+            target_file_path = target_folder_path / rel_file_path
+            row = [file, str(target_file_path), original_folder, str(count_lines(file_path))]
+            rows.append((path_order(rel_file_path), row))
+    rows.sort(key=lambda item: item[0])
+    return [row for _, row in rows]
+
+
+def sources_books_rows() -> list[list[str]]:
+    """The header, then each folder in ``folders`` order, each sorted by path.
+
+    A book present in two folders keeps a row per folder, as before.
+    """
+    rows = [list(SOURCES_BOOKS_HEADER)]
+    for folder in folders:
+        rows.extend(get_files_list(Path(folder), target_folder))
+    return rows
+
+
+def same_rows(old_rows: list[list[str]], new_rows: list[list[str]]) -> bool:
+    """True when every row of each list is in the other; order and repeats are ignored.
+
+    Exactly the former two-way ``row in list`` check, in O(N).  A reordered
+    file is not an update, and -- as before -- neither is a file whose rows
+    differ only in how often one repeats.
+    """
+    return set(map(tuple, old_rows)) == set(map(tuple, new_rows))
+
+
+def csv_bytes(rows: list[list[str]]) -> bytes:
+    """What ``csv.writer`` wrote to the file on Linux: CRLF rows, UTF-8."""
+    buffer = io.StringIO(newline="")
+    csv.writer(buffer).writerows(rows)
+    return buffer.getvalue().encode("utf-8")
+
+
+def write_if_changed(path: Path, data: bytes) -> bool:
+    """Write ``data`` only when the file does not already hold exactly it."""
+    try:
+        if path.read_bytes() == data:
+            return False
+    except FileNotFoundError:
+        pass
+    path.write_bytes(data)
+    return True
+
+
+def update_sources_books(path: Path = SOURCES_BOOKS_PATH) -> bool:
+    new_rows = sources_books_rows()
+    if path.exists():
+        with path.open("r", encoding="utf-8", newline="") as old_csv_file:
+            if same_rows(list(csv.reader(old_csv_file)), new_rows):
+                return False
+    return write_if_changed(path, csv_bytes(new_rows))
+
+
+def dicta_list_bytes(folder: Path = DICTA_FOLDER) -> bytes:
+    names = []
+    for root, _, files in folder.walk():
+        for file in files:
+            if file.lower().endswith(".txt"):
+                names.append((root / file).relative_to(folder))
+    names.sort(key=path_order)
+    return "\n".join(str(name) for name in names).encode("utf-8")
+
+
+def update_dicta_list(path: Path = DICTA_LIST_PATH, folder: Path = DICTA_FOLDER) -> bool:
+    return write_if_changed(path, dicta_list_bytes(folder))
+
+
+def main() -> int:
+    update_sources_books()
+    update_dicta_list()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
