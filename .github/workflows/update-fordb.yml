@@ -48,8 +48,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
-          # The identity ledger gate compares HEAD^ to reject rewritten history.
-          fetch-depth: 2
+          # The identity ledger gate compares HEAD^ to reject rewritten history, and the
+          # dry-run lists the library tree of the released DB's commit: every commit and
+          # tree, no blobs (as in validate-fordb-book-names.yml).
+          fetch-depth: 0
+          filter: blob:none
           # The gate only reads ForDB, the validator, and its canonical metadata.
           # Fetching every LFS object in this multi-GB repository dominated runtime.
           lfs: false
@@ -203,10 +206,19 @@ jobs:
           # Authenticate the DB, allocator state and provenance before the dry-run.
           bash .github/scripts/download_released_fordb_db.sh "$LIB_TAG" dbdir seforim-tool
           CANDIDATE_SHA=$(sha256sum "$GITHUB_WORKSPACE/$ARCHIVE_NAME" | cut -d' ' -f1)
+          # The library tree of the released DB against this commit's: a book whose file
+          # left since (e.g. a copy dropped for its Sefaria twin) is not in the next build.
+          BASE_COMMIT=$(jq -r '.otzaria_target_commit' dbdir/build_provenance.json)
+          [[ "$BASE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "${BASE_COMMIT}^{commit}"
+          python3 .github/scripts/library_tree.py "$BASE_COMMIT" "$GITHUB_WORKSPACE/dbdir/base.tree"
+          python3 .github/scripts/library_tree.py HEAD "$GITHUB_WORKSPACE/dbdir/candidate.tree"
           ( cd seforim-tool && chmod +x gradlew && ./gradlew :sefariasqlite:validateForDbInputs \
               -PseforimDb="$GITHUB_WORKSPACE/dbdir/seforim.db" \
               -PforDbArchive="$GITHUB_WORKSPACE/$ARCHIVE_NAME" \
               -PforDbSha256="$CANDIDATE_SHA" \
+              -PlibraryTreeBase="$GITHUB_WORKSPACE/dbdir/base.tree" \
+              -PlibraryTreeCandidate="$GITHUB_WORKSPACE/dbdir/candidate.tree" \
               --build-cache \
               --no-daemon )
           echo "library_tag=$LIB_TAG" >> "$GITHUB_OUTPUT"

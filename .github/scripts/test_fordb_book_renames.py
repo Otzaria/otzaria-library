@@ -602,7 +602,9 @@ class BookInfoIdentityRegressionTest(FixtureTestCase):
         self.repo.write({"ForDB/book_info_identity.json": json.dumps(ledger, ensure_ascii=False) + "\n"})
         self.repo.commit("rewrite historical destination")
         clone = Path(self.tmp) / "publisher-checkout"
-        self.repo.git("clone", "-q", "--depth", str(depth), Path(self.repo.root).as_uri(), str(clone))
+        # fetch-depth 0 is the full history.
+        depth_args = ["--depth", str(depth)] if depth else []
+        self.repo.git("clone", "-q", *depth_args, Path(self.repo.root).as_uri(), str(clone))
         before = {str(path.relative_to(clone)): path.read_bytes() for path in (clone / "ForDB").iterdir()}
         code, output = self.repo.run_validator("--fix", cwd=str(clone))
         self.assertNotEqual(code, 0, output)
