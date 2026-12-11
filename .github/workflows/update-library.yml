@@ -270,6 +270,18 @@ jobs:
           python3 verify_packaging_toolchain.py
           bash create_release_archives.sh
           bash create_auxiliary_archives.sh
+      # This verifier belongs to the running workflow, not to the historical
+      # target being replayed (which may predate the helper entirely).
+      - name: Load release verifier from the exact workflow commit
+        env:
+          CONTROL_SHA: ${{ github.workflow_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CONTROL_SHA" =~ ^[0-9a-f]{40}$ ]]
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/${GITHUB_REPOSITORY}/contents/.github/scripts/release_asset_checks.py?ref=$CONTROL_SHA" \
+            > "$RUNNER_TEMP/otzaria-release-asset-checks.py"
       - name: Reuse an already complete release or prepare a new draft
         id: release
         shell: bash
@@ -293,9 +305,14 @@ jobs:
           existing_tag=""
           existing_release_id=""
           existing_is_draft=""
-          release_rows="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
-            --jq '.[] | [(.id|tostring), .tag_name, .draft, .target_commitish] | @tsv')"
-          while IFS=$'\t' read -r release_id tag is_draft target_commitish; do
+          # One paginated snapshot supplies metadata and assets for all candidates.
+          # ForDB and handoff releases cannot participate in library recovery.
+          gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases?per_page=100" > recovery/releases.json
+          python3 "$RUNNER_TEMP/otzaria-release-asset-checks.py" candidates \
+            --release recovery/releases.json > recovery/candidates.jsonl
+          while IFS= read -r release_json; do
+            IFS=$'\t' read -r release_id tag is_draft target_commitish < <(
+              jq -r '[.id, .tag_name, .draft, .target_commitish] | @tsv' <<< "$release_json")
             [[ -n "$release_id" ]] || continue
             [[ "$release_id" =~ ^[1-9][0-9]*$ ]]
             encoded_tag="$(jq -rn --arg value "$tag" '$value|@uri')"
@@ -313,7 +330,7 @@ jobs:
             fi
             candidate_dir="recovery/$(printf '%s' "$tag" | sha256sum | cut -d' ' -f1)"
             mkdir -p "$candidate_dir"
-            gh api "repos/${GITHUB_REPOSITORY}/releases/$release_id" > "$candidate_dir/release.json"
+            printf '%s\n' "$release_json" > "$candidate_dir/release.json"
             provenance_rows="$(jq -r '.assets[] | select(.name=="otzaria_release_provenance.json") | .id' "$candidate_dir/release.json")"
             mapfile -t provenance_asset_ids < <(printf '%s' "$provenance_rows")
             [[ ${#provenance_asset_ids[@]} -le 1 ]] || { echo "Release $tag has duplicate provenance assets" >&2; exit 1; }
@@ -343,7 +360,7 @@ jobs:
                 exit 1
               fi
             fi
-          done <<< "$release_rows"
+          done < recovery/candidates.jsonl
 
           if [[ -n "$existing_tag" ]]; then
             jq -cS --arg tag "$existing_tag" '.tag=$tag' fresh-provenance.json > recovery/fresh-for-match.json
@@ -363,7 +380,7 @@ jobs:
           expected["otzaria_release_provenance.json"]=(prov_path.stat().st_size,"sha256:"+hashlib.sha256(prov_path.read_bytes()).hexdigest())
           remote=json.loads((root/"remote-assets.json").read_text())["assets"]
           actual={item["name"]:(item["size"],item.get("digest")) for item in remote}
-          if actual!=expected:
+          if len(actual)!=len(remote) or actual!=expected:
               raise SystemExit("published release descriptors differ from recorded provenance")
           PY
             echo "tag=$existing_tag" >> "$GITHUB_OUTPUT"
@@ -379,8 +396,7 @@ jobs:
           fi
 
           tag="library-links-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${EXPECTED_COMMIT:0:12}"
-          existing_ids="$(TAG="$tag" gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
-            --jq '.[] | select(.tag_name==env.TAG) | .id')"
+          existing_ids="$(jq -r --arg tag "$tag" '.[][] | select(.tag_name==$tag) | .id' recovery/releases.json)"
           if [[ -n "$existing_ids" ]]; then
             echo "Incomplete or mismatched release already exists for $tag" >&2
             exit 1
@@ -394,19 +410,25 @@ jobs:
             '{schema_version:1,correlation_id:$correlation,target_commit:$target,tag:$tag,asset:$packaging.asset,auxiliary_assets:$auxiliary,packaging_runtime:$packaging.runtime,packaging_toolchain:$packaging.toolchain,config_sha256:$packaging.config_sha256,source_links_tree_sha256:$packaging.source_links_tree_sha256,packaged_links_tree_sha256:$packaging.packaged_links_tree_sha256,lineage_sha256:$packaging.lineage_sha256}' \
             > otzaria_release_provenance.json
           python3 pipeline_result_contract.py validate-provenance otzaria_release_provenance.json
-          gh release create "$tag" --draft --target "$EXPECTED_COMMIT" \
-            --title "Otzaria library $tag" --notes "Immutable manual-link synchronized release" \
-            otzaria_latest.zip otzaria_dicta_latest.zip talmud_bavli_latest.tar.zst otzaria_release_provenance.json
-          release_id=""
-          for _ in $(seq 1 12); do
-            release_rows="$(TAG="$tag" gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
-              --jq '.[] | select(.tag_name==env.TAG) | .id')"
-            mapfile -t release_ids < <(printf '%s' "$release_rows")
-            [[ ${#release_ids[@]} -le 1 ]] || { echo "Multiple releases exist for $tag" >&2; exit 1; }
-            if [[ ${#release_ids[@]} -eq 1 ]]; then release_id="${release_ids[0]}"; break; fi
-            sleep 5
-          done
+          # Keep the creation response's id; no history scan to rediscover it.
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/releases" \
+            -f tag_name="$tag" -f target_commitish="$EXPECTED_COMMIT" -F draft=true \
+            -f name="Otzaria library $tag" -f body="Immutable manual-link synchronized release" \
+            > recovery/created-release.json
+          release_id="$(jq -er '.id' recovery/created-release.json)"
           [[ "$release_id" =~ ^[1-9][0-9]*$ ]]
+          # Keep the former gh-release upload concurrency, bounded to four files.
+          # Wait for every child, including when one upload fails.
+          upload_pids=()
+          for asset in otzaria_latest.zip otzaria_dicta_latest.zip talmud_bavli_latest.tar.zst otzaria_release_provenance.json; do
+            gh api --method POST -H "Content-Type: application/octet-stream" \
+              "https://uploads.github.com/repos/${GITHUB_REPOSITORY}/releases/$release_id/assets?name=$asset" \
+              --input "$asset" > /dev/null &
+            upload_pids+=("$!")
+          done
+          uploads_ok=true
+          for pid in "${upload_pids[@]}"; do wait "$pid" || uploads_ok=false; done
+          [[ "$uploads_ok" == true ]]
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "release_id=$release_id" >> "$GITHUB_OUTPUT"
           echo "reused=false" >> "$GITHUB_OUTPUT"
@@ -419,22 +441,14 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$RELEASE_ID" =~ ^[1-9][0-9]*$ ]]
+          # Hash final local bytes once. Polling below only reads remote JSON and
+          # checks that the local files have stayed frozen since that hash pass.
+          descriptors="$RUNNER_TEMP/otzaria-local-assets.json"
+          python3 "$RUNNER_TEMP/otzaria-release-asset-checks.py" freeze --descriptors "$descriptors"
           verify_remote() {
-            gh api "repos/${GITHUB_REPOSITORY}/releases/$RELEASE_ID" > "$RUNNER_TEMP/otzaria-release-assets.json"
-            python3 - "$RUNNER_TEMP/otzaria-release-assets.json" <<'PY'
-          import hashlib,json,sys
-          from pathlib import Path
-          names=("otzaria_latest.zip","otzaria_dicta_latest.zip","talmud_bavli_latest.tar.zst","otzaria_release_provenance.json")
-          def file_sha256(path):
-              digest=hashlib.sha256()
-              with path.open("rb") as source:
-                  for chunk in iter(lambda: source.read(1024*1024),b""): digest.update(chunk)
-              return digest.hexdigest()
-          expected={name:(Path(name).stat().st_size,"sha256:"+file_sha256(Path(name))) for name in names}
-          remote=json.loads(Path(sys.argv[1]).read_text())["assets"]
-          actual={item["name"]:(item["size"],item.get("digest")) for item in remote}
-          if actual!=expected: raise SystemExit("draft release descriptors differ from local bytes")
-          PY
+            gh api "repos/${GITHUB_REPOSITORY}/releases/$RELEASE_ID" > "$RUNNER_TEMP/otzaria-release-assets.json" || return
+            python3 "$RUNNER_TEMP/otzaria-release-asset-checks.py" verify --descriptors "$descriptors" \
+              --release "$RUNNER_TEMP/otzaria-release-assets.json"
           }
           verified=false
           for _ in $(seq 1 12); do if verify_remote; then verified=true; break; fi; sleep 5; done
@@ -443,6 +457,7 @@ jobs:
           [[ "$(jq -r .draft "$RUNNER_TEMP/otzaria-release-assets.json")" == true ]]
           target="$(jq -r .target_commitish "$RUNNER_TEMP/otzaria-release-assets.json")"
           [[ "$target" == "$EXPECTED_COMMIT" ]]
+          python3 "$RUNNER_TEMP/otzaria-release-asset-checks.py" check-local --descriptors "$descriptors"
           gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/$RELEASE_ID" \
             -F draft=false -f make_latest=true > "$RUNNER_TEMP/otzaria-published-release.json"
           published=false
