@@ -112,10 +112,18 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 172,
+    "line_index_1": 170,
     "line_index_2": 193,
     "heRef_2": "הוריות ו:, יא",
     "ref_2": "Horayot 6b:11",
+    "path_2": "הוריות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 179,
+    "line_index_2": 207,
+    "heRef_2": "הוריות ז., י",
+    "ref_2": "Horayot 7a:10",
     "path_2": "הוריות.txt",
     "Conection Type": "source"
   },
@@ -128,15 +136,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 183,
-    "line_index_2": 207,
-    "heRef_2": "הוריות ז., י",
-    "ref_2": "Horayot 7a:10",
-    "path_2": "הוריות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 186,
+    "line_index_1": 184,
     "line_index_2": 221,
     "heRef_2": "הוריות ז:, ח",
     "ref_2": "Horayot 7b:8",
@@ -144,7 +144,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 190,
+    "line_index_1": 188,
     "line_index_2": 223,
     "heRef_2": "הוריות ז:, י",
     "ref_2": "Horayot 7b:10",
@@ -152,7 +152,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 195,
+    "line_index_1": 193,
     "line_index_2": 239,
     "heRef_2": "הוריות ח., ד",
     "ref_2": "Horayot 8a:4",
@@ -160,10 +160,18 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 205,
+    "line_index_1": 203,
     "line_index_2": 256,
     "heRef_2": "הוריות ח., כא",
     "ref_2": "Horayot 8a:21",
+    "path_2": "הוריות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 206,
+    "line_index_2": 260,
+    "heRef_2": "הוריות ח:, ב",
+    "ref_2": "Horayot 8b:2",
     "path_2": "הוריות.txt",
     "Conection Type": "source"
   },
@@ -176,15 +184,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 210,
-    "line_index_2": 260,
-    "heRef_2": "הוריות ח:, ב",
-    "ref_2": "Horayot 8b:2",
+    "line_index_1": 220,
+    "line_index_2": 268,
+    "heRef_2": "הוריות ח:, י",
+    "ref_2": "Horayot 8b:10",
     "path_2": "הוריות.txt",
     "Conection Type": "source"
   },
   {
-    "line_index_1": 222,
+    "line_index_1": 223,
     "line_index_2": 268,
     "heRef_2": "הוריות ח:, י",
     "ref_2": "Horayot 8b:10",
@@ -200,15 +208,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 227,
-    "line_index_2": 268,
-    "heRef_2": "הוריות ח:, י",
-    "ref_2": "Horayot 8b:10",
-    "path_2": "הוריות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 237,
+    "line_index_1": 235,
     "line_index_2": 281,
     "heRef_2": "הוריות ט., ט",
     "ref_2": "Horayot 9a:9",
@@ -216,7 +216,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 247,
+    "line_index_1": 245,
     "line_index_2": 282,
     "heRef_2": "הוריות ט., י",
     "ref_2": "Horayot 9a:10",
@@ -224,10 +224,18 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 256,
+    "line_index_1": 254,
     "line_index_2": 283,
     "heRef_2": "הוריות ט., יא",
     "ref_2": "Horayot 9a:11",
+    "path_2": "הוריות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 266,
+    "line_index_2": 298,
+    "heRef_2": "הוריות ט:, יא",
+    "ref_2": "Horayot 9b:11",
     "path_2": "הוריות.txt",
     "Conection Type": "source"
   },
@@ -240,15 +248,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 270,
-    "line_index_2": 298,
-    "heRef_2": "הוריות ט:, יא",
-    "ref_2": "Horayot 9b:11",
-    "path_2": "הוריות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 281,
+    "line_index_1": 279,
     "line_index_2": 313,
     "heRef_2": "הוריות י., יג",
     "ref_2": "Horayot 10a:13",
@@ -256,7 +256,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 285,
+    "line_index_1": 283,
     "line_index_2": 317,
     "heRef_2": "הוריות י., יז",
     "ref_2": "Horayot 10a:17",
@@ -264,7 +264,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 289,
+    "line_index_1": 287,
     "line_index_2": 320,
     "heRef_2": "הוריות י., כ",
     "ref_2": "Horayot 10a:20",
@@ -272,7 +272,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 294,
+    "line_index_1": 292,
     "line_index_2": 326,
     "heRef_2": "הוריות י:, ד",
     "ref_2": "Horayot 10b:4",
@@ -280,7 +280,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 296,
+    "line_index_1": 294,
     "line_index_2": 329,
     "heRef_2": "הוריות י:, ז",
     "ref_2": "Horayot 10b:7",
@@ -288,7 +288,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 299,
+    "line_index_1": 297,
     "line_index_2": 337,
     "heRef_2": "הוריות י:, טו",
     "ref_2": "Horayot 10b:15",
@@ -296,7 +296,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 331,
+    "line_index_1": 329,
     "line_index_2": 361,
     "heRef_2": "הוריות יא., יט",
     "ref_2": "Horayot 11a:19",
@@ -304,7 +304,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 348,
+    "line_index_1": 345,
     "line_index_2": 366,
     "heRef_2": "הוריות יא:, ג",
     "ref_2": "Horayot 11b:3",
@@ -312,7 +312,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 352,
+    "line_index_1": 349,
     "line_index_2": 367,
     "heRef_2": "הוריות יא:, ד",
     "ref_2": "Horayot 11b:4",
@@ -320,7 +320,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 355,
+    "line_index_1": 352,
     "line_index_2": 368,
     "heRef_2": "הוריות יא:, ה",
     "ref_2": "Horayot 11b:5",
@@ -328,7 +328,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 370,
+    "line_index_1": 367,
     "line_index_2": 372,
     "heRef_2": "הוריות יא:, ט",
     "ref_2": "Horayot 11b:9",
@@ -336,7 +336,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 374,
+    "line_index_1": 371,
     "line_index_2": 373,
     "heRef_2": "הוריות יא:, י",
     "ref_2": "Horayot 11b:10",
@@ -344,7 +344,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 381,
+    "line_index_1": 378,
     "line_index_2": 383,
     "heRef_2": "הוריות יב., א",
     "ref_2": "Horayot 12a:1",
@@ -352,7 +352,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 385,
+    "line_index_1": 382,
     "line_index_2": 386,
     "heRef_2": "הוריות יב., ד",
     "ref_2": "Horayot 12a:4",
@@ -360,7 +360,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 392,
+    "line_index_1": 389,
     "line_index_2": 389,
     "heRef_2": "הוריות יב., ז",
     "ref_2": "Horayot 12a:7",
@@ -368,7 +368,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 394,
+    "line_index_1": 391,
     "line_index_2": 391,
     "heRef_2": "הוריות יב., ט",
     "ref_2": "Horayot 12a:9",
@@ -376,7 +376,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 396,
+    "line_index_1": 393,
     "line_index_2": 391,
     "heRef_2": "הוריות יב., ט",
     "ref_2": "Horayot 12a:9",
@@ -384,7 +384,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 402,
+    "line_index_1": 399,
     "line_index_2": 394,
     "heRef_2": "הוריות יב., יב",
     "ref_2": "Horayot 12a:12",
@@ -392,7 +392,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 406,
+    "line_index_1": 403,
     "line_index_2": 394,
     "heRef_2": "הוריות יב., יב",
     "ref_2": "Horayot 12a:12",
@@ -400,7 +400,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 412,
+    "line_index_1": 409,
     "line_index_2": 394,
     "heRef_2": "הוריות יב., יב",
     "ref_2": "Horayot 12a:12",
@@ -408,7 +408,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 428,
+    "line_index_1": 425,
     "line_index_2": 394,
     "heRef_2": "הוריות יב., יב",
     "ref_2": "Horayot 12a:12",
@@ -416,7 +416,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 387,
+    "line_index_1": 384,
     "line_index_2": 395,
     "heRef_2": "הוריות יב., יג",
     "ref_2": "Horayot 12a:13",
@@ -424,7 +424,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 389,
+    "line_index_1": 386,
     "line_index_2": 395,
     "heRef_2": "הוריות יב., יג",
     "ref_2": "Horayot 12a:13",
@@ -432,7 +432,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 430,
+    "line_index_1": 427,
     "line_index_2": 395,
     "heRef_2": "הוריות יב., יג",
     "ref_2": "Horayot 12a:13",
@@ -440,7 +440,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 477,
+    "line_index_1": 474,
     "line_index_2": 405,
     "heRef_2": "הוריות יב:, ב",
     "ref_2": "Horayot 12b:2",
@@ -448,7 +448,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 468,
+    "line_index_1": 465,
     "line_index_2": 417,
     "heRef_2": "הוריות יב:, יד",
     "ref_2": "Horayot 12b:14",
@@ -456,7 +456,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 470,
+    "line_index_1": 467,
     "line_index_2": 419,
     "heRef_2": "הוריות יב:, טז",
     "ref_2": "Horayot 12b:16",
@@ -464,7 +464,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 513,
+    "line_index_1": 510,
     "line_index_2": 429,
     "heRef_2": "הוריות יג., ג",
     "ref_2": "Horayot 13a:3",
@@ -472,7 +472,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 517,
+    "line_index_1": 514,
     "line_index_2": 430,
     "heRef_2": "הוריות יג., ד",
     "ref_2": "Horayot 13a:4",
@@ -480,7 +480,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 519,
+    "line_index_1": 516,
     "line_index_2": 431,
     "heRef_2": "הוריות יג., ה",
     "ref_2": "Horayot 13a:5",
@@ -488,7 +488,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 525,
+    "line_index_1": 522,
     "line_index_2": 434,
     "heRef_2": "הוריות יג., ח",
     "ref_2": "Horayot 13a:8",
@@ -496,7 +496,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 527,
+    "line_index_1": 524,
     "line_index_2": 434,
     "heRef_2": "הוריות יג., ח",
     "ref_2": "Horayot 13a:8",
@@ -504,7 +504,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 534,
+    "line_index_1": 531,
     "line_index_2": 434,
     "heRef_2": "הוריות יג., ח",
     "ref_2": "Horayot 13a:8",
@@ -512,7 +512,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 538,
+    "line_index_1": 535,
     "line_index_2": 434,
     "heRef_2": "הוריות יג., ח",
     "ref_2": "Horayot 13a:8",
@@ -520,7 +520,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 536,
+    "line_index_1": 533,
     "line_index_2": 436,
     "heRef_2": "הוריות יג., י",
     "ref_2": "Horayot 13a:10",
@@ -528,7 +528,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 546,
+    "line_index_1": 543,
     "line_index_2": 437,
     "heRef_2": "הוריות יג., יא",
     "ref_2": "Horayot 13a:11",
@@ -536,7 +536,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 562,
+    "line_index_1": 559,
     "line_index_2": 443,
     "heRef_2": "הוריות יג., יז",
     "ref_2": "Horayot 13a:17",
@@ -544,7 +544,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 552,
+    "line_index_1": 549,
     "line_index_2": 444,
     "heRef_2": "הוריות יג., יח",
     "ref_2": "Horayot 13a:18",
@@ -552,7 +552,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 556,
+    "line_index_1": 553,
     "line_index_2": 445,
     "heRef_2": "הוריות יג., יט",
     "ref_2": "Horayot 13a:19",
@@ -560,7 +560,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 531,
+    "line_index_1": 528,
     "line_index_2": 450,
     "heRef_2": "הוריות יג., כד",
     "ref_2": "Horayot 13a:24",
@@ -568,7 +568,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 597,
+    "line_index_1": 594,
     "line_index_2": 453,
     "heRef_2": "הוריות יג:, ב",
     "ref_2": "Horayot 13b:2",
@@ -576,7 +576,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 608,
+    "line_index_1": 605,
     "line_index_2": 453,
     "heRef_2": "הוריות יג:, ב",
     "ref_2": "Horayot 13b:2",
@@ -584,7 +584,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 612,
+    "line_index_1": 609,
     "line_index_2": 453,
     "heRef_2": "הוריות יג:, ב",
     "ref_2": "Horayot 13b:2",
@@ -592,7 +592,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 618,
+    "line_index_1": 615,
     "line_index_2": 457,
     "heRef_2": "הוריות יג:, ו",
     "ref_2": "Horayot 13b:6",
@@ -600,7 +600,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 620,
+    "line_index_1": 617,
     "line_index_2": 457,
     "heRef_2": "הוריות יג:, ו",
     "ref_2": "Horayot 13b:6",
@@ -608,7 +608,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 622,
+    "line_index_1": 619,
     "line_index_2": 458,
     "heRef_2": "הוריות יג:, ז",
     "ref_2": "Horayot 13b:7",
@@ -616,7 +616,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 626,
+    "line_index_1": 623,
     "line_index_2": 458,
     "heRef_2": "הוריות יג:, ז",
     "ref_2": "Horayot 13b:7",
@@ -624,7 +624,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 630,
+    "line_index_1": 627,
     "line_index_2": 458,
     "heRef_2": "הוריות יג:, ז",
     "ref_2": "Horayot 13b:7",
@@ -632,7 +632,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 636,
+    "line_index_1": 633,
     "line_index_2": 462,
     "heRef_2": "הוריות יג:, יא",
     "ref_2": "Horayot 13b:11",
@@ -640,7 +640,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 644,
+    "line_index_1": 641,
     "line_index_2": 464,
     "heRef_2": "הוריות יג:, יג",
     "ref_2": "Horayot 13b:13",
@@ -648,7 +648,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 603,
+    "line_index_1": 600,
     "line_index_2": 469,
     "heRef_2": "הוריות יג:, יח",
     "ref_2": "Horayot 13b:18",
@@ -656,7 +656,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 660,
+    "line_index_1": 657,
     "line_index_2": 473,
     "heRef_2": "הוריות יד., ג",
     "ref_2": "Horayot 14a:3",
@@ -664,7 +664,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 647,
+    "line_index_1": 644,
     "line_index_2": 474,
     "heRef_2": "הוריות יד., ד",
     "ref_2": "Horayot 14a:4",
@@ -672,7 +672,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 649,
+    "line_index_1": 646,
     "line_index_2": 474,
     "heRef_2": "הוריות יד., ד",
     "ref_2": "Horayot 14a:4",
@@ -680,7 +680,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 662,
+    "line_index_1": 659,
     "line_index_2": 474,
     "heRef_2": "הוריות יד., ד",
     "ref_2": "Horayot 14a:4",
@@ -688,7 +688,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 653,
+    "line_index_1": 650,
     "line_index_2": 476,
     "heRef_2": "הוריות יד., ו",
     "ref_2": "Horayot 14a:6",
@@ -696,7 +696,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 655,
+    "line_index_1": 652,
     "line_index_2": 476,
     "heRef_2": "הוריות יד., ו",
     "ref_2": "Horayot 14a:6",

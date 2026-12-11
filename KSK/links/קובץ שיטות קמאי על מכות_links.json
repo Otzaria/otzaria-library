@@ -448,7 +448,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 292,
+    "line_index_1": 290,
     "line_index_2": 47,
     "heRef_2": "מכות ג:, ד",
     "ref_2": "Makkot 3b:4",
@@ -456,7 +456,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 319,
+    "line_index_1": 315,
     "line_index_2": 50,
     "heRef_2": "מכות ג:, ז",
     "ref_2": "Makkot 3b:7",
@@ -488,7 +488,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 317,
+    "line_index_1": 313,
     "line_index_2": 53,
     "heRef_2": "מכות ג:, י",
     "ref_2": "Makkot 3b:10",
@@ -496,7 +496,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 333,
+    "line_index_1": 329,
+    "line_index_2": 54,
+    "heRef_2": "מכות ג:, יא",
+    "ref_2": "Makkot 3b:11",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 340,
     "line_index_2": 54,
     "heRef_2": "מכות ג:, יא",
     "ref_2": "Makkot 3b:11",
@@ -512,7 +520,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 348,
+    "line_index_1": 361,
     "line_index_2": 54,
     "heRef_2": "מכות ג:, יא",
     "ref_2": "Makkot 3b:11",
@@ -520,18 +528,26 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 365,
-    "line_index_2": 54,
-    "heRef_2": "מכות ג:, יא",
-    "ref_2": "Makkot 3b:11",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 377,
+    "line_index_1": 373,
     "line_index_2": 56,
     "heRef_2": "מכות ג:, יג",
     "ref_2": "Makkot 3b:13",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 383,
+    "line_index_2": 58,
+    "heRef_2": "מכות ג:, טו",
+    "ref_2": "Makkot 3b:15",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 385,
+    "line_index_2": 58,
+    "heRef_2": "מכות ג:, טו",
+    "ref_2": "Makkot 3b:15",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -552,23 +568,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 391,
-    "line_index_2": 58,
-    "heRef_2": "מכות ג:, טו",
-    "ref_2": "Makkot 3b:15",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 393,
-    "line_index_2": 58,
-    "heRef_2": "מכות ג:, טו",
-    "ref_2": "Makkot 3b:15",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 381,
+    "line_index_1": 377,
     "line_index_2": 59,
     "heRef_2": "מכות ג:, טז",
     "ref_2": "Makkot 3b:16",
@@ -576,7 +576,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 399,
+    "line_index_1": 395,
     "line_index_2": 59,
     "heRef_2": "מכות ג:, טז",
     "ref_2": "Makkot 3b:16",
@@ -584,7 +584,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 402,
+    "line_index_1": 398,
     "line_index_2": 62,
     "heRef_2": "מכות ד., א",
     "ref_2": "Makkot 4a:1",
@@ -592,7 +592,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 409,
+    "line_index_1": 405,
     "line_index_2": 64,
     "heRef_2": "מכות ד., ג",
     "ref_2": "Makkot 4a:3",
@@ -600,7 +600,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 411,
+    "line_index_1": 407,
     "line_index_2": 69,
     "heRef_2": "מכות ד., ח",
     "ref_2": "Makkot 4a:8",
@@ -608,7 +608,23 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 420,
+    "line_index_1": 416,
+    "line_index_2": 69,
+    "heRef_2": "מכות ד., ח",
+    "ref_2": "Makkot 4a:8",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 440,
+    "line_index_2": 69,
+    "heRef_2": "מכות ד., ח",
+    "ref_2": "Makkot 4a:8",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 442,
     "line_index_2": 69,
     "heRef_2": "מכות ד., ח",
     "ref_2": "Makkot 4a:8",
@@ -632,42 +648,34 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 448,
-    "line_index_2": 69,
-    "heRef_2": "מכות ד., ח",
-    "ref_2": "Makkot 4a:8",
+    "line_index_1": 452,
+    "line_index_2": 70,
+    "heRef_2": "מכות ד., ט",
+    "ref_2": "Makkot 4a:9",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
-    "line_index_1": 450,
-    "line_index_2": 69,
-    "heRef_2": "מכות ד., ח",
-    "ref_2": "Makkot 4a:8",
+    "line_index_1": 454,
+    "line_index_2": 70,
+    "heRef_2": "מכות ד., ט",
+    "ref_2": "Makkot 4a:9",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 400,
+    "line_index_2": 71,
+    "heRef_2": "מכות ד., י",
+    "ref_2": "Makkot 4a:10",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 456,
-    "line_index_2": 70,
-    "heRef_2": "מכות ד., ט",
-    "ref_2": "Makkot 4a:9",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 458,
-    "line_index_2": 70,
-    "heRef_2": "מכות ד., ט",
-    "ref_2": "Makkot 4a:9",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 404,
-    "line_index_2": 71,
-    "heRef_2": "מכות ד., י",
-    "ref_2": "Makkot 4a:10",
+    "line_index_2": 72,
+    "heRef_2": "מכות ד., יא",
+    "ref_2": "Makkot 4a:11",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -680,7 +688,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 464,
+    "line_index_1": 462,
     "line_index_2": 72,
     "heRef_2": "מכות ד., יא",
     "ref_2": "Makkot 4a:11",
@@ -688,7 +696,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 466,
+    "line_index_1": 468,
+    "line_index_2": 72,
+    "heRef_2": "מכות ד., יא",
+    "ref_2": "Makkot 4a:11",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 470,
     "line_index_2": 72,
     "heRef_2": "מכות ד., יא",
     "ref_2": "Makkot 4a:11",
@@ -704,23 +720,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 474,
-    "line_index_2": 72,
-    "heRef_2": "מכות ד., יא",
-    "ref_2": "Makkot 4a:11",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 476,
-    "line_index_2": 72,
-    "heRef_2": "מכות ד., יא",
-    "ref_2": "Makkot 4a:11",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 482,
+    "line_index_1": 478,
     "line_index_2": 73,
     "heRef_2": "מכות ד., יב",
     "ref_2": "Makkot 4a:12",
@@ -728,7 +728,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 484,
+    "line_index_1": 480,
     "line_index_2": 73,
     "heRef_2": "מכות ד., יב",
     "ref_2": "Makkot 4a:12",
@@ -736,7 +736,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 489,
+    "line_index_1": 485,
+    "line_index_2": 75,
+    "heRef_2": "מכות ד:, א",
+    "ref_2": "Makkot 4b:1",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 487,
     "line_index_2": 75,
     "heRef_2": "מכות ד:, א",
     "ref_2": "Makkot 4b:1",
@@ -745,9 +753,9 @@
   },
   {
     "line_index_1": 491,
-    "line_index_2": 75,
-    "heRef_2": "מכות ד:, א",
-    "ref_2": "Makkot 4b:1",
+    "line_index_2": 76,
+    "heRef_2": "מכות ד:, ב",
+    "ref_2": "Makkot 4b:2",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -760,7 +768,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 499,
+    "line_index_1": 497,
     "line_index_2": 76,
     "heRef_2": "מכות ד:, ב",
     "ref_2": "Makkot 4b:2",
@@ -768,26 +776,34 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 501,
-    "line_index_2": 76,
-    "heRef_2": "מכות ד:, ב",
-    "ref_2": "Makkot 4b:2",
+    "line_index_1": 503,
+    "line_index_2": 82,
+    "heRef_2": "מכות ד:, ח",
+    "ref_2": "Makkot 4b:8",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 505,
+    "line_index_2": 82,
+    "heRef_2": "מכות ד:, ח",
+    "ref_2": "Makkot 4b:8",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 507,
-    "line_index_2": 82,
-    "heRef_2": "מכות ד:, ח",
-    "ref_2": "Makkot 4b:8",
+    "line_index_2": 83,
+    "heRef_2": "מכות ד:, ט",
+    "ref_2": "Makkot 4b:9",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 509,
-    "line_index_2": 82,
-    "heRef_2": "מכות ד:, ח",
-    "ref_2": "Makkot 4b:8",
+    "line_index_2": 83,
+    "heRef_2": "מכות ד:, ט",
+    "ref_2": "Makkot 4b:9",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -800,26 +816,26 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 513,
-    "line_index_2": 83,
-    "heRef_2": "מכות ד:, ט",
-    "ref_2": "Makkot 4b:9",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 515,
-    "line_index_2": 83,
-    "heRef_2": "מכות ד:, ט",
-    "ref_2": "Makkot 4b:9",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 521,
+    "line_index_1": 517,
     "line_index_2": 85,
     "heRef_2": "מכות ד:, יא",
     "ref_2": "Makkot 4b:11",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 524,
+    "line_index_2": 89,
+    "heRef_2": "מכות ה., ב",
+    "ref_2": "Makkot 5a:2",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 526,
+    "line_index_2": 89,
+    "heRef_2": "מכות ה., ב",
+    "ref_2": "Makkot 5a:2",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -840,14 +856,6 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 532,
-    "line_index_2": 89,
-    "heRef_2": "מכות ה., ב",
-    "ref_2": "Makkot 5a:2",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
     "line_index_1": 534,
     "line_index_2": 89,
     "heRef_2": "מכות ה., ב",
@@ -856,7 +864,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 538,
+    "line_index_1": 536,
     "line_index_2": 89,
     "heRef_2": "מכות ה., ב",
     "ref_2": "Makkot 5a:2",
@@ -864,15 +872,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 540,
-    "line_index_2": 89,
-    "heRef_2": "מכות ה., ב",
-    "ref_2": "Makkot 5a:2",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 548,
+    "line_index_1": 544,
     "line_index_2": 92,
     "heRef_2": "מכות ה., ה",
     "ref_2": "Makkot 5a:5",
@@ -880,7 +880,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 555,
+    "line_index_1": 551,
     "line_index_2": 92,
     "heRef_2": "מכות ה., ה",
     "ref_2": "Makkot 5a:5",
@@ -888,7 +888,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 557,
+    "line_index_1": 553,
     "line_index_2": 92,
     "heRef_2": "מכות ה., ה",
     "ref_2": "Makkot 5a:5",
@@ -896,7 +896,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 563,
+    "line_index_1": 559,
     "line_index_2": 92,
     "heRef_2": "מכות ה., ה",
     "ref_2": "Makkot 5a:5",
@@ -904,10 +904,18 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 599,
+    "line_index_1": 595,
     "line_index_2": 92,
     "heRef_2": "מכות ה., ה",
     "ref_2": "Makkot 5a:5",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 575,
+    "line_index_2": 94,
+    "heRef_2": "מכות ה., ז",
+    "ref_2": "Makkot 5a:7",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -920,7 +928,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 583,
+    "line_index_1": 581,
     "line_index_2": 94,
     "heRef_2": "מכות ה., ז",
     "ref_2": "Makkot 5a:7",
@@ -928,15 +936,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 585,
-    "line_index_2": 94,
-    "heRef_2": "מכות ה., ז",
-    "ref_2": "Makkot 5a:7",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 601,
+    "line_index_1": 597,
     "line_index_2": 97,
     "heRef_2": "מכות ה., י",
     "ref_2": "Makkot 5a:10",
@@ -944,7 +944,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 552,
+    "line_index_1": 548,
     "line_index_2": 100,
     "heRef_2": "מכות ה., יג",
     "ref_2": "Makkot 5a:13",
@@ -952,7 +952,23 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 603,
+    "line_index_1": 599,
+    "line_index_2": 100,
+    "heRef_2": "מכות ה., יג",
+    "ref_2": "Makkot 5a:13",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 605,
+    "line_index_2": 100,
+    "heRef_2": "מכות ה., יג",
+    "ref_2": "Makkot 5a:13",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 607,
     "line_index_2": 100,
     "heRef_2": "מכות ה., יג",
     "ref_2": "Makkot 5a:13",
@@ -961,22 +977,14 @@
   },
   {
     "line_index_1": 609,
-    "line_index_2": 100,
-    "heRef_2": "מכות ה., יג",
-    "ref_2": "Makkot 5a:13",
+    "line_index_2": 101,
+    "heRef_2": "מכות ה., יד",
+    "ref_2": "Makkot 5a:14",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 611,
-    "line_index_2": 100,
-    "heRef_2": "מכות ה., יג",
-    "ref_2": "Makkot 5a:13",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 613,
     "line_index_2": 101,
     "heRef_2": "מכות ה., יד",
     "ref_2": "Makkot 5a:14",
@@ -985,14 +993,6 @@
   },
   {
     "line_index_1": 615,
-    "line_index_2": 101,
-    "heRef_2": "מכות ה., יד",
-    "ref_2": "Makkot 5a:14",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 619,
     "line_index_2": 104,
     "heRef_2": "מכות ה., יז",
     "ref_2": "Makkot 5a:17",
@@ -1000,10 +1000,18 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 621,
+    "line_index_1": 617,
     "line_index_2": 104,
     "heRef_2": "מכות ה., יז",
     "ref_2": "Makkot 5a:17",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 640,
+    "line_index_2": 116,
+    "heRef_2": "מכות ה:, ח",
+    "ref_2": "Makkot 5b:8",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -1016,7 +1024,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 648,
+    "line_index_1": 650,
     "line_index_2": 116,
     "heRef_2": "מכות ה:, ח",
     "ref_2": "Makkot 5b:8",
@@ -1024,7 +1032,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 654,
+    "line_index_1": 695,
     "line_index_2": 116,
     "heRef_2": "מכות ה:, ח",
     "ref_2": "Makkot 5b:8",
@@ -1032,15 +1040,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 699,
-    "line_index_2": 116,
-    "heRef_2": "מכות ה:, ח",
-    "ref_2": "Makkot 5b:8",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 662,
+    "line_index_1": 658,
     "line_index_2": 117,
     "heRef_2": "מכות ה:, ט",
     "ref_2": "Makkot 5b:9",
@@ -1048,7 +1048,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 664,
+    "line_index_1": 660,
     "line_index_2": 119,
     "heRef_2": "מכות ה:, יא",
     "ref_2": "Makkot 5b:11",
@@ -1056,7 +1056,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 671,
+    "line_index_1": 667,
     "line_index_2": 121,
     "heRef_2": "מכות ה:, יג",
     "ref_2": "Makkot 5b:13",
@@ -1064,7 +1064,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 681,
+    "line_index_1": 677,
     "line_index_2": 123,
     "heRef_2": "מכות ה:, טו",
     "ref_2": "Makkot 5b:15",
@@ -1072,7 +1072,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 652,
+    "line_index_1": 648,
+    "line_index_2": 126,
+    "heRef_2": "מכות ה:, יח",
+    "ref_2": "Makkot 5b:18",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 683,
     "line_index_2": 126,
     "heRef_2": "מכות ה:, יח",
     "ref_2": "Makkot 5b:18",
@@ -1088,15 +1096,15 @@
     "Conection Type": "source"
   },
   {
+    "line_index_1": 689,
+    "line_index_2": 129,
+    "heRef_2": "מכות ה:, כא",
+    "ref_2": "Makkot 5b:21",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
     "line_index_1": 691,
-    "line_index_2": 126,
-    "heRef_2": "מכות ה:, יח",
-    "ref_2": "Makkot 5b:18",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 693,
     "line_index_2": 129,
     "heRef_2": "מכות ה:, כא",
     "ref_2": "Makkot 5b:21",
@@ -1104,7 +1112,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 695,
+    "line_index_1": 697,
     "line_index_2": 129,
     "heRef_2": "מכות ה:, כא",
     "ref_2": "Makkot 5b:21",
@@ -1112,15 +1120,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 701,
-    "line_index_2": 129,
-    "heRef_2": "מכות ה:, כא",
-    "ref_2": "Makkot 5b:21",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 703,
+    "line_index_1": 699,
     "line_index_2": 130,
     "heRef_2": "מכות ה:, כב",
     "ref_2": "Makkot 5b:22",
@@ -1128,7 +1128,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 713,
+    "line_index_1": 709,
     "line_index_2": 131,
     "heRef_2": "מכות ה:, כג",
     "ref_2": "Makkot 5b:23",
@@ -1136,7 +1136,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 717,
+    "line_index_1": 713,
     "line_index_2": 133,
     "heRef_2": "מכות ה:, כה",
     "ref_2": "Makkot 5b:25",
@@ -1144,7 +1144,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 719,
+    "line_index_1": 715,
     "line_index_2": 133,
     "heRef_2": "מכות ה:, כה",
     "ref_2": "Makkot 5b:25",
@@ -1152,7 +1152,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 732,
+    "line_index_1": 728,
     "line_index_2": 135,
     "heRef_2": "מכות ו., א",
     "ref_2": "Makkot 6a:1",
@@ -1160,7 +1160,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 734,
+    "line_index_1": 730,
     "line_index_2": 135,
     "heRef_2": "מכות ו., א",
     "ref_2": "Makkot 6a:1",
@@ -1168,10 +1168,26 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 765,
+    "line_index_1": 761,
     "line_index_2": 136,
     "heRef_2": "מכות ו., ב",
     "ref_2": "Makkot 6a:2",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 774,
+    "line_index_2": 137,
+    "heRef_2": "מכות ו., ג",
+    "ref_2": "Makkot 6a:3",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 776,
+    "line_index_2": 137,
+    "heRef_2": "מכות ו., ג",
+    "ref_2": "Makkot 6a:3",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -1185,25 +1201,17 @@
   },
   {
     "line_index_1": 780,
-    "line_index_2": 137,
-    "heRef_2": "מכות ו., ג",
-    "ref_2": "Makkot 6a:3",
+    "line_index_2": 138,
+    "heRef_2": "מכות ו., ד",
+    "ref_2": "Makkot 6a:4",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 782,
-    "line_index_2": 137,
-    "heRef_2": "מכות ו., ג",
-    "ref_2": "Makkot 6a:3",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 784,
-    "line_index_2": 138,
-    "heRef_2": "מכות ו., ד",
-    "ref_2": "Makkot 6a:4",
+    "line_index_2": 139,
+    "heRef_2": "מכות ו., ה",
+    "ref_2": "Makkot 6a:5",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -1216,7 +1224,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 790,
+    "line_index_1": 788,
     "line_index_2": 139,
     "heRef_2": "מכות ו., ה",
     "ref_2": "Makkot 6a:5",
@@ -1224,15 +1232,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 792,
-    "line_index_2": 139,
-    "heRef_2": "מכות ו., ה",
-    "ref_2": "Makkot 6a:5",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 829,
+    "line_index_1": 825,
     "line_index_2": 143,
     "heRef_2": "מכות ו., ט",
     "ref_2": "Makkot 6a:9",
@@ -1240,10 +1240,18 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 851,
+    "line_index_1": 847,
     "line_index_2": 143,
     "heRef_2": "מכות ו., ט",
     "ref_2": "Makkot 6a:9",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 855,
+    "line_index_2": 144,
+    "heRef_2": "מכות ו., י",
+    "ref_2": "Makkot 6a:10",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -1256,7 +1264,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 863,
+    "line_index_1": 861,
     "line_index_2": 144,
     "heRef_2": "מכות ו., י",
     "ref_2": "Makkot 6a:10",
@@ -1264,10 +1272,18 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 865,
-    "line_index_2": 144,
-    "heRef_2": "מכות ו., י",
-    "ref_2": "Makkot 6a:10",
+    "line_index_1": 878,
+    "line_index_2": 146,
+    "heRef_2": "מכות ו:, א",
+    "ref_2": "Makkot 6b:1",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 880,
+    "line_index_2": 146,
+    "heRef_2": "מכות ו:, א",
+    "ref_2": "Makkot 6b:1",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -1281,14 +1297,6 @@
   },
   {
     "line_index_1": 884,
-    "line_index_2": 146,
-    "heRef_2": "מכות ו:, א",
-    "ref_2": "Makkot 6b:1",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 886,
     "line_index_2": 146,
     "heRef_2": "מכות ו:, א",
     "ref_2": "Makkot 6b:1",
@@ -1320,15 +1328,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 900,
-    "line_index_2": 146,
-    "heRef_2": "מכות ו:, א",
-    "ref_2": "Makkot 6b:1",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 910,
+    "line_index_1": 906,
     "line_index_2": 147,
     "heRef_2": "מכות ו:, ב",
     "ref_2": "Makkot 6b:2",
@@ -1336,7 +1336,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 926,
+    "line_index_1": 922,
     "line_index_2": 148,
     "heRef_2": "מכות ו:, ג",
     "ref_2": "Makkot 6b:3",
@@ -1344,26 +1344,42 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 928,
+    "line_index_1": 924,
     "line_index_2": 148,
     "heRef_2": "מכות ו:, ג",
     "ref_2": "Makkot 6b:3",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 956,
+    "line_index_2": 150,
+    "heRef_2": "מכות ו:, ה",
+    "ref_2": "Makkot 6b:5",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 958,
+    "line_index_2": 150,
+    "heRef_2": "מכות ו:, ה",
+    "ref_2": "Makkot 6b:5",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 960,
-    "line_index_2": 150,
-    "heRef_2": "מכות ו:, ה",
-    "ref_2": "Makkot 6b:5",
+    "line_index_2": 151,
+    "heRef_2": "מכות ו:, ו",
+    "ref_2": "Makkot 6b:6",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 962,
-    "line_index_2": 150,
-    "heRef_2": "מכות ו:, ה",
-    "ref_2": "Makkot 6b:5",
+    "line_index_2": 151,
+    "heRef_2": "מכות ו:, ו",
+    "ref_2": "Makkot 6b:6",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -1385,17 +1401,17 @@
   },
   {
     "line_index_1": 968,
-    "line_index_2": 151,
-    "heRef_2": "מכות ו:, ו",
-    "ref_2": "Makkot 6b:6",
+    "line_index_2": 152,
+    "heRef_2": "מכות ו:, ז",
+    "ref_2": "Makkot 6b:7",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 970,
-    "line_index_2": 151,
-    "heRef_2": "מכות ו:, ו",
-    "ref_2": "Makkot 6b:6",
+    "line_index_2": 152,
+    "heRef_2": "מכות ו:, ז",
+    "ref_2": "Makkot 6b:7",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -1424,23 +1440,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 978,
-    "line_index_2": 152,
-    "heRef_2": "מכות ו:, ז",
-    "ref_2": "Makkot 6b:7",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 980,
-    "line_index_2": 152,
-    "heRef_2": "מכות ו:, ז",
-    "ref_2": "Makkot 6b:7",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 994,
+    "line_index_1": 990,
     "line_index_2": 156,
     "heRef_2": "מכות ו:, יא",
     "ref_2": "Makkot 6b:11",
@@ -1448,7 +1448,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 996,
+    "line_index_1": 992,
     "line_index_2": 156,
     "heRef_2": "מכות ו:, יא",
     "ref_2": "Makkot 6b:11",
@@ -1456,7 +1456,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1003,
+    "line_index_1": 999,
     "line_index_2": 158,
     "heRef_2": "מכות ז., א",
     "ref_2": "Makkot 7a:1",
@@ -1464,7 +1464,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1009,
+    "line_index_1": 1005,
     "line_index_2": 158,
     "heRef_2": "מכות ז., א",
     "ref_2": "Makkot 7a:1",
@@ -1472,7 +1472,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1015,
+    "line_index_1": 1011,
     "line_index_2": 158,
     "heRef_2": "מכות ז., א",
     "ref_2": "Makkot 7a:1",
@@ -1480,7 +1480,23 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1027,
+    "line_index_1": 1023,
+    "line_index_2": 158,
+    "heRef_2": "מכות ז., א",
+    "ref_2": "Makkot 7a:1",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1034,
+    "line_index_2": 158,
+    "heRef_2": "מכות ז., א",
+    "ref_2": "Makkot 7a:1",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1036,
     "line_index_2": 158,
     "heRef_2": "מכות ז., א",
     "ref_2": "Makkot 7a:1",
@@ -1489,22 +1505,14 @@
   },
   {
     "line_index_1": 1038,
-    "line_index_2": 158,
-    "heRef_2": "מכות ז., א",
-    "ref_2": "Makkot 7a:1",
+    "line_index_2": 159,
+    "heRef_2": "מכות ז., ב",
+    "ref_2": "Makkot 7a:2",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 1040,
-    "line_index_2": 158,
-    "heRef_2": "מכות ז., א",
-    "ref_2": "Makkot 7a:1",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1042,
     "line_index_2": 159,
     "heRef_2": "מכות ז., ב",
     "ref_2": "Makkot 7a:2",
@@ -1512,15 +1520,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1044,
-    "line_index_2": 159,
-    "heRef_2": "מכות ז., ב",
-    "ref_2": "Makkot 7a:2",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1058,
+    "line_index_1": 1054,
     "line_index_2": 160,
     "heRef_2": "מכות ז., ג",
     "ref_2": "Makkot 7a:3",
@@ -1528,7 +1528,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1064,
+    "line_index_1": 1060,
     "line_index_2": 160,
     "heRef_2": "מכות ז., ג",
     "ref_2": "Makkot 7a:3",
@@ -1536,7 +1536,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1066,
+    "line_index_1": 1062,
     "line_index_2": 165,
     "heRef_2": "מכות ז., ח",
     "ref_2": "Makkot 7a:8",
@@ -1544,7 +1544,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1073,
+    "line_index_1": 1069,
     "line_index_2": 166,
     "heRef_2": "מכות ז., ט",
     "ref_2": "Makkot 7a:9",
@@ -1552,7 +1552,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1081,
+    "line_index_1": 1077,
     "line_index_2": 168,
     "heRef_2": "מכות ז., יא",
     "ref_2": "Makkot 7a:11",
@@ -1560,7 +1560,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1068,
+    "line_index_1": 1064,
     "line_index_2": 169,
     "heRef_2": "מכות ז., יב",
     "ref_2": "Makkot 7a:12",
@@ -1568,7 +1568,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1110,
+    "line_index_1": 1106,
     "line_index_2": 169,
     "heRef_2": "מכות ז., יב",
     "ref_2": "Makkot 7a:12",
@@ -1576,7 +1576,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1070,
+    "line_index_1": 1066,
     "line_index_2": 171,
     "heRef_2": "מכות ז., יד",
     "ref_2": "Makkot 7a:14",
@@ -1584,7 +1584,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1116,
+    "line_index_1": 1112,
+    "line_index_2": 171,
+    "heRef_2": "מכות ז., יד",
+    "ref_2": "Makkot 7a:14",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1114,
     "line_index_2": 171,
     "heRef_2": "מכות ז., יד",
     "ref_2": "Makkot 7a:14",
@@ -1616,18 +1624,26 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1130,
-    "line_index_2": 171,
-    "heRef_2": "מכות ז., יד",
-    "ref_2": "Makkot 7a:14",
+    "line_index_1": 1129,
+    "line_index_2": 174,
+    "heRef_2": "מכות ז:, ב",
+    "ref_2": "Makkot 7b:2",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 1133,
-    "line_index_2": 174,
-    "heRef_2": "מכות ז:, ב",
-    "ref_2": "Makkot 7b:2",
+    "line_index_2": 176,
+    "heRef_2": "מכות ז:, ד",
+    "ref_2": "Makkot 7b:4",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1135,
+    "line_index_2": 176,
+    "heRef_2": "מכות ז:, ד",
+    "ref_2": "Makkot 7b:4",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -1648,18 +1664,10 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1141,
-    "line_index_2": 176,
-    "heRef_2": "מכות ז:, ד",
-    "ref_2": "Makkot 7b:4",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1143,
-    "line_index_2": 176,
-    "heRef_2": "מכות ז:, ד",
-    "ref_2": "Makkot 7b:4",
+    "line_index_1": 1145,
+    "line_index_2": 177,
+    "heRef_2": "מכות ז:, ה",
+    "ref_2": "Makkot 7b:5",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -1672,18 +1680,26 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1153,
-    "line_index_2": 177,
-    "heRef_2": "מכות ז:, ה",
-    "ref_2": "Makkot 7b:5",
+    "line_index_1": 1157,
+    "line_index_2": 178,
+    "heRef_2": "מכות ז:, ו",
+    "ref_2": "Makkot 7b:6",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1161,
-    "line_index_2": 178,
-    "heRef_2": "מכות ז:, ו",
-    "ref_2": "Makkot 7b:6",
+    "line_index_1": 1163,
+    "line_index_2": 179,
+    "heRef_2": "מכות ז:, ז",
+    "ref_2": "Makkot 7b:7",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1165,
+    "line_index_2": 179,
+    "heRef_2": "מכות ז:, ז",
+    "ref_2": "Makkot 7b:7",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -1696,23 +1712,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1169,
-    "line_index_2": 179,
-    "heRef_2": "מכות ז:, ז",
-    "ref_2": "Makkot 7b:7",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1171,
-    "line_index_2": 179,
-    "heRef_2": "מכות ז:, ז",
-    "ref_2": "Makkot 7b:7",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1178,
+    "line_index_1": 1174,
     "line_index_2": 180,
     "heRef_2": "מכות ז:, ח",
     "ref_2": "Makkot 7b:8",
@@ -1720,7 +1720,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1180,
+    "line_index_1": 1176,
     "line_index_2": 180,
     "heRef_2": "מכות ז:, ח",
     "ref_2": "Makkot 7b:8",
@@ -1728,7 +1728,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1163,
+    "line_index_1": 1159,
     "line_index_2": 182,
     "heRef_2": "מכות ז:, י",
     "ref_2": "Makkot 7b:10",
@@ -1736,7 +1736,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1184,
+    "line_index_1": 1180,
     "line_index_2": 187,
     "heRef_2": "מכות ז:, טו",
     "ref_2": "Makkot 7b:15",
@@ -1744,7 +1744,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1186,
+    "line_index_1": 1182,
+    "line_index_2": 189,
+    "heRef_2": "מכות ז:, יז",
+    "ref_2": "Makkot 7b:17",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1184,
     "line_index_2": 189,
     "heRef_2": "מכות ז:, יז",
     "ref_2": "Makkot 7b:17",
@@ -1753,14 +1761,6 @@
   },
   {
     "line_index_1": 1188,
-    "line_index_2": 189,
-    "heRef_2": "מכות ז:, יז",
-    "ref_2": "Makkot 7b:17",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1192,
     "line_index_2": 191,
     "heRef_2": "מכות ז:, יט",
     "ref_2": "Makkot 7b:19",
@@ -1768,47 +1768,55 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1201,
+    "line_index_1": 1197,
     "line_index_2": 195,
     "heRef_2": "מכות ח., ב",
     "ref_2": "Makkot 8a:2",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1204,
+    "line_index_2": 195,
+    "heRef_2": "מכות ח., ב",
+    "ref_2": "Makkot 8a:2",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1206,
+    "line_index_2": 195,
+    "heRef_2": "מכות ח., ב",
+    "ref_2": "Makkot 8a:2",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1199,
+    "line_index_2": 196,
+    "heRef_2": "מכות ח., ג",
+    "ref_2": "Makkot 8a:3",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1201,
+    "line_index_2": 196,
+    "heRef_2": "מכות ח., ג",
+    "ref_2": "Makkot 8a:3",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 1208,
-    "line_index_2": 195,
-    "heRef_2": "מכות ח., ב",
-    "ref_2": "Makkot 8a:2",
+    "line_index_2": 197,
+    "heRef_2": "מכות ח., ד",
+    "ref_2": "Makkot 8a:4",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 1210,
-    "line_index_2": 195,
-    "heRef_2": "מכות ח., ב",
-    "ref_2": "Makkot 8a:2",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1203,
-    "line_index_2": 196,
-    "heRef_2": "מכות ח., ג",
-    "ref_2": "Makkot 8a:3",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1205,
-    "line_index_2": 196,
-    "heRef_2": "מכות ח., ג",
-    "ref_2": "Makkot 8a:3",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1212,
     "line_index_2": 197,
     "heRef_2": "מכות ח., ד",
     "ref_2": "Makkot 8a:4",
@@ -1816,7 +1824,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1214,
+    "line_index_1": 1238,
     "line_index_2": 197,
     "heRef_2": "מכות ח., ד",
     "ref_2": "Makkot 8a:4",
@@ -1824,15 +1832,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1242,
-    "line_index_2": 197,
-    "heRef_2": "מכות ח., ד",
-    "ref_2": "Makkot 8a:4",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1224,
+    "line_index_1": 1220,
     "line_index_2": 199,
     "heRef_2": "מכות ח., ו",
     "ref_2": "Makkot 8a:6",
@@ -1840,7 +1840,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1244,
+    "line_index_1": 1240,
     "line_index_2": 202,
     "heRef_2": "מכות ח., ט",
     "ref_2": "Makkot 8a:9",
@@ -1848,7 +1848,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1246,
+    "line_index_1": 1242,
     "line_index_2": 202,
     "heRef_2": "מכות ח., ט",
     "ref_2": "Makkot 8a:9",
@@ -1856,7 +1856,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1216,
+    "line_index_1": 1212,
     "line_index_2": 203,
     "heRef_2": "מכות ח., י",
     "ref_2": "Makkot 8a:10",
@@ -1864,7 +1864,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1248,
+    "line_index_1": 1244,
     "line_index_2": 206,
     "heRef_2": "מכות ח., יג",
     "ref_2": "Makkot 8a:13",
@@ -1872,7 +1872,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1250,
+    "line_index_1": 1246,
     "line_index_2": 207,
     "heRef_2": "מכות ח., יד",
     "ref_2": "Makkot 8a:14",
@@ -1880,7 +1880,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1252,
+    "line_index_1": 1248,
     "line_index_2": 208,
     "heRef_2": "מכות ח., טו",
     "ref_2": "Makkot 8a:15",
@@ -1888,7 +1888,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1255,
+    "line_index_1": 1251,
+    "line_index_2": 212,
+    "heRef_2": "מכות ח:, א",
+    "ref_2": "Makkot 8b:1",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1253,
     "line_index_2": 212,
     "heRef_2": "מכות ח:, א",
     "ref_2": "Makkot 8b:1",
@@ -1897,30 +1905,22 @@
   },
   {
     "line_index_1": 1257,
-    "line_index_2": 212,
-    "heRef_2": "מכות ח:, א",
-    "ref_2": "Makkot 8b:1",
+    "line_index_2": 216,
+    "heRef_2": "מכות ח:, ה",
+    "ref_2": "Makkot 8b:5",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1259,
+    "line_index_2": 216,
+    "heRef_2": "מכות ח:, ה",
+    "ref_2": "Makkot 8b:5",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 1261,
-    "line_index_2": 216,
-    "heRef_2": "מכות ח:, ה",
-    "ref_2": "Makkot 8b:5",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1263,
-    "line_index_2": 216,
-    "heRef_2": "מכות ח:, ה",
-    "ref_2": "Makkot 8b:5",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1265,
     "line_index_2": 218,
     "heRef_2": "מכות ח:, ז",
     "ref_2": "Makkot 8b:7",
@@ -1928,7 +1928,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1269,
+    "line_index_1": 1265,
+    "line_index_2": 219,
+    "heRef_2": "מכות ח:, ח",
+    "ref_2": "Makkot 8b:8",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1280,
     "line_index_2": 219,
     "heRef_2": "מכות ח:, ח",
     "ref_2": "Makkot 8b:8",
@@ -1937,14 +1945,6 @@
   },
   {
     "line_index_1": 1284,
-    "line_index_2": 219,
-    "heRef_2": "מכות ח:, ח",
-    "ref_2": "Makkot 8b:8",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1288,
     "line_index_2": 220,
     "heRef_2": "מכות ח:, ט",
     "ref_2": "Makkot 8b:9",
@@ -1952,7 +1952,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1295,
+    "line_index_1": 1291,
     "line_index_2": 222,
     "heRef_2": "מכות ח:, יא",
     "ref_2": "Makkot 8b:11",
@@ -1960,7 +1960,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1271,
+    "line_index_1": 1267,
     "line_index_2": 226,
     "heRef_2": "מכות ח:, טו",
     "ref_2": "Makkot 8b:15",
@@ -1968,7 +1968,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1297,
+    "line_index_1": 1293,
     "line_index_2": 226,
     "heRef_2": "מכות ח:, טו",
     "ref_2": "Makkot 8b:15",
@@ -1976,7 +1976,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1304,
+    "line_index_1": 1300,
     "line_index_2": 231,
     "heRef_2": "מכות ט., ב",
     "ref_2": "Makkot 9a:2",
@@ -1984,7 +1984,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1312,
+    "line_index_1": 1308,
     "line_index_2": 233,
     "heRef_2": "מכות ט., ד",
     "ref_2": "Makkot 9a:4",
@@ -1992,7 +1992,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1314,
+    "line_index_1": 1310,
     "line_index_2": 234,
     "heRef_2": "מכות ט., ה",
     "ref_2": "Makkot 9a:5",
@@ -2000,7 +2000,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1322,
+    "line_index_1": 1318,
     "line_index_2": 236,
     "heRef_2": "מכות ט., ז",
     "ref_2": "Makkot 9a:7",
@@ -2008,7 +2008,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1324,
+    "line_index_1": 1320,
     "line_index_2": 236,
     "heRef_2": "מכות ט., ז",
     "ref_2": "Makkot 9a:7",
@@ -2016,7 +2016,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1330,
+    "line_index_1": 1326,
     "line_index_2": 237,
     "heRef_2": "מכות ט., ח",
     "ref_2": "Makkot 9a:8",
@@ -2024,7 +2024,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1332,
+    "line_index_1": 1328,
     "line_index_2": 240,
     "heRef_2": "מכות ט., יא",
     "ref_2": "Makkot 9a:11",
@@ -2032,7 +2032,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1353,
+    "line_index_1": 1349,
     "line_index_2": 246,
     "heRef_2": "מכות ט:, ד",
     "ref_2": "Makkot 9b:4",
@@ -2040,10 +2040,26 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1363,
+    "line_index_1": 1359,
     "line_index_2": 253,
     "heRef_2": "מכות ט:, יא",
     "ref_2": "Makkot 9b:11",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1364,
+    "line_index_2": 256,
+    "heRef_2": "מכות ט:, יד",
+    "ref_2": "Makkot 9b:14",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1366,
+    "line_index_2": 256,
+    "heRef_2": "מכות ט:, יד",
+    "ref_2": "Makkot 9b:14",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -2056,7 +2072,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1370,
+    "line_index_1": 1374,
     "line_index_2": 256,
     "heRef_2": "מכות ט:, יד",
     "ref_2": "Makkot 9b:14",
@@ -2064,7 +2080,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1372,
+    "line_index_1": 1380,
     "line_index_2": 256,
     "heRef_2": "מכות ט:, יד",
     "ref_2": "Makkot 9b:14",
@@ -2072,7 +2088,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1378,
+    "line_index_1": 1394,
     "line_index_2": 256,
     "heRef_2": "מכות ט:, יד",
     "ref_2": "Makkot 9b:14",
@@ -2081,22 +2097,6 @@
   },
   {
     "line_index_1": 1384,
-    "line_index_2": 256,
-    "heRef_2": "מכות ט:, יד",
-    "ref_2": "Makkot 9b:14",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1398,
-    "line_index_2": 256,
-    "heRef_2": "מכות ט:, יד",
-    "ref_2": "Makkot 9b:14",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1388,
     "line_index_2": 258,
     "heRef_2": "מכות ט:, טז",
     "ref_2": "Makkot 9b:16",
@@ -2104,7 +2104,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1390,
+    "line_index_1": 1386,
     "line_index_2": 259,
     "heRef_2": "מכות ט:, יז",
     "ref_2": "Makkot 9b:17",
@@ -2112,7 +2112,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1400,
+    "line_index_1": 1396,
     "line_index_2": 260,
     "heRef_2": "מכות ט:, יח",
     "ref_2": "Makkot 9b:18",
@@ -2120,7 +2120,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1404,
+    "line_index_1": 1400,
     "line_index_2": 261,
     "heRef_2": "מכות ט:, יט",
     "ref_2": "Makkot 9b:19",
@@ -2128,7 +2128,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1407,
+    "line_index_1": 1403,
     "line_index_2": 263,
     "heRef_2": "מכות י., א",
     "ref_2": "Makkot 10a:1",
@@ -2136,7 +2136,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1424,
+    "line_index_1": 1420,
     "line_index_2": 265,
     "heRef_2": "מכות י., ג",
     "ref_2": "Makkot 10a:3",
@@ -2144,7 +2144,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1411,
+    "line_index_1": 1407,
+    "line_index_2": 268,
+    "heRef_2": "מכות י., ו",
+    "ref_2": "Makkot 10a:6",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1409,
     "line_index_2": 268,
     "heRef_2": "מכות י., ו",
     "ref_2": "Makkot 10a:6",
@@ -2153,17 +2161,17 @@
   },
   {
     "line_index_1": 1413,
-    "line_index_2": 268,
-    "heRef_2": "מכות י., ו",
-    "ref_2": "Makkot 10a:6",
+    "line_index_2": 270,
+    "heRef_2": "מכות י., ח",
+    "ref_2": "Makkot 10a:8",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1417,
-    "line_index_2": 270,
-    "heRef_2": "מכות י., ח",
-    "ref_2": "Makkot 10a:8",
+    "line_index_1": 1434,
+    "line_index_2": 272,
+    "heRef_2": "מכות י., י",
+    "ref_2": "Makkot 10a:10",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -2192,6 +2200,14 @@
     "Conection Type": "source"
   },
   {
+    "line_index_1": 1448,
+    "line_index_2": 272,
+    "heRef_2": "מכות י., י",
+    "ref_2": "Makkot 10a:10",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
     "line_index_1": 1450,
     "line_index_2": 272,
     "heRef_2": "מכות י., י",
@@ -2200,23 +2216,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1452,
-    "line_index_2": 272,
-    "heRef_2": "מכות י., י",
-    "ref_2": "Makkot 10a:10",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1454,
-    "line_index_2": 272,
-    "heRef_2": "מכות י., י",
-    "ref_2": "Makkot 10a:10",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1460,
+    "line_index_1": 1456,
     "line_index_2": 273,
     "heRef_2": "מכות י., יא",
     "ref_2": "Makkot 10a:11",
@@ -2224,7 +2224,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1462,
+    "line_index_1": 1458,
     "line_index_2": 273,
     "heRef_2": "מכות י., יא",
     "ref_2": "Makkot 10a:11",
@@ -2232,7 +2232,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1419,
+    "line_index_1": 1415,
     "line_index_2": 277,
     "heRef_2": "מכות י., טו",
     "ref_2": "Makkot 10a:15",
@@ -2240,7 +2240,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1421,
+    "line_index_1": 1417,
     "line_index_2": 279,
     "heRef_2": "מכות י., יז",
     "ref_2": "Makkot 10a:17",
@@ -2248,7 +2248,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1473,
+    "line_index_1": 1469,
     "line_index_2": 290,
     "heRef_2": "מכות י:, ג",
     "ref_2": "Makkot 10b:3",
@@ -2256,7 +2256,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1480,
+    "line_index_1": 1476,
     "line_index_2": 290,
     "heRef_2": "מכות י:, ג",
     "ref_2": "Makkot 10b:3",
@@ -2264,7 +2264,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1482,
+    "line_index_1": 1478,
     "line_index_2": 294,
     "heRef_2": "מכות י:, ז",
     "ref_2": "Makkot 10b:7",
@@ -2272,7 +2272,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1475,
+    "line_index_1": 1471,
     "line_index_2": 298,
     "heRef_2": "מכות י:, יא",
     "ref_2": "Makkot 10b:11",
@@ -2280,7 +2280,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1486,
+    "line_index_1": 1482,
     "line_index_2": 298,
     "heRef_2": "מכות י:, יא",
     "ref_2": "Makkot 10b:11",
@@ -2288,7 +2288,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1488,
+    "line_index_1": 1484,
     "line_index_2": 300,
     "heRef_2": "מכות י:, יג",
     "ref_2": "Makkot 10b:13",
@@ -2296,7 +2296,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1492,
+    "line_index_1": 1488,
     "line_index_2": 301,
     "heRef_2": "מכות י:, יד",
     "ref_2": "Makkot 10b:14",
@@ -2304,10 +2304,26 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1500,
+    "line_index_1": 1496,
     "line_index_2": 306,
     "heRef_2": "מכות י:, יט",
     "ref_2": "Makkot 10b:19",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1501,
+    "line_index_2": 315,
+    "heRef_2": "מכות יא., ז",
+    "ref_2": "Makkot 11a:7",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1503,
+    "line_index_2": 315,
+    "heRef_2": "מכות יא., ז",
+    "ref_2": "Makkot 11a:7",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -2328,23 +2344,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1509,
-    "line_index_2": 315,
-    "heRef_2": "מכות יא., ז",
-    "ref_2": "Makkot 11a:7",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1511,
-    "line_index_2": 315,
-    "heRef_2": "מכות יא., ז",
-    "ref_2": "Makkot 11a:7",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1523,
+    "line_index_1": 1519,
     "line_index_2": 317,
     "heRef_2": "מכות יא., ט",
     "ref_2": "Makkot 11a:9",
@@ -2352,7 +2352,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1525,
+    "line_index_1": 1521,
+    "line_index_2": 318,
+    "heRef_2": "מכות יא., י",
+    "ref_2": "Makkot 11a:10",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1523,
     "line_index_2": 318,
     "heRef_2": "מכות יא., י",
     "ref_2": "Makkot 11a:10",
@@ -2361,14 +2369,6 @@
   },
   {
     "line_index_1": 1527,
-    "line_index_2": 318,
-    "heRef_2": "מכות יא., י",
-    "ref_2": "Makkot 11a:10",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1531,
     "line_index_2": 319,
     "heRef_2": "מכות יא., יא",
     "ref_2": "Makkot 11a:11",
@@ -2376,7 +2376,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1533,
+    "line_index_1": 1529,
     "line_index_2": 320,
     "heRef_2": "מכות יא., יב",
     "ref_2": "Makkot 11a:12",
@@ -2384,7 +2384,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1535,
+    "line_index_1": 1531,
     "line_index_2": 323,
     "heRef_2": "מכות יא., טו",
     "ref_2": "Makkot 11a:15",
@@ -2392,23 +2392,39 @@
     "Conection Type": "source"
   },
   {
+    "line_index_1": 1535,
+    "line_index_2": 324,
+    "heRef_2": "מכות יא., טז",
+    "ref_2": "Makkot 11a:16",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1537,
+    "line_index_2": 324,
+    "heRef_2": "מכות יא., טז",
+    "ref_2": "Makkot 11a:16",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
     "line_index_1": 1539,
-    "line_index_2": 324,
-    "heRef_2": "מכות יא., טז",
-    "ref_2": "Makkot 11a:16",
+    "line_index_2": 326,
+    "heRef_2": "מכות יא., יח",
+    "ref_2": "Makkot 11a:18",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1541,
-    "line_index_2": 324,
-    "heRef_2": "מכות יא., טז",
-    "ref_2": "Makkot 11a:16",
+    "line_index_1": 1544,
+    "line_index_2": 326,
+    "heRef_2": "מכות יא., יח",
+    "ref_2": "Makkot 11a:18",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1543,
+    "line_index_1": 1546,
     "line_index_2": 326,
     "heRef_2": "מכות יא., יח",
     "ref_2": "Makkot 11a:18",
@@ -2424,23 +2440,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1550,
-    "line_index_2": 326,
-    "heRef_2": "מכות יא., יח",
-    "ref_2": "Makkot 11a:18",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
     "line_index_1": 1552,
-    "line_index_2": 326,
-    "heRef_2": "מכות יא., יח",
-    "ref_2": "Makkot 11a:18",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1556,
     "line_index_2": 327,
     "heRef_2": "מכות יא., יט",
     "ref_2": "Makkot 11a:19",
@@ -2448,7 +2448,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1545,
+    "line_index_1": 1541,
     "line_index_2": 329,
     "heRef_2": "מכות יא., כא",
     "ref_2": "Makkot 11a:21",
@@ -2456,7 +2456,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1577,
+    "line_index_1": 1573,
     "line_index_2": 331,
     "heRef_2": "מכות יא:, א",
     "ref_2": "Makkot 11b:1",
@@ -2464,7 +2464,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1579,
+    "line_index_1": 1575,
     "line_index_2": 331,
     "heRef_2": "מכות יא:, א",
     "ref_2": "Makkot 11b:1",
@@ -2472,7 +2472,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1601,
+    "line_index_1": 1597,
     "line_index_2": 331,
     "heRef_2": "מכות יא:, א",
     "ref_2": "Makkot 11b:1",
@@ -2480,7 +2480,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1591,
+    "line_index_1": 1587,
     "line_index_2": 332,
     "heRef_2": "מכות יא:, ב",
     "ref_2": "Makkot 11b:2",
@@ -2488,7 +2488,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1597,
+    "line_index_1": 1593,
+    "line_index_2": 332,
+    "heRef_2": "מכות יא:, ב",
+    "ref_2": "Makkot 11b:2",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1595,
     "line_index_2": 332,
     "heRef_2": "מכות יא:, ב",
     "ref_2": "Makkot 11b:2",
@@ -2497,14 +2505,6 @@
   },
   {
     "line_index_1": 1599,
-    "line_index_2": 332,
-    "heRef_2": "מכות יא:, ב",
-    "ref_2": "Makkot 11b:2",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1603,
     "line_index_2": 333,
     "heRef_2": "מכות יא:, ג",
     "ref_2": "Makkot 11b:3",
@@ -2512,23 +2512,31 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1605,
+    "line_index_1": 1601,
     "line_index_2": 333,
     "heRef_2": "מכות יא:, ג",
     "ref_2": "Makkot 11b:3",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1604,
+    "line_index_2": 333,
+    "heRef_2": "מכות יא:, ג",
+    "ref_2": "Makkot 11b:3",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1606,
+    "line_index_2": 334,
+    "heRef_2": "מכות יא:, ד",
+    "ref_2": "Makkot 11b:4",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 1608,
-    "line_index_2": 333,
-    "heRef_2": "מכות יא:, ג",
-    "ref_2": "Makkot 11b:3",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1610,
     "line_index_2": 334,
     "heRef_2": "מכות יא:, ד",
     "ref_2": "Makkot 11b:4",
@@ -2536,15 +2544,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1612,
-    "line_index_2": 334,
-    "heRef_2": "מכות יא:, ד",
-    "ref_2": "Makkot 11b:4",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1628,
+    "line_index_1": 1624,
     "line_index_2": 335,
     "heRef_2": "מכות יא:, ה",
     "ref_2": "Makkot 11b:5",
@@ -2552,7 +2552,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1614,
+    "line_index_1": 1610,
+    "line_index_2": 336,
+    "heRef_2": "מכות יא:, ו",
+    "ref_2": "Makkot 11b:6",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1612,
     "line_index_2": 336,
     "heRef_2": "מכות יא:, ו",
     "ref_2": "Makkot 11b:6",
@@ -2561,6 +2569,14 @@
   },
   {
     "line_index_1": 1616,
+    "line_index_2": 336,
+    "heRef_2": "מכות יא:, ו",
+    "ref_2": "Makkot 11b:6",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1618,
     "line_index_2": 336,
     "heRef_2": "מכות יא:, ו",
     "ref_2": "Makkot 11b:6",
@@ -2584,14 +2600,6 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1624,
-    "line_index_2": 336,
-    "heRef_2": "מכות יא:, ו",
-    "ref_2": "Makkot 11b:6",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
     "line_index_1": 1626,
     "line_index_2": 336,
     "heRef_2": "מכות יא:, ו",
@@ -2600,15 +2608,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1630,
-    "line_index_2": 336,
-    "heRef_2": "מכות יא:, ו",
-    "ref_2": "Makkot 11b:6",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1632,
+    "line_index_1": 1628,
     "line_index_2": 337,
     "heRef_2": "מכות יא:, ז",
     "ref_2": "Makkot 11b:7",
@@ -2616,7 +2616,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1638,
+    "line_index_1": 1634,
     "line_index_2": 338,
     "heRef_2": "מכות יא:, ח",
     "ref_2": "Makkot 11b:8",
@@ -2624,7 +2624,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1640,
+    "line_index_1": 1636,
     "line_index_2": 338,
     "heRef_2": "מכות יא:, ח",
     "ref_2": "Makkot 11b:8",
@@ -2632,7 +2632,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1646,
+    "line_index_1": 1642,
     "line_index_2": 338,
     "heRef_2": "מכות יא:, ח",
     "ref_2": "Makkot 11b:8",
@@ -2640,7 +2640,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1648,
+    "line_index_1": 1644,
     "line_index_2": 339,
     "heRef_2": "מכות יא:, ט",
     "ref_2": "Makkot 11b:9",
@@ -2648,7 +2648,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1650,
+    "line_index_1": 1646,
     "line_index_2": 342,
     "heRef_2": "מכות יא:, יב",
     "ref_2": "Makkot 11b:12",
@@ -2656,7 +2656,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1655,
+    "line_index_1": 1651,
     "line_index_2": 348,
     "heRef_2": "מכות יב., ב",
     "ref_2": "Makkot 12a:2",
@@ -2664,7 +2664,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1667,
+    "line_index_1": 1663,
     "line_index_2": 352,
     "heRef_2": "מכות יב., ו",
     "ref_2": "Makkot 12a:6",
@@ -2672,34 +2672,50 @@
     "Conection Type": "source"
   },
   {
+    "line_index_1": 1671,
+    "line_index_2": 356,
+    "heRef_2": "מכות יב., י",
+    "ref_2": "Makkot 12a:10",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1673,
+    "line_index_2": 356,
+    "heRef_2": "מכות יב., י",
+    "ref_2": "Makkot 12a:10",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1693,
+    "line_index_2": 356,
+    "heRef_2": "מכות יב., י",
+    "ref_2": "Makkot 12a:10",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
     "line_index_1": 1675,
-    "line_index_2": 356,
-    "heRef_2": "מכות יב., י",
-    "ref_2": "Makkot 12a:10",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1677,
-    "line_index_2": 356,
-    "heRef_2": "מכות יב., י",
-    "ref_2": "Makkot 12a:10",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1697,
-    "line_index_2": 356,
-    "heRef_2": "מכות יב., י",
-    "ref_2": "Makkot 12a:10",
+    "line_index_2": 357,
+    "heRef_2": "מכות יב., יא",
+    "ref_2": "Makkot 12a:11",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 1679,
-    "line_index_2": 357,
-    "heRef_2": "מכות יב., יא",
-    "ref_2": "Makkot 12a:11",
+    "line_index_2": 358,
+    "heRef_2": "מכות יב., יב",
+    "ref_2": "Makkot 12a:12",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1681,
+    "line_index_2": 358,
+    "heRef_2": "מכות יב., יב",
+    "ref_2": "Makkot 12a:12",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -2712,23 +2728,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1685,
-    "line_index_2": 358,
-    "heRef_2": "מכות יב., יב",
-    "ref_2": "Makkot 12a:12",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1687,
-    "line_index_2": 358,
-    "heRef_2": "מכות יב., יב",
-    "ref_2": "Makkot 12a:12",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1701,
+    "line_index_1": 1697,
     "line_index_2": 361,
     "heRef_2": "מכות יב., טו",
     "ref_2": "Makkot 12a:15",
@@ -2736,7 +2736,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1714,
+    "line_index_1": 1710,
+    "line_index_2": 365,
+    "heRef_2": "מכות יב., יט",
+    "ref_2": "Makkot 12a:19",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1712,
     "line_index_2": 365,
     "heRef_2": "מכות יב., יט",
     "ref_2": "Makkot 12a:19",
@@ -2753,14 +2761,6 @@
   },
   {
     "line_index_1": 1720,
-    "line_index_2": 365,
-    "heRef_2": "מכות יב., יט",
-    "ref_2": "Makkot 12a:19",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1724,
     "line_index_2": 366,
     "heRef_2": "מכות יב., כ",
     "ref_2": "Makkot 12a:20",
@@ -2768,39 +2768,47 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1727,
+    "line_index_1": 1723,
     "line_index_2": 371,
     "heRef_2": "מכות יב:, ב",
     "ref_2": "Makkot 12b:2",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1725,
+    "line_index_2": 371,
+    "heRef_2": "מכות יב:, ב",
+    "ref_2": "Makkot 12b:2",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1727,
+    "line_index_2": 374,
+    "heRef_2": "מכות יב:, ה",
+    "ref_2": "Makkot 12b:5",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 1729,
-    "line_index_2": 371,
-    "heRef_2": "מכות יב:, ב",
-    "ref_2": "Makkot 12b:2",
+    "line_index_2": 374,
+    "heRef_2": "מכות יב:, ה",
+    "ref_2": "Makkot 12b:5",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 1731,
-    "line_index_2": 374,
-    "heRef_2": "מכות יב:, ה",
-    "ref_2": "Makkot 12b:5",
+    "line_index_2": 375,
+    "heRef_2": "מכות יב:, ו",
+    "ref_2": "Makkot 12b:6",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 1733,
-    "line_index_2": 374,
-    "heRef_2": "מכות יב:, ה",
-    "ref_2": "Makkot 12b:5",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1735,
     "line_index_2": 375,
     "heRef_2": "מכות יב:, ו",
     "ref_2": "Makkot 12b:6",
@@ -2809,14 +2817,6 @@
   },
   {
     "line_index_1": 1737,
-    "line_index_2": 375,
-    "heRef_2": "מכות יב:, ו",
-    "ref_2": "Makkot 12b:6",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1741,
     "line_index_2": 376,
     "heRef_2": "מכות יב:, ז",
     "ref_2": "Makkot 12b:7",
@@ -2824,7 +2824,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1751,
+    "line_index_1": 1747,
     "line_index_2": 377,
     "heRef_2": "מכות יב:, ח",
     "ref_2": "Makkot 12b:8",
@@ -2832,7 +2832,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1755,
+    "line_index_1": 1751,
     "line_index_2": 378,
     "heRef_2": "מכות יב:, ט",
     "ref_2": "Makkot 12b:9",
@@ -2840,7 +2840,23 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1739,
+    "line_index_1": 1735,
+    "line_index_2": 379,
+    "heRef_2": "מכות יב:, י",
+    "ref_2": "Makkot 12b:10",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1755,
+    "line_index_2": 379,
+    "heRef_2": "מכות יב:, י",
+    "ref_2": "Makkot 12b:10",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 1757,
     "line_index_2": 379,
     "heRef_2": "מכות יב:, י",
     "ref_2": "Makkot 12b:10",
@@ -2864,23 +2880,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1763,
-    "line_index_2": 379,
-    "heRef_2": "מכות יב:, י",
-    "ref_2": "Makkot 12b:10",
+    "line_index_1": 1768,
+    "line_index_2": 381,
+    "heRef_2": "מכות יג., א",
+    "ref_2": "Makkot 13a:1",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1765,
-    "line_index_2": 379,
-    "heRef_2": "מכות יב:, י",
-    "ref_2": "Makkot 12b:10",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1772,
+    "line_index_1": 1770,
     "line_index_2": 381,
     "heRef_2": "מכות יג., א",
     "ref_2": "Makkot 13a:1",
@@ -2896,7 +2904,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1778,
+    "line_index_1": 1776,
     "line_index_2": 381,
     "heRef_2": "מכות יג., א",
     "ref_2": "Makkot 13a:1",
@@ -2904,15 +2912,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1780,
-    "line_index_2": 381,
-    "heRef_2": "מכות יג., א",
-    "ref_2": "Makkot 13a:1",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 1786,
+    "line_index_1": 1782,
     "line_index_2": 382,
     "heRef_2": "מכות יג., ב",
     "ref_2": "Makkot 13a:2",
@@ -2920,7 +2920,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1784,
+    "line_index_1": 1780,
     "line_index_2": 384,
     "heRef_2": "מכות יג., ד",
     "ref_2": "Makkot 13a:4",
@@ -2928,7 +2928,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1794,
+    "line_index_1": 1790,
     "line_index_2": 384,
     "heRef_2": "מכות יג., ד",
     "ref_2": "Makkot 13a:4",
@@ -2936,7 +2936,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1796,
+    "line_index_1": 1792,
     "line_index_2": 386,
     "heRef_2": "מכות יג., ו",
     "ref_2": "Makkot 13a:6",
@@ -2944,7 +2944,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1800,
+    "line_index_1": 1796,
     "line_index_2": 388,
     "heRef_2": "מכות יג., ח",
     "ref_2": "Makkot 13a:8",
@@ -2952,7 +2952,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1802,
+    "line_index_1": 1798,
     "line_index_2": 388,
     "heRef_2": "מכות יג., ח",
     "ref_2": "Makkot 13a:8",
@@ -2960,7 +2960,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1815,
+    "line_index_1": 1811,
     "line_index_2": 388,
     "heRef_2": "מכות יג., ח",
     "ref_2": "Makkot 13a:8",
@@ -2968,7 +2968,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1880,
+    "line_index_1": 1875,
     "line_index_2": 388,
     "heRef_2": "מכות יג., ח",
     "ref_2": "Makkot 13a:8",
@@ -2976,7 +2976,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1890,
+    "line_index_1": 1885,
     "line_index_2": 389,
     "heRef_2": "מכות יג., ט",
     "ref_2": "Makkot 13a:9",
@@ -2984,7 +2984,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1892,
+    "line_index_1": 1887,
     "line_index_2": 389,
     "heRef_2": "מכות יג., ט",
     "ref_2": "Makkot 13a:9",
@@ -2992,7 +2992,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1894,
+    "line_index_1": 1889,
     "line_index_2": 389,
     "heRef_2": "מכות יג., ט",
     "ref_2": "Makkot 13a:9",
@@ -3000,7 +3000,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1896,
+    "line_index_1": 1891,
     "line_index_2": 389,
     "heRef_2": "מכות יג., ט",
     "ref_2": "Makkot 13a:9",
@@ -3008,7 +3008,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1898,
+    "line_index_1": 1893,
     "line_index_2": 390,
     "heRef_2": "מכות יג., י",
     "ref_2": "Makkot 13a:10",
@@ -3016,7 +3016,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1902,
+    "line_index_1": 1897,
     "line_index_2": 390,
     "heRef_2": "מכות יג., י",
     "ref_2": "Makkot 13a:10",
@@ -3024,7 +3024,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1932,
+    "line_index_1": 1927,
     "line_index_2": 391,
     "heRef_2": "מכות יג., יא",
     "ref_2": "Makkot 13a:11",
@@ -3032,7 +3032,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1934,
+    "line_index_1": 1929,
     "line_index_2": 391,
     "heRef_2": "מכות יג., יא",
     "ref_2": "Makkot 13a:11",
@@ -3040,7 +3040,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1942,
+    "line_index_1": 1937,
     "line_index_2": 391,
     "heRef_2": "מכות יג., יא",
     "ref_2": "Makkot 13a:11",
@@ -3048,7 +3048,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1952,
+    "line_index_1": 1947,
     "line_index_2": 392,
     "heRef_2": "מכות יג., יב",
     "ref_2": "Makkot 13a:12",
@@ -3056,7 +3056,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1954,
+    "line_index_1": 1949,
     "line_index_2": 392,
     "heRef_2": "מכות יג., יב",
     "ref_2": "Makkot 13a:12",
@@ -3064,7 +3064,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1960,
+    "line_index_1": 1955,
     "line_index_2": 393,
     "heRef_2": "מכות יג., יג",
     "ref_2": "Makkot 13a:13",
@@ -3072,7 +3072,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1979,
+    "line_index_1": 1974,
     "line_index_2": 394,
     "heRef_2": "מכות יג., יד",
     "ref_2": "Makkot 13a:14",
@@ -3080,7 +3080,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1992,
+    "line_index_1": 1987,
     "line_index_2": 398,
     "heRef_2": "מכות יג:, ג",
     "ref_2": "Makkot 13b:3",
@@ -3088,7 +3088,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1994,
+    "line_index_1": 1989,
     "line_index_2": 398,
     "heRef_2": "מכות יג:, ג",
     "ref_2": "Makkot 13b:3",
@@ -3096,7 +3096,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1996,
+    "line_index_1": 1991,
     "line_index_2": 398,
     "heRef_2": "מכות יג:, ג",
     "ref_2": "Makkot 13b:3",
@@ -3104,7 +3104,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2006,
+    "line_index_1": 2001,
     "line_index_2": 407,
     "heRef_2": "מכות יג:, יב",
     "ref_2": "Makkot 13b:12",
@@ -3112,23 +3112,23 @@
     "Conection Type": "source"
   },
   {
+    "line_index_1": 2003,
+    "line_index_2": 409,
+    "heRef_2": "מכות יג:, יד",
+    "ref_2": "Makkot 13b:14",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2005,
+    "line_index_2": 409,
+    "heRef_2": "מכות יג:, יד",
+    "ref_2": "Makkot 13b:14",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
     "line_index_1": 2008,
-    "line_index_2": 409,
-    "heRef_2": "מכות יג:, יד",
-    "ref_2": "Makkot 13b:14",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2010,
-    "line_index_2": 409,
-    "heRef_2": "מכות יג:, יד",
-    "ref_2": "Makkot 13b:14",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2013,
     "line_index_2": 411,
     "heRef_2": "מכות יג:, טז",
     "ref_2": "Makkot 13b:16",
@@ -3136,7 +3136,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2017,
+    "line_index_1": 2012,
     "line_index_2": 415,
     "heRef_2": "מכות יג:, כ",
     "ref_2": "Makkot 13b:20",
@@ -3144,7 +3144,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2020,
+    "line_index_1": 2015,
     "line_index_2": 420,
     "heRef_2": "מכות יד., ג",
     "ref_2": "Makkot 14a:3",
@@ -3152,7 +3152,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2028,
+    "line_index_1": 2023,
     "line_index_2": 420,
     "heRef_2": "מכות יד., ג",
     "ref_2": "Makkot 14a:3",
@@ -3160,7 +3160,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2035,
+    "line_index_1": 2030,
     "line_index_2": 433,
     "heRef_2": "מכות יד:, ג",
     "ref_2": "Makkot 14b:3",
@@ -3168,7 +3168,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2046,
+    "line_index_1": 2041,
     "line_index_2": 436,
     "heRef_2": "מכות יד:, ו",
     "ref_2": "Makkot 14b:6",
@@ -3176,7 +3176,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2056,
+    "line_index_1": 2051,
     "line_index_2": 436,
     "heRef_2": "מכות יד:, ו",
     "ref_2": "Makkot 14b:6",
@@ -3184,31 +3184,39 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2060,
+    "line_index_1": 2054,
     "line_index_2": 436,
     "heRef_2": "מכות יד:, ו",
     "ref_2": "Makkot 14b:6",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2068,
+    "line_index_2": 440,
+    "heRef_2": "מכות יד:, י",
+    "ref_2": "Makkot 14b:10",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2070,
+    "line_index_2": 440,
+    "heRef_2": "מכות יד:, י",
+    "ref_2": "Makkot 14b:10",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 2074,
-    "line_index_2": 440,
-    "heRef_2": "מכות יד:, י",
-    "ref_2": "Makkot 14b:10",
+    "line_index_2": 441,
+    "heRef_2": "מכות יד:, יא",
+    "ref_2": "Makkot 14b:11",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 2076,
-    "line_index_2": 440,
-    "heRef_2": "מכות יד:, י",
-    "ref_2": "Makkot 14b:10",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2080,
     "line_index_2": 441,
     "heRef_2": "מכות יד:, יא",
     "ref_2": "Makkot 14b:11",
@@ -3216,15 +3224,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2082,
-    "line_index_2": 441,
-    "heRef_2": "מכות יד:, יא",
-    "ref_2": "Makkot 14b:11",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2084,
+    "line_index_1": 2078,
     "line_index_2": 443,
     "heRef_2": "מכות יד:, יג",
     "ref_2": "Makkot 14b:13",
@@ -3232,7 +3232,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2090,
+    "line_index_1": 2084,
     "line_index_2": 446,
     "heRef_2": "מכות יד:, טז",
     "ref_2": "Makkot 14b:16",
@@ -3240,7 +3240,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2092,
+    "line_index_1": 2086,
     "line_index_2": 446,
     "heRef_2": "מכות יד:, טז",
     "ref_2": "Makkot 14b:16",
@@ -3248,7 +3248,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2097,
+    "line_index_1": 2091,
     "line_index_2": 448,
     "heRef_2": "מכות טו., א",
     "ref_2": "Makkot 15a:1",
@@ -3256,7 +3256,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2099,
+    "line_index_1": 2093,
     "line_index_2": 448,
     "heRef_2": "מכות טו., א",
     "ref_2": "Makkot 15a:1",
@@ -3264,7 +3264,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2132,
+    "line_index_1": 2126,
     "line_index_2": 462,
     "heRef_2": "מכות טו., טו",
     "ref_2": "Makkot 15a:15",
@@ -3272,7 +3272,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2134,
+    "line_index_1": 2128,
     "line_index_2": 462,
     "heRef_2": "מכות טו., טו",
     "ref_2": "Makkot 15a:15",
@@ -3280,7 +3280,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2130,
+    "line_index_1": 2124,
     "line_index_2": 463,
     "heRef_2": "מכות טו., טז",
     "ref_2": "Makkot 15a:16",
@@ -3288,7 +3288,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2137,
+    "line_index_1": 2131,
     "line_index_2": 465,
     "heRef_2": "מכות טו:, א",
     "ref_2": "Makkot 15b:1",
@@ -3296,7 +3296,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2139,
+    "line_index_1": 2133,
     "line_index_2": 465,
     "heRef_2": "מכות טו:, א",
     "ref_2": "Makkot 15b:1",
@@ -3304,7 +3304,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2141,
+    "line_index_1": 2135,
     "line_index_2": 466,
     "heRef_2": "מכות טו:, ב",
     "ref_2": "Makkot 15b:2",
@@ -3312,7 +3312,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2151,
+    "line_index_1": 2145,
     "line_index_2": 468,
     "heRef_2": "מכות טו:, ד",
     "ref_2": "Makkot 15b:4",
@@ -3320,7 +3320,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2153,
+    "line_index_1": 2147,
     "line_index_2": 469,
     "heRef_2": "מכות טו:, ה",
     "ref_2": "Makkot 15b:5",
@@ -3328,7 +3328,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2155,
+    "line_index_1": 2149,
     "line_index_2": 470,
     "heRef_2": "מכות טו:, ו",
     "ref_2": "Makkot 15b:6",
@@ -3336,7 +3336,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2170,
+    "line_index_1": 2164,
     "line_index_2": 481,
     "heRef_2": "מכות טז., י",
     "ref_2": "Makkot 16a:10",
@@ -3344,7 +3344,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2176,
+    "line_index_1": 2170,
     "line_index_2": 483,
     "heRef_2": "מכות טז., יב",
     "ref_2": "Makkot 16a:12",
@@ -3352,7 +3352,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2191,
+    "line_index_1": 2185,
     "line_index_2": 485,
     "heRef_2": "מכות טז., יד",
     "ref_2": "Makkot 16a:14",
@@ -3360,7 +3360,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2193,
+    "line_index_1": 2187,
     "line_index_2": 485,
     "heRef_2": "מכות טז., יד",
     "ref_2": "Makkot 16a:14",
@@ -3368,7 +3368,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2203,
+    "line_index_1": 2197,
     "line_index_2": 486,
     "heRef_2": "מכות טז., טו",
     "ref_2": "Makkot 16a:15",
@@ -3376,7 +3376,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2220,
+    "line_index_1": 2214,
     "line_index_2": 486,
     "heRef_2": "מכות טז., טו",
     "ref_2": "Makkot 16a:15",
@@ -3384,7 +3384,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2260,
+    "line_index_1": 2254,
     "line_index_2": 488,
     "heRef_2": "מכות טז., יז",
     "ref_2": "Makkot 16a:17",
@@ -3392,7 +3392,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2264,
+    "line_index_1": 2258,
     "line_index_2": 488,
     "heRef_2": "מכות טז., יז",
     "ref_2": "Makkot 16a:17",
@@ -3400,7 +3400,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2272,
+    "line_index_1": 2266,
     "line_index_2": 489,
     "heRef_2": "מכות טז., יח",
     "ref_2": "Makkot 16a:18",
@@ -3408,7 +3408,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2296,
+    "line_index_1": 2290,
     "line_index_2": 496,
     "heRef_2": "מכות טז:, ו",
     "ref_2": "Makkot 16b:6",
@@ -3416,7 +3416,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2298,
+    "line_index_1": 2292,
     "line_index_2": 497,
     "heRef_2": "מכות טז:, ז",
     "ref_2": "Makkot 16b:7",
@@ -3424,7 +3424,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2300,
+    "line_index_1": 2294,
     "line_index_2": 497,
     "heRef_2": "מכות טז:, ז",
     "ref_2": "Makkot 16b:7",
@@ -3432,7 +3432,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2317,
+    "line_index_1": 2311,
     "line_index_2": 497,
     "heRef_2": "מכות טז:, ז",
     "ref_2": "Makkot 16b:7",
@@ -3440,7 +3440,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2319,
+    "line_index_1": 2313,
     "line_index_2": 497,
     "heRef_2": "מכות טז:, ז",
     "ref_2": "Makkot 16b:7",
@@ -3448,7 +3448,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2321,
+    "line_index_1": 2315,
     "line_index_2": 497,
     "heRef_2": "מכות טז:, ז",
     "ref_2": "Makkot 16b:7",
@@ -3456,7 +3456,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2335,
+    "line_index_1": 2329,
     "line_index_2": 498,
     "heRef_2": "מכות טז:, ח",
     "ref_2": "Makkot 16b:8",
@@ -3464,23 +3464,31 @@
     "Conection Type": "source"
   },
   {
+    "line_index_1": 2358,
+    "line_index_2": 500,
+    "heRef_2": "מכות טז:, י",
+    "ref_2": "Makkot 16b:10",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2360,
+    "line_index_2": 500,
+    "heRef_2": "מכות טז:, י",
+    "ref_2": "Makkot 16b:10",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2300,
+    "line_index_2": 501,
+    "heRef_2": "מכות טז:, יא",
+    "ref_2": "Makkot 16b:11",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
     "line_index_1": 2364,
-    "line_index_2": 500,
-    "heRef_2": "מכות טז:, י",
-    "ref_2": "Makkot 16b:10",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2366,
-    "line_index_2": 500,
-    "heRef_2": "מכות טז:, י",
-    "ref_2": "Makkot 16b:10",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2306,
     "line_index_2": 501,
     "heRef_2": "מכות טז:, יא",
     "ref_2": "Makkot 16b:11",
@@ -3488,15 +3496,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2370,
-    "line_index_2": 501,
-    "heRef_2": "מכות טז:, יא",
-    "ref_2": "Makkot 16b:11",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2310,
+    "line_index_1": 2304,
     "line_index_2": 502,
     "heRef_2": "מכות טז:, יב",
     "ref_2": "Makkot 16b:12",
@@ -3504,7 +3504,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2398,
+    "line_index_1": 2392,
     "line_index_2": 502,
     "heRef_2": "מכות טז:, יב",
     "ref_2": "Makkot 16b:12",
@@ -3512,7 +3512,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2400,
+    "line_index_1": 2394,
     "line_index_2": 502,
     "heRef_2": "מכות טז:, יב",
     "ref_2": "Makkot 16b:12",
@@ -3520,7 +3520,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2408,
+    "line_index_1": 2402,
     "line_index_2": 502,
     "heRef_2": "מכות טז:, יב",
     "ref_2": "Makkot 16b:12",
@@ -3528,7 +3528,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2410,
+    "line_index_1": 2404,
     "line_index_2": 502,
     "heRef_2": "מכות טז:, יב",
     "ref_2": "Makkot 16b:12",
@@ -3536,7 +3536,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2431,
+    "line_index_1": 2425,
     "line_index_2": 511,
     "heRef_2": "מכות יז., ד",
     "ref_2": "Makkot 17a:4",
@@ -3544,7 +3544,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2437,
+    "line_index_1": 2431,
     "line_index_2": 512,
     "heRef_2": "מכות יז., ה",
     "ref_2": "Makkot 17a:5",
@@ -3552,7 +3552,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2441,
+    "line_index_1": 2435,
     "line_index_2": 513,
     "heRef_2": "מכות יז., ו",
     "ref_2": "Makkot 17a:6",
@@ -3560,10 +3560,26 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2443,
+    "line_index_1": 2437,
     "line_index_2": 513,
     "heRef_2": "מכות יז., ו",
     "ref_2": "Makkot 17a:6",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2439,
+    "line_index_2": 514,
+    "heRef_2": "מכות יז., ז",
+    "ref_2": "Makkot 17a:7",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2441,
+    "line_index_2": 514,
+    "heRef_2": "מכות יז., ז",
+    "ref_2": "Makkot 17a:7",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -3576,23 +3592,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2447,
-    "line_index_2": 514,
-    "heRef_2": "מכות יז., ז",
-    "ref_2": "Makkot 17a:7",
+    "line_index_1": 2449,
+    "line_index_2": 515,
+    "heRef_2": "מכות יז., ח",
+    "ref_2": "Makkot 17a:8",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 2451,
-    "line_index_2": 514,
-    "heRef_2": "מכות יז., ז",
-    "ref_2": "Makkot 17a:7",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2455,
     "line_index_2": 515,
     "heRef_2": "מכות יז., ח",
     "ref_2": "Makkot 17a:8",
@@ -3600,15 +3608,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2457,
-    "line_index_2": 515,
-    "heRef_2": "מכות יז., ח",
-    "ref_2": "Makkot 17a:8",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2497,
+    "line_index_1": 2491,
     "line_index_2": 523,
     "heRef_2": "מכות יז., טז",
     "ref_2": "Makkot 17a:16",
@@ -3616,7 +3616,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2512,
+    "line_index_1": 2506,
     "line_index_2": 535,
     "heRef_2": "מכות יז:, ט",
     "ref_2": "Makkot 17b:9",
@@ -3624,7 +3624,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2522,
+    "line_index_1": 2516,
     "line_index_2": 537,
     "heRef_2": "מכות יז:, יא",
     "ref_2": "Makkot 17b:11",
@@ -3632,7 +3632,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2524,
+    "line_index_1": 2518,
     "line_index_2": 538,
     "heRef_2": "מכות יז:, יב",
     "ref_2": "Makkot 17b:12",
@@ -3640,39 +3640,47 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2531,
+    "line_index_1": 2525,
     "line_index_2": 540,
     "heRef_2": "מכות יח., א",
     "ref_2": "Makkot 18a:1",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2541,
+    "line_index_2": 540,
+    "heRef_2": "מכות יח., א",
+    "ref_2": "Makkot 18a:1",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2543,
+    "line_index_2": 542,
+    "heRef_2": "מכות יח., ג",
+    "ref_2": "Makkot 18a:3",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 2547,
-    "line_index_2": 540,
-    "heRef_2": "מכות יח., א",
-    "ref_2": "Makkot 18a:1",
+    "line_index_2": 542,
+    "heRef_2": "מכות יח., ג",
+    "ref_2": "Makkot 18a:3",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 2549,
-    "line_index_2": 542,
-    "heRef_2": "מכות יח., ג",
-    "ref_2": "Makkot 18a:3",
+    "line_index_2": 543,
+    "heRef_2": "מכות יח., ד",
+    "ref_2": "Makkot 18a:4",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2553,
-    "line_index_2": 542,
-    "heRef_2": "מכות יח., ג",
-    "ref_2": "Makkot 18a:3",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2555,
+    "line_index_1": 2551,
     "line_index_2": 543,
     "heRef_2": "מכות יח., ד",
     "ref_2": "Makkot 18a:4",
@@ -3681,14 +3689,6 @@
   },
   {
     "line_index_1": 2557,
-    "line_index_2": 543,
-    "heRef_2": "מכות יח., ד",
-    "ref_2": "Makkot 18a:4",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2563,
     "line_index_2": 544,
     "heRef_2": "מכות יח., ה",
     "ref_2": "Makkot 18a:5",
@@ -3696,7 +3696,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2570,
+    "line_index_1": 2564,
     "line_index_2": 547,
     "heRef_2": "מכות יח:, ב",
     "ref_2": "Makkot 18b:2",
@@ -3704,7 +3704,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2578,
+    "line_index_1": 2572,
     "line_index_2": 550,
     "heRef_2": "מכות יח:, ה",
     "ref_2": "Makkot 18b:5",
@@ -3712,7 +3712,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2580,
+    "line_index_1": 2574,
     "line_index_2": 553,
     "heRef_2": "מכות יח:, ח",
     "ref_2": "Makkot 18b:8",
@@ -3720,7 +3720,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2583,
+    "line_index_1": 2577,
     "line_index_2": 553,
     "heRef_2": "מכות יח:, ח",
     "ref_2": "Makkot 18b:8",
@@ -3728,7 +3728,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2585,
+    "line_index_1": 2579,
     "line_index_2": 554,
     "heRef_2": "מכות יח:, ט",
     "ref_2": "Makkot 18b:9",
@@ -3736,7 +3736,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2589,
+    "line_index_1": 2583,
     "line_index_2": 558,
     "heRef_2": "מכות יח:, יג",
     "ref_2": "Makkot 18b:13",
@@ -3744,7 +3744,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2591,
+    "line_index_1": 2585,
     "line_index_2": 558,
     "heRef_2": "מכות יח:, יג",
     "ref_2": "Makkot 18b:13",
@@ -3752,7 +3752,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2596,
+    "line_index_1": 2590,
     "line_index_2": 562,
     "heRef_2": "מכות יט., א",
     "ref_2": "Makkot 19a:1",
@@ -3760,7 +3760,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2604,
+    "line_index_1": 2598,
     "line_index_2": 564,
     "heRef_2": "מכות יט., ג",
     "ref_2": "Makkot 19a:3",
@@ -3768,7 +3768,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2606,
+    "line_index_1": 2600,
     "line_index_2": 564,
     "heRef_2": "מכות יט., ג",
     "ref_2": "Makkot 19a:3",
@@ -3776,7 +3776,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2608,
+    "line_index_1": 2602,
     "line_index_2": 566,
     "heRef_2": "מכות יט., ה",
     "ref_2": "Makkot 19a:5",
@@ -3784,7 +3784,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2613,
+    "line_index_1": 2607,
     "line_index_2": 568,
     "heRef_2": "מכות יט., ז",
     "ref_2": "Makkot 19a:7",
@@ -3792,7 +3792,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2619,
+    "line_index_1": 2613,
     "line_index_2": 569,
     "heRef_2": "מכות יט., ח",
     "ref_2": "Makkot 19a:8",
@@ -3800,7 +3800,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2643,
+    "line_index_1": 2637,
     "line_index_2": 576,
     "heRef_2": "מכות יט:, ד",
     "ref_2": "Makkot 19b:4",
@@ -3808,7 +3808,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2647,
+    "line_index_1": 2641,
     "line_index_2": 581,
     "heRef_2": "מכות יט:, ט",
     "ref_2": "Makkot 19b:9",
@@ -3816,7 +3816,23 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2649,
+    "line_index_1": 2643,
+    "line_index_2": 584,
+    "heRef_2": "מכות יט:, יב",
+    "ref_2": "Makkot 19b:12",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2645,
+    "line_index_2": 584,
+    "heRef_2": "מכות יט:, יב",
+    "ref_2": "Makkot 19b:12",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2647,
     "line_index_2": 584,
     "heRef_2": "מכות יט:, יב",
     "ref_2": "Makkot 19b:12",
@@ -3825,22 +3841,6 @@
   },
   {
     "line_index_1": 2651,
-    "line_index_2": 584,
-    "heRef_2": "מכות יט:, יב",
-    "ref_2": "Makkot 19b:12",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2653,
-    "line_index_2": 584,
-    "heRef_2": "מכות יט:, יב",
-    "ref_2": "Makkot 19b:12",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2657,
     "line_index_2": 586,
     "heRef_2": "מכות יט:, יד",
     "ref_2": "Makkot 19b:14",
@@ -3848,7 +3848,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2667,
+    "line_index_1": 2661,
     "line_index_2": 587,
     "heRef_2": "מכות יט:, טו",
     "ref_2": "Makkot 19b:15",
@@ -3856,7 +3856,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2671,
+    "line_index_1": 2665,
     "line_index_2": 588,
     "heRef_2": "מכות יט:, טז",
     "ref_2": "Makkot 19b:16",
@@ -3864,34 +3864,58 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2678,
+    "line_index_1": 2672,
     "line_index_2": 596,
     "heRef_2": "מכות כ., ז",
     "ref_2": "Makkot 20a:7",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2674,
+    "line_index_2": 596,
+    "heRef_2": "מכות כ., ז",
+    "ref_2": "Makkot 20a:7",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2676,
+    "line_index_2": 596,
+    "heRef_2": "מכות כ., ז",
+    "ref_2": "Makkot 20a:7",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2678,
+    "line_index_2": 597,
+    "heRef_2": "מכות כ., ח",
+    "ref_2": "Makkot 20a:8",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 2680,
-    "line_index_2": 596,
-    "heRef_2": "מכות כ., ז",
-    "ref_2": "Makkot 20a:7",
+    "line_index_2": 598,
+    "heRef_2": "מכות כ., ט",
+    "ref_2": "Makkot 20a:9",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 2682,
-    "line_index_2": 596,
-    "heRef_2": "מכות כ., ז",
-    "ref_2": "Makkot 20a:7",
+    "line_index_2": 598,
+    "heRef_2": "מכות כ., ט",
+    "ref_2": "Makkot 20a:9",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 2684,
-    "line_index_2": 597,
-    "heRef_2": "מכות כ., ח",
-    "ref_2": "Makkot 20a:8",
+    "line_index_2": 598,
+    "heRef_2": "מכות כ., ט",
+    "ref_2": "Makkot 20a:9",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -3912,7 +3936,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2690,
+    "line_index_1": 2691,
     "line_index_2": 598,
     "heRef_2": "מכות כ., ט",
     "ref_2": "Makkot 20a:9",
@@ -3920,15 +3944,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2692,
-    "line_index_2": 598,
-    "heRef_2": "מכות כ., ט",
-    "ref_2": "Makkot 20a:9",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2694,
+    "line_index_1": 2695,
     "line_index_2": 598,
     "heRef_2": "מכות כ., ט",
     "ref_2": "Makkot 20a:9",
@@ -3944,6 +3960,14 @@
     "Conection Type": "source"
   },
   {
+    "line_index_1": 2699,
+    "line_index_2": 598,
+    "heRef_2": "מכות כ., ט",
+    "ref_2": "Makkot 20a:9",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
     "line_index_1": 2701,
     "line_index_2": 598,
     "heRef_2": "מכות כ., ט",
@@ -3952,7 +3976,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2703,
+    "line_index_1": 2767,
     "line_index_2": 598,
     "heRef_2": "מכות כ., ט",
     "ref_2": "Makkot 20a:9",
@@ -3960,7 +3984,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2705,
+    "line_index_1": 2777,
     "line_index_2": 598,
     "heRef_2": "מכות כ., ט",
     "ref_2": "Makkot 20a:9",
@@ -3968,31 +3992,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2707,
-    "line_index_2": 598,
-    "heRef_2": "מכות כ., ט",
-    "ref_2": "Makkot 20a:9",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2773,
-    "line_index_2": 598,
-    "heRef_2": "מכות כ., ט",
-    "ref_2": "Makkot 20a:9",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2783,
-    "line_index_2": 598,
-    "heRef_2": "מכות כ., ט",
-    "ref_2": "Makkot 20a:9",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2737,
+    "line_index_1": 2731,
     "line_index_2": 599,
     "heRef_2": "מכות כ., י",
     "ref_2": "Makkot 20a:10",
@@ -4000,7 +4000,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2754,
+    "line_index_1": 2748,
     "line_index_2": 599,
     "heRef_2": "מכות כ., י",
     "ref_2": "Makkot 20a:10",
@@ -4008,7 +4008,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2756,
+    "line_index_1": 2750,
+    "line_index_2": 600,
+    "heRef_2": "מכות כ., יא",
+    "ref_2": "Makkot 20a:11",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2757,
     "line_index_2": 600,
     "heRef_2": "מכות כ., יא",
     "ref_2": "Makkot 20a:11",
@@ -4017,9 +4025,9 @@
   },
   {
     "line_index_1": 2763,
-    "line_index_2": 600,
-    "heRef_2": "מכות כ., יא",
-    "ref_2": "Makkot 20a:11",
+    "line_index_2": 601,
+    "heRef_2": "מכות כ., יב",
+    "ref_2": "Makkot 20a:12",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -4032,7 +4040,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2775,
+    "line_index_1": 2773,
     "line_index_2": 601,
     "heRef_2": "מכות כ., יב",
     "ref_2": "Makkot 20a:12",
@@ -4040,15 +4048,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2779,
-    "line_index_2": 601,
-    "heRef_2": "מכות כ., יב",
-    "ref_2": "Makkot 20a:12",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2793,
+    "line_index_1": 2787,
     "line_index_2": 603,
     "heRef_2": "מכות כ., יד",
     "ref_2": "Makkot 20a:14",
@@ -4056,7 +4056,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2795,
+    "line_index_1": 2789,
     "line_index_2": 604,
     "heRef_2": "מכות כ., טו",
     "ref_2": "Makkot 20a:15",
@@ -4064,7 +4064,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2798,
+    "line_index_1": 2792,
     "line_index_2": 606,
     "heRef_2": "מכות כ:, א",
     "ref_2": "Makkot 20b:1",
@@ -4072,7 +4072,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2817,
+    "line_index_1": 2811,
     "line_index_2": 609,
     "heRef_2": "מכות כ:, ד",
     "ref_2": "Makkot 20b:4",
@@ -4080,7 +4080,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2829,
+    "line_index_1": 2823,
     "line_index_2": 610,
     "heRef_2": "מכות כ:, ה",
     "ref_2": "Makkot 20b:5",
@@ -4088,7 +4088,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2845,
+    "line_index_1": 2839,
     "line_index_2": 610,
     "heRef_2": "מכות כ:, ה",
     "ref_2": "Makkot 20b:5",
@@ -4096,7 +4096,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2847,
+    "line_index_1": 2841,
     "line_index_2": 610,
     "heRef_2": "מכות כ:, ה",
     "ref_2": "Makkot 20b:5",
@@ -4104,7 +4104,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2859,
+    "line_index_1": 2853,
+    "line_index_2": 611,
+    "heRef_2": "מכות כ:, ו",
+    "ref_2": "Makkot 20b:6",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2855,
     "line_index_2": 611,
     "heRef_2": "מכות כ:, ו",
     "ref_2": "Makkot 20b:6",
@@ -4120,7 +4128,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2867,
+    "line_index_1": 2873,
     "line_index_2": 611,
     "heRef_2": "מכות כ:, ו",
     "ref_2": "Makkot 20b:6",
@@ -4128,15 +4136,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2879,
-    "line_index_2": 611,
-    "heRef_2": "מכות כ:, ו",
-    "ref_2": "Makkot 20b:6",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2804,
+    "line_index_1": 2798,
     "line_index_2": 612,
     "heRef_2": "מכות כ:, ז",
     "ref_2": "Makkot 20b:7",
@@ -4144,7 +4144,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2886,
+    "line_index_1": 2880,
     "line_index_2": 612,
     "heRef_2": "מכות כ:, ז",
     "ref_2": "Makkot 20b:7",
@@ -4152,7 +4152,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2894,
+    "line_index_1": 2888,
     "line_index_2": 614,
     "heRef_2": "מכות כ:, ט",
     "ref_2": "Makkot 20b:9",
@@ -4160,7 +4160,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2896,
+    "line_index_1": 2890,
     "line_index_2": 614,
     "heRef_2": "מכות כ:, ט",
     "ref_2": "Makkot 20b:9",
@@ -4168,7 +4168,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2904,
+    "line_index_1": 2898,
     "line_index_2": 615,
     "heRef_2": "מכות כ:, י",
     "ref_2": "Makkot 20b:10",
@@ -4176,7 +4176,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2913,
+    "line_index_1": 2907,
     "line_index_2": 619,
     "heRef_2": "מכות כא., א",
     "ref_2": "Makkot 21a:1",
@@ -4184,7 +4184,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2934,
+    "line_index_1": 2928,
     "line_index_2": 620,
     "heRef_2": "מכות כא., ב",
     "ref_2": "Makkot 21a:2",
@@ -4192,7 +4192,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2936,
+    "line_index_1": 2930,
     "line_index_2": 620,
     "heRef_2": "מכות כא., ב",
     "ref_2": "Makkot 21a:2",
@@ -4200,7 +4200,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2944,
+    "line_index_1": 2938,
     "line_index_2": 621,
     "heRef_2": "מכות כא., ג",
     "ref_2": "Makkot 21a:3",
@@ -4208,7 +4208,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2952,
+    "line_index_1": 2946,
     "line_index_2": 621,
     "heRef_2": "מכות כא., ג",
     "ref_2": "Makkot 21a:3",
@@ -4216,7 +4216,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2974,
+    "line_index_1": 2968,
     "line_index_2": 622,
     "heRef_2": "מכות כא., ד",
     "ref_2": "Makkot 21a:4",
@@ -4224,7 +4224,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2976,
+    "line_index_1": 2970,
     "line_index_2": 622,
     "heRef_2": "מכות כא., ד",
     "ref_2": "Makkot 21a:4",
@@ -4232,7 +4232,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2915,
+    "line_index_1": 2909,
     "line_index_2": 628,
     "heRef_2": "מכות כא., י",
     "ref_2": "Makkot 21a:10",
@@ -4240,7 +4240,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3000,
+    "line_index_1": 2994,
     "line_index_2": 628,
     "heRef_2": "מכות כא., י",
     "ref_2": "Makkot 21a:10",
@@ -4248,7 +4248,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3002,
+    "line_index_1": 2996,
     "line_index_2": 628,
     "heRef_2": "מכות כא., י",
     "ref_2": "Makkot 21a:10",
@@ -4256,7 +4256,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3004,
+    "line_index_1": 2998,
     "line_index_2": 628,
     "heRef_2": "מכות כא., י",
     "ref_2": "Makkot 21a:10",
@@ -4264,7 +4264,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3014,
+    "line_index_1": 3008,
     "line_index_2": 628,
     "heRef_2": "מכות כא., י",
     "ref_2": "Makkot 21a:10",
@@ -4272,7 +4272,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3016,
+    "line_index_1": 3010,
+    "line_index_2": 628,
+    "heRef_2": "מכות כא., י",
+    "ref_2": "Makkot 21a:10",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3012,
     "line_index_2": 628,
     "heRef_2": "מכות כא., י",
     "ref_2": "Makkot 21a:10",
@@ -4296,55 +4304,47 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3030,
+    "line_index_1": 3026,
     "line_index_2": 628,
     "heRef_2": "מכות כא., י",
     "ref_2": "Makkot 21a:10",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2944,
+    "line_index_2": 629,
+    "heRef_2": "מכות כא., יא",
+    "ref_2": "Makkot 21a:11",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3028,
+    "line_index_2": 629,
+    "heRef_2": "מכות כא., יא",
+    "ref_2": "Makkot 21a:11",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 2911,
+    "line_index_2": 630,
+    "heRef_2": "מכות כא., יב",
+    "ref_2": "Makkot 21a:12",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 3032,
-    "line_index_2": 628,
-    "heRef_2": "מכות כא., י",
-    "ref_2": "Makkot 21a:10",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2950,
-    "line_index_2": 629,
-    "heRef_2": "מכות כא., יא",
-    "ref_2": "Makkot 21a:11",
+    "line_index_2": 630,
+    "heRef_2": "מכות כא., יב",
+    "ref_2": "Makkot 21a:12",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
     "line_index_1": 3034,
-    "line_index_2": 629,
-    "heRef_2": "מכות כא., יא",
-    "ref_2": "Makkot 21a:11",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 2917,
-    "line_index_2": 630,
-    "heRef_2": "מכות כא., יב",
-    "ref_2": "Makkot 21a:12",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3038,
-    "line_index_2": 630,
-    "heRef_2": "מכות כא., יב",
-    "ref_2": "Makkot 21a:12",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3040,
     "line_index_2": 631,
     "heRef_2": "מכות כא., יג",
     "ref_2": "Makkot 21a:13",
@@ -4352,10 +4352,26 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2921,
+    "line_index_1": 2915,
     "line_index_2": 632,
     "heRef_2": "מכות כא., יד",
     "ref_2": "Makkot 21a:14",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3040,
+    "line_index_2": 633,
+    "heRef_2": "מכות כא., טו",
+    "ref_2": "Makkot 21a:15",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3042,
+    "line_index_2": 633,
+    "heRef_2": "מכות כא., טו",
+    "ref_2": "Makkot 21a:15",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -4368,7 +4384,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3048,
+    "line_index_1": 3054,
     "line_index_2": 633,
     "heRef_2": "מכות כא., טו",
     "ref_2": "Makkot 21a:15",
@@ -4376,7 +4392,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3052,
+    "line_index_1": 3062,
     "line_index_2": 633,
     "heRef_2": "מכות כא., טו",
     "ref_2": "Makkot 21a:15",
@@ -4384,18 +4400,10 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3060,
-    "line_index_2": 633,
-    "heRef_2": "מכות כא., טו",
-    "ref_2": "Makkot 21a:15",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3068,
-    "line_index_2": 633,
-    "heRef_2": "מכות כא., טו",
-    "ref_2": "Makkot 21a:15",
+    "line_index_1": 3066,
+    "line_index_2": 634,
+    "heRef_2": "מכות כא., טז",
+    "ref_2": "Makkot 21a:16",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -4408,15 +4416,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3078,
-    "line_index_2": 634,
-    "heRef_2": "מכות כא., טז",
-    "ref_2": "Makkot 21a:16",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3085,
+    "line_index_1": 3079,
     "line_index_2": 636,
     "heRef_2": "מכות כא:, א",
     "ref_2": "Makkot 21b:1",
@@ -4424,7 +4424,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3096,
+    "line_index_1": 3090,
     "line_index_2": 636,
     "heRef_2": "מכות כא:, א",
     "ref_2": "Makkot 21b:1",
@@ -4432,7 +4432,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3107,
+    "line_index_1": 3101,
     "line_index_2": 636,
     "heRef_2": "מכות כא:, א",
     "ref_2": "Makkot 21b:1",
@@ -4440,7 +4440,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3129,
+    "line_index_1": 3123,
     "line_index_2": 638,
     "heRef_2": "מכות כא:, ג",
     "ref_2": "Makkot 21b:3",
@@ -4448,7 +4448,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3133,
+    "line_index_1": 3127,
     "line_index_2": 638,
     "heRef_2": "מכות כא:, ג",
     "ref_2": "Makkot 21b:3",
@@ -4456,7 +4456,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3137,
+    "line_index_1": 3131,
     "line_index_2": 639,
     "heRef_2": "מכות כא:, ד",
     "ref_2": "Makkot 21b:4",
@@ -4464,7 +4464,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3141,
+    "line_index_1": 3135,
     "line_index_2": 640,
     "heRef_2": "מכות כא:, ה",
     "ref_2": "Makkot 21b:5",
@@ -4472,7 +4472,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3087,
+    "line_index_1": 3081,
     "line_index_2": 641,
     "heRef_2": "מכות כא:, ו",
     "ref_2": "Makkot 21b:6",
@@ -4480,7 +4480,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3091,
+    "line_index_1": 3085,
     "line_index_2": 641,
     "heRef_2": "מכות כא:, ו",
     "ref_2": "Makkot 21b:6",
@@ -4488,7 +4488,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3182,
+    "line_index_1": 3176,
     "line_index_2": 645,
     "heRef_2": "מכות כא:, י",
     "ref_2": "Makkot 21b:10",
@@ -4496,7 +4496,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3197,
+    "line_index_1": 3191,
+    "line_index_2": 649,
+    "heRef_2": "מכות כב., ג",
+    "ref_2": "Makkot 22a:3",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3193,
     "line_index_2": 649,
     "heRef_2": "מכות כב., ג",
     "ref_2": "Makkot 22a:3",
@@ -4512,15 +4520,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3205,
-    "line_index_2": 649,
-    "heRef_2": "מכות כב., ג",
-    "ref_2": "Makkot 22a:3",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3209,
+    "line_index_1": 3203,
     "line_index_2": 651,
     "heRef_2": "מכות כב., ה",
     "ref_2": "Makkot 22a:5",
@@ -4528,7 +4528,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3213,
+    "line_index_1": 3207,
     "line_index_2": 651,
     "heRef_2": "מכות כב., ה",
     "ref_2": "Makkot 22a:5",
@@ -4536,7 +4536,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3230,
+    "line_index_1": 3224,
     "line_index_2": 653,
     "heRef_2": "מכות כב., ז",
     "ref_2": "Makkot 22a:7",
@@ -4544,7 +4544,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3249,
+    "line_index_1": 3243,
     "line_index_2": 654,
     "heRef_2": "מכות כב., ח",
     "ref_2": "Makkot 22a:8",
@@ -4552,7 +4552,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3251,
+    "line_index_1": 3245,
     "line_index_2": 654,
     "heRef_2": "מכות כב., ח",
     "ref_2": "Makkot 22a:8",
@@ -4560,7 +4560,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3263,
+    "line_index_1": 3257,
     "line_index_2": 657,
     "heRef_2": "מכות כב., יא",
     "ref_2": "Makkot 22a:11",
@@ -4568,10 +4568,26 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3265,
+    "line_index_1": 3259,
     "line_index_2": 659,
     "heRef_2": "מכות כב., יג",
     "ref_2": "Makkot 22a:13",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3263,
+    "line_index_2": 660,
+    "heRef_2": "מכות כב., יד",
+    "ref_2": "Makkot 22a:14",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3265,
+    "line_index_2": 660,
+    "heRef_2": "מכות כב., יד",
+    "ref_2": "Makkot 22a:14",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -4585,6 +4601,14 @@
   },
   {
     "line_index_1": 3271,
+    "line_index_2": 660,
+    "heRef_2": "מכות כב., יד",
+    "ref_2": "Makkot 22a:14",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3273,
     "line_index_2": 660,
     "heRef_2": "מכות כב., יד",
     "ref_2": "Makkot 22a:14",
@@ -4608,31 +4632,23 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3279,
-    "line_index_2": 660,
-    "heRef_2": "מכות כב., יד",
-    "ref_2": "Makkot 22a:14",
+    "line_index_1": 3285,
+    "line_index_2": 661,
+    "heRef_2": "מכות כב., טו",
+    "ref_2": "Makkot 22a:15",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3281,
-    "line_index_2": 660,
-    "heRef_2": "מכות כב., יד",
-    "ref_2": "Makkot 22a:14",
+    "line_index_1": 3287,
+    "line_index_2": 661,
+    "heRef_2": "מכות כב., טו",
+    "ref_2": "Makkot 22a:15",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3283,
-    "line_index_2": 660,
-    "heRef_2": "מכות כב., יד",
-    "ref_2": "Makkot 22a:14",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3291,
+    "line_index_1": 3289,
     "line_index_2": 661,
     "heRef_2": "מכות כב., טו",
     "ref_2": "Makkot 22a:15",
@@ -4656,7 +4672,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3299,
+    "line_index_1": 3303,
     "line_index_2": 661,
     "heRef_2": "מכות כב., טו",
     "ref_2": "Makkot 22a:15",
@@ -4664,7 +4680,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3301,
+    "line_index_1": 3311,
     "line_index_2": 661,
     "heRef_2": "מכות כב., טו",
     "ref_2": "Makkot 22a:15",
@@ -4672,23 +4688,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3309,
-    "line_index_2": 661,
-    "heRef_2": "מכות כב., טו",
-    "ref_2": "Makkot 22a:15",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3317,
-    "line_index_2": 661,
-    "heRef_2": "מכות כב., טו",
-    "ref_2": "Makkot 22a:15",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3319,
+    "line_index_1": 3313,
     "line_index_2": 662,
     "heRef_2": "מכות כב., טז",
     "ref_2": "Makkot 22a:16",
@@ -4696,7 +4696,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3321,
+    "line_index_1": 3315,
     "line_index_2": 662,
     "heRef_2": "מכות כב., טז",
     "ref_2": "Makkot 22a:16",
@@ -4704,7 +4704,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3340,
+    "line_index_1": 3334,
+    "line_index_2": 665,
+    "heRef_2": "מכות כב:, ב",
+    "ref_2": "Makkot 22b:2",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3336,
     "line_index_2": 665,
     "heRef_2": "מכות כב:, ב",
     "ref_2": "Makkot 22b:2",
@@ -4713,14 +4721,6 @@
   },
   {
     "line_index_1": 3342,
-    "line_index_2": 665,
-    "heRef_2": "מכות כב:, ב",
-    "ref_2": "Makkot 22b:2",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3348,
     "line_index_2": 666,
     "heRef_2": "מכות כב:, ג",
     "ref_2": "Makkot 22b:3",
@@ -4728,7 +4728,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3354,
+    "line_index_1": 3348,
     "line_index_2": 670,
     "heRef_2": "מכות כב:, ז",
     "ref_2": "Makkot 22b:7",
@@ -4736,7 +4736,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3358,
+    "line_index_1": 3352,
     "line_index_2": 672,
     "heRef_2": "מכות כב:, ט",
     "ref_2": "Makkot 22b:9",
@@ -4744,7 +4744,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3360,
+    "line_index_1": 3354,
     "line_index_2": 673,
     "heRef_2": "מכות כב:, י",
     "ref_2": "Makkot 22b:10",
@@ -4752,7 +4752,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3362,
+    "line_index_1": 3356,
     "line_index_2": 673,
     "heRef_2": "מכות כב:, י",
     "ref_2": "Makkot 22b:10",
@@ -4760,7 +4760,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3364,
+    "line_index_1": 3358,
     "line_index_2": 673,
     "heRef_2": "מכות כב:, י",
     "ref_2": "Makkot 22b:10",
@@ -4768,7 +4768,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3376,
+    "line_index_1": 3370,
     "line_index_2": 673,
     "heRef_2": "מכות כב:, י",
     "ref_2": "Makkot 22b:10",
@@ -4776,7 +4776,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3378,
+    "line_index_1": 3372,
     "line_index_2": 674,
     "heRef_2": "מכות כב:, יא",
     "ref_2": "Makkot 22b:11",
@@ -4784,7 +4784,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3380,
+    "line_index_1": 3374,
     "line_index_2": 675,
     "heRef_2": "מכות כב:, יב",
     "ref_2": "Makkot 22b:12",
@@ -4792,7 +4792,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3382,
+    "line_index_1": 3376,
+    "line_index_2": 675,
+    "heRef_2": "מכות כב:, יב",
+    "ref_2": "Makkot 22b:12",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3378,
     "line_index_2": 675,
     "heRef_2": "מכות כב:, יב",
     "ref_2": "Makkot 22b:12",
@@ -4801,14 +4809,22 @@
   },
   {
     "line_index_1": 3384,
-    "line_index_2": 675,
-    "heRef_2": "מכות כב:, יב",
-    "ref_2": "Makkot 22b:12",
+    "line_index_2": 676,
+    "heRef_2": "מכות כב:, יג",
+    "ref_2": "Makkot 22b:13",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3390,
+    "line_index_1": 3388,
+    "line_index_2": 676,
+    "heRef_2": "מכות כב:, יג",
+    "ref_2": "Makkot 22b:13",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3392,
     "line_index_2": 676,
     "heRef_2": "מכות כב:, יג",
     "ref_2": "Makkot 22b:13",
@@ -4824,23 +4840,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3398,
-    "line_index_2": 676,
-    "heRef_2": "מכות כב:, יג",
-    "ref_2": "Makkot 22b:13",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3400,
-    "line_index_2": 676,
-    "heRef_2": "מכות כב:, יג",
-    "ref_2": "Makkot 22b:13",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3403,
+    "line_index_1": 3397,
     "line_index_2": 679,
     "heRef_2": "מכות כג., ב",
     "ref_2": "Makkot 23a:2",
@@ -4848,7 +4848,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3407,
+    "line_index_1": 3401,
     "line_index_2": 680,
     "heRef_2": "מכות כג., ג",
     "ref_2": "Makkot 23a:3",
@@ -4856,7 +4856,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3409,
+    "line_index_1": 3403,
     "line_index_2": 680,
     "heRef_2": "מכות כג., ג",
     "ref_2": "Makkot 23a:3",
@@ -4864,7 +4864,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3434,
+    "line_index_1": 3428,
     "line_index_2": 687,
     "heRef_2": "מכות כג., י",
     "ref_2": "Makkot 23a:10",
@@ -4872,7 +4872,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3423,
+    "line_index_1": 3417,
     "line_index_2": 688,
     "heRef_2": "מכות כג., יא",
     "ref_2": "Makkot 23a:11",
@@ -4880,7 +4880,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3438,
+    "line_index_1": 3432,
     "line_index_2": 689,
     "heRef_2": "מכות כג., יב",
     "ref_2": "Makkot 23a:12",
@@ -4888,7 +4888,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3442,
+    "line_index_1": 3436,
     "line_index_2": 690,
     "heRef_2": "מכות כג., יג",
     "ref_2": "Makkot 23a:13",
@@ -4896,7 +4896,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3427,
+    "line_index_1": 3421,
     "line_index_2": 692,
     "heRef_2": "מכות כג., טו",
     "ref_2": "Makkot 23a:15",
@@ -4904,10 +4904,26 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3450,
+    "line_index_1": 3444,
     "line_index_2": 693,
     "heRef_2": "מכות כג., טז",
     "ref_2": "Makkot 23a:16",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3446,
+    "line_index_2": 696,
+    "heRef_2": "מכות כג., יט",
+    "ref_2": "Makkot 23a:19",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3450,
+    "line_index_2": 696,
+    "heRef_2": "מכות כג., יט",
+    "ref_2": "Makkot 23a:19",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -4920,23 +4936,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3456,
-    "line_index_2": 696,
-    "heRef_2": "מכות כג., יט",
-    "ref_2": "Makkot 23a:19",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3458,
-    "line_index_2": 696,
-    "heRef_2": "מכות כג., יט",
-    "ref_2": "Makkot 23a:19",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3478,
+    "line_index_1": 3472,
     "line_index_2": 697,
     "heRef_2": "מכות כג., כ",
     "ref_2": "Makkot 23a:20",
@@ -4944,7 +4944,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3481,
+    "line_index_1": 3475,
     "line_index_2": 699,
     "heRef_2": "מכות כג:, א",
     "ref_2": "Makkot 23b:1",
@@ -4952,7 +4952,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3487,
+    "line_index_1": 3481,
     "line_index_2": 700,
     "heRef_2": "מכות כג:, ב",
     "ref_2": "Makkot 23b:2",
@@ -4960,10 +4960,26 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3489,
+    "line_index_1": 3483,
     "line_index_2": 700,
     "heRef_2": "מכות כג:, ב",
     "ref_2": "Makkot 23b:2",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3495,
+    "line_index_2": 701,
+    "heRef_2": "מכות כג:, ג",
+    "ref_2": "Makkot 23b:3",
+    "path_2": "מכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 3497,
+    "line_index_2": 701,
+    "heRef_2": "מכות כג:, ג",
+    "ref_2": "Makkot 23b:3",
     "path_2": "מכות.txt",
     "Conection Type": "source"
   },
@@ -4976,23 +4992,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3503,
-    "line_index_2": 701,
-    "heRef_2": "מכות כג:, ג",
-    "ref_2": "Makkot 23b:3",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3507,
-    "line_index_2": 701,
-    "heRef_2": "מכות כג:, ג",
-    "ref_2": "Makkot 23b:3",
-    "path_2": "מכות.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 3511,
+    "line_index_1": 3505,
     "line_index_2": 705,
     "heRef_2": "מכות כג:, ז",
     "ref_2": "Makkot 23b:7",
@@ -5000,7 +5000,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3518,
+    "line_index_1": 3512,
     "line_index_2": 708,
     "heRef_2": "מכות כג:, י",
     "ref_2": "Makkot 23b:10",
@@ -5008,7 +5008,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3524,
+    "line_index_1": 3518,
     "line_index_2": 716,
     "heRef_2": "מכות כג:, יח",
     "ref_2": "Makkot 23b:18",
@@ -5016,7 +5016,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3632,
+    "line_index_1": 3625,
     "line_index_2": 725,
     "heRef_2": "מכות כד., ח",
     "ref_2": "Makkot 24a:8",
@@ -5024,7 +5024,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3647,
+    "line_index_1": 3640,
     "line_index_2": 740,
     "heRef_2": "מכות כד., כג",
     "ref_2": "Makkot 24a:23",
@@ -5032,7 +5032,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3634,
+    "line_index_1": 3627,
     "line_index_2": 750,
     "heRef_2": "מכות כד., לג",
     "ref_2": "Makkot 24a:33",
@@ -5040,7 +5040,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3656,
+    "line_index_1": 3649,
     "line_index_2": 754,
     "heRef_2": "מכות כד:, ג",
     "ref_2": "Makkot 24b:3",
