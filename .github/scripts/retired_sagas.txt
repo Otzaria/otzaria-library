@@ -30,3 +30,10 @@
 # packaging_toolchain.json still says 1.5.7, so no rerun can pass; the pin was
 # raised to 1.6.0 on main (ff0d9898c) and a fresh weekly pipeline replaces this cycle.
 47144695383
+# Operator retirement on 2026-12-11: the 2026-12-10 export 48578131115 is
+# superseded by saga 48691123138 (export 48688316753). Its links ed9d89fe4 and
+# Seforim tool f5e002752 are ancestors of the newer links 640ae774b and tool
+# beabce5f3. While newer DB child 48780359002 is building, completion-based
+# supersession does not apply. A relaunch of this older lineage on a new
+# control head could queue behind it and later publish stale inputs.
+48582541729
