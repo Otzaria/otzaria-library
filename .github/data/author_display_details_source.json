@@ -7,6 +7,11 @@
   "scope": "Factual author display names, explicit person keys, and life years only; no code, descriptions or biographies.",
   "libraryCommit": "6d8bb7fbe5ed0de1672a6352acaf41a6d3c43bd7",
   "reviewedCanonicalNames": {
+    "רבי יוסף זכריה שטערן": {
+      "sourceKey": "בר זכריה יוסף נתן שטרן",
+      "sourceShortAuthor": "רבי יוסף זכריה שטרן",
+      "biographyId": "Q12407996"
+    },
     "רבנו יוסף קארו [מרן הבית יוסף]": {
       "sourceKey": "אפרים בר יוסף קארו",
       "sourceShortAuthor": "מרן הבית יוסף",
