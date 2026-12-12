@@ -118,7 +118,16 @@ jobs:
               expected_head="*"
               stage=s2 ;;
           esac
-          gh api "repos/$repo/actions/runs/$REQUEST_CHILD_RUN_ID" > child-run.json
+          if [ "$stage" = s2 ]; then
+            # The producer sends its callback before its final sibling jobs finish.
+            # Wait for authoritative success; timeout/failure must never close S2.
+            python3 .github/scripts/wait_for_saga_child.py \
+              --repo "$repo" --run-id "$REQUEST_CHILD_RUN_ID" --title "$title" \
+              --head "$expected_head" --timeout-seconds 300 --poll-seconds 5 \
+              --output child-run.json
+          else
+            gh api "repos/$repo/actions/runs/$REQUEST_CHILD_RUN_ID" > child-run.json
+          fi
           jq -e --arg title "$title" --arg head "$expected_head" \
             '.event=="workflow_dispatch" and .display_title==$title and ($head=="*" or .head_sha==$head) and
              .status=="completed" and .conclusion=="success" and
@@ -400,16 +409,10 @@ jobs:
             --lineage-sha256 "$(jq -r .lineage_sha256 child-result/pipeline-result.json)"
           release_tag="$(jq -r .release_tag build-result/pipeline-result.json)"
           [[ "$(gh api "repos/Otzaria/SeforimLibrary/git/ref/tags/$release_tag" --jq .object.sha)" == "$TOOL_SHA" ]]
-          gh release view "$release_tag" -R Otzaria/SeforimLibrary --json assets > build-release-check/remote-assets.json
-          python3 - <<'PY'
-          import hashlib, json
-          from pathlib import Path
-          result=json.loads(Path("build-result/pipeline-result.json").read_text())
-          expected={item["name"]:(item["size"],"sha256:"+item["sha256"]) for item in result["assets"]}
-          remote=json.loads(Path("build-release-check/remote-assets.json").read_text())["assets"]
-          actual={item["name"]:(item["size"],item.get("digest")) for item in remote}
-          if actual!=expected: raise SystemExit("remote Seforim release descriptors differ from exact child result")
-          PY
+          gh api "repos/Otzaria/SeforimLibrary/releases/tags/$release_tag" > build-release-check/release.json
+          python3 .github/scripts/verify_saga_seforim_release.py \
+            --result build-result/pipeline-result.json --sha256 build-result/pipeline-result.sha256 \
+            --release build-release-check/release.json --work build-release-check/proofs
           mkdir saga-complete
           jq -cS -n --arg correlation_id "$CORRELATION_ID" --arg correlation_sha256 "$CORRELATION_SHA" \
             --argjson saga_run_id "$SAGA_RUN_ID" --argjson seforim_run_id "$CALLBACK_CHILD_RUN_ID" \
