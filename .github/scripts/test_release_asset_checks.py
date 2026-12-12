@@ -111,10 +111,17 @@ class CandidatesTest(unittest.TestCase):
                  [self.release(201, "library-links-draft"), self.release(202, "legacy", True)]]
         self.assertEqual([201, 202], [r["id"] for r in checks.recovery_candidates(pages)])
 
-    def test_duplicate_ids_or_tags_across_pages_fail(self):
+    def test_release_repeated_by_a_shifting_page_boundary_is_kept_once(self):
         first = self.release(1, "library-links-a")
-        for other in (first, self.release(2, "library-links-a"), self.release(1, "library-links-b")):
-            with self.assertRaisesRegex(ValueError, "duplicate"):
+        later = dict(first, draft=False)
+        pages = [[self.release(9), first], [later, self.release(2, "library-links-b")]]
+        self.assertEqual([later, self.release(2, "library-links-b")], list(checks.recovery_candidates(pages)))
+
+    def test_ambiguous_tag_or_renamed_release_across_pages_fails(self):
+        first = self.release(1, "library-links-a")
+        for other, message in ((self.release(2, "library-links-a"), "duplicate recovery release tag"),
+                               (self.release(1, "library-links-b"), "changed tag")):
+            with self.assertRaisesRegex(ValueError, message):
                 list(checks.recovery_candidates([[first], [other]]))
 
 
@@ -123,14 +130,26 @@ import json, os, pathlib, sys
 args = sys.argv[1:]
 with open(os.environ['API_LOG'], 'a') as log:
     log.write(json.dumps(args) + '\n')
-if '--slurp' in args:
-    print(pathlib.Path('pages.json').read_text())
+if 'DELETE' in args:
+    print('', end='')
+elif '--slurp' in args:
+    count = pathlib.Path('listings')
+    listing = int(count.read_text()) + 1 if count.exists() else 1
+    count.write_text(str(listing))
+    numbered = pathlib.Path(f'pages-{listing}.json')
+    print((numbered if numbered.exists() else pathlib.Path('pages.json')).read_text())
 elif any('/contents/' in arg for arg in args):
     print(pathlib.Path(os.environ['CONTROL_HELPER']).read_text(), end='')
 elif any('uploads.github.com/' in arg for arg in args):
-    if os.environ.get('FAIL_UPLOAD') and any('name=otzaria_latest.zip' in arg for arg in args):
-        sys.exit('upload failed')
+    if any('name=otzaria_latest.zip' in arg for arg in args):
+        failures = pathlib.Path('upload-failures')
+        failed = int(failures.read_text()) if failures.exists() else 0
+        if failed < int(os.environ.get('FAIL_UPLOAD', '0')):
+            failures.write_text(str(failed + 1))
+            sys.exit('upload failed')
     print('{}')
+elif any('/releases/987/assets?' in arg for arg in args):
+    print('55')  # the partial asset a failed upload left behind (after --jq)
 elif any('/releases/assets/' in arg for arg in args):
     print(pathlib.Path('candidate-provenance.json').read_text(), end='')
 elif 'POST' in args:
@@ -198,16 +217,37 @@ class RecoveryWorkflowTest(unittest.TestCase):
         return subprocess.run(["bash", "-c", step_body("Reuse an already complete release or prepare a new draft")],
                               cwd=self.root, env=self.env, capture_output=True, text=True, timeout=15)
 
-    def test_unrelated_history_needs_one_listing_and_creation_id_drives_four_uploads(self):
+    def test_unrelated_history_needs_two_equal_listings_and_creation_id_drives_four_uploads(self):
         pages = [[{"id": i, "tag_name": f"fordb-{i}", "assets": []} for i in range(100)],
                  [{"id": 100, "tag_name": "handoff-100", "assets": []}]]
         result = self.run_step(pages)
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         calls = [json.loads(line) for line in (self.root / "api.jsonl").read_text().splitlines()]
-        self.assertEqual(6, len(calls), calls)  # one listing, one POST, four uploads
-        self.assertEqual(1, sum('--slurp' in call for call in calls))
+        self.assertEqual(7, len(calls), calls)  # two equal listings, one POST, four uploads
+        self.assertEqual(2, sum('--slurp' in call for call in calls))
         self.assertEqual(4, sum(any('/releases/987/assets?' in arg for arg in call) for call in calls))
         self.assertIn('release_id=987', (self.root / "output").read_text())
+
+    def test_release_hidden_by_a_deletion_mid_scan_is_found_by_a_later_listing(self):
+        draft = {"id": 2, "tag_name": "library-links-incomplete", "draft": True,
+                 "target_commitish": self.env["EXPECTED_COMMIT"], "assets": []}
+        # The first listing skipped the draft (a neighbour was deleted mid-scan).
+        (self.root / "pages-1.json").write_text(json.dumps([[]]))
+        result = self.run_step([[draft]])
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn('lacks mandatory provenance', result.stderr)
+        self.assertEqual('3', (self.root / 'listings').read_text())
+        self.assertNotIn('"POST"', (self.root / "api.jsonl").read_text())
+
+    def test_listing_that_never_settles_fails_without_creating_a_draft(self):
+        for listing in range(1, 5):
+            pages = [[{"id": listing, "tag_name": f"library-links-{listing}", "draft": True,
+                       "target_commitish": "c" * 40, "assets": []}]]
+            (self.root / f"pages-{listing}.json").write_text(json.dumps(pages))
+        result = self.run_step([])
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn('kept changing', result.stderr)
+        self.assertNotIn('"POST"', (self.root / "api.jsonl").read_text())
 
     def test_partial_draft_on_a_later_page_is_not_ignored(self):
         draft = {"id": 2, "tag_name": "library-links-incomplete", "draft": True,
@@ -218,13 +258,31 @@ class RecoveryWorkflowTest(unittest.TestCase):
         calls = (self.root / "api.jsonl").read_text()
         self.assertNotIn('"POST"', calls)
 
-    def test_one_failed_upload_fails_the_step_after_waiting_for_all_uploads(self):
+    def upload_calls(self):
+        calls = [json.loads(line) for line in (self.root / 'api.jsonl').read_text().splitlines()]
+        uploads = [call for call in calls if any('uploads.github.com/' in arg for arg in call)]
+        deletes = [call[-1] for call in calls if 'DELETE' in call]
+        return uploads, deletes
+
+    def test_transient_upload_failure_is_retried_after_removing_the_partial_asset(self):
         self.env['FAIL_UPLOAD'] = '1'
+        result = self.run_step([])
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        uploads, deletes = self.upload_calls()
+        self.assertEqual(5, len(uploads))
+        self.assertEqual(2, sum(any('name=otzaria_latest.zip' in arg for arg in call) for call in uploads))
+        self.assertEqual(['repos/Otzaria/otzaria-library/releases/assets/55'], deletes)
+        self.assertIn('release_id=987', (self.root / 'output').read_text())
+
+    def test_persistent_upload_failure_fails_after_all_uploads_and_removes_the_draft(self):
+        self.env['FAIL_UPLOAD'] = '99'
         result = self.run_step([])
         self.assertNotEqual(0, result.returncode)
         self.assertIn('upload failed', result.stderr)
-        calls = [json.loads(line) for line in (self.root / 'api.jsonl').read_text().splitlines()]
-        self.assertEqual(4, sum(any('uploads.github.com/' in arg for arg in call) for call in calls))
+        uploads, deletes = self.upload_calls()
+        self.assertEqual(7, len(uploads))  # four attempts for one file, one for each other
+        self.assertEqual('repos/Otzaria/otzaria-library/releases/987', deletes[-1])
+        self.assertEqual(4, len(deletes))  # three stale partial assets, then the draft
         self.assertFalse((self.root / 'output').exists())
 
     def prepare_remote(self):
@@ -275,9 +333,32 @@ class RecoveryWorkflowTest(unittest.TestCase):
         self.assertEqual(Path(checks.__file__).read_bytes(), helper.read_bytes())
         self.assertIn('?ref=' + control_sha, (self.root / 'api.jsonl').read_text())
 
+    def test_complete_draft_is_recovered_then_published(self):
+        remote = self.prepare_remote()
+        provenance = self.root / checks.ASSET_NAMES[-1]
+        shutil.copyfile(provenance, self.root / 'candidate-provenance.json')
+        # A later run starts from a fresh checkout: no local provenance file.
+        provenance.unlink()
+        (self.root / 'api.jsonl').unlink()
+        (self.root / 'listings').unlink()
+        self.env.update(GITHUB_RUN_ID="124")
+        result = self.run_step([[remote]])
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        output = (self.root / 'output').read_text()
+        self.assertIn('reused=false', output)
+        self.assertIn('tag=' + remote['tag_name'], output)
+        self.assertEqual((self.root / 'candidate-provenance.json').read_bytes(), provenance.read_bytes())
+        calls = (self.root / 'api.jsonl').read_text()
+        self.assertNotIn('"POST"', calls)
+        self.assertNotIn('uploads.github.com', calls)
+        result = self.verify_step()
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        self.assertTrue((self.root / 'published').exists())
+
     def test_complete_release_is_reused_without_creation_or_upload(self):
         remote = self.prepare_remote()
         (self.root / 'published').touch()
+        (self.root / 'listings').unlink()
         remote['draft'] = False
         shutil.copyfile(self.root / checks.ASSET_NAMES[-1], self.root / 'candidate-provenance.json')
         (self.root / 'api.jsonl').unlink()

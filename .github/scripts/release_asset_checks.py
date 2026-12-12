@@ -76,19 +76,25 @@ def recovery_candidates(pages):
 
     Read every page, including legacy custom tags carrying our provenance. A
     library-links draft with no provenance must still reach the strict gate.
+
+    The listing pages by offset while other workflows create releases, so one
+    release can appear on two pages. Keep its later (fresher) copy. Two ids
+    under one tag, or one id under two tags, remain ambiguous and fail.
     """
-    seen_ids, seen_tags = set(), set()
+    by_id, id_by_tag = {}, {}
     for page in pages:
         for release in page:
             if not (release["tag_name"].startswith("library-links-") or any(
                 item["name"] == "otzaria_release_provenance.json" for item in release["assets"]
             )):
                 continue
-            if release["id"] in seen_ids or release["tag_name"] in seen_tags:
-                raise ValueError("duplicate recovery release id or tag in listing")
-            seen_ids.add(release["id"])
-            seen_tags.add(release["tag_name"])
-            yield release
+            identifier, tag = release["id"], release["tag_name"]
+            if id_by_tag.setdefault(tag, identifier) != identifier:
+                raise ValueError(f"duplicate recovery release tag in listing: {tag}")
+            if identifier in by_id and by_id[identifier]["tag_name"] != tag:
+                raise ValueError(f"recovery release {identifier} changed tag during listing")
+            by_id[identifier] = release
+    yield from by_id.values()
 
 
 def main():
@@ -100,8 +106,8 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "candidates":
-            # Materialize first: a duplicate on a later page must fail before the
-            # shell consumes any candidate (no process substitution swallowing it).
+            # Materialize first: an ambiguous tag on a later page must fail before
+            # the shell consumes any candidate (no process substitution swallowing it).
             candidates = list(recovery_candidates(json.loads(args.release.read_text())))
             for release in candidates:
                 print(json.dumps(release, ensure_ascii=False, separators=(",", ":")))
