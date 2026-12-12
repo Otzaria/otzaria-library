@@ -91060,6 +91060,384 @@
         "authorName": "רבנו אשר ב\"ר יחיאל"
       },
       "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6737,
+      "kind": "rename",
+      "old": {
+        "bookName": "דרוש חדושי הלבנה",
+        "authorName": "רבי יום טוב ליפמן הלר הלוי"
+      },
+      "new": {
+        "bookName": "דרוש חידושי הלבנה",
+        "authorName": "רבי יום טוב ליפמן הלר הלוי"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6738,
+      "kind": "rename",
+      "old": {
+        "bookName": "חדושי הלכות נדה על שולחן ערוך יורה דעה",
+        "authorName": "רבי יהונתן אייבשיץ"
+      },
+      "new": {
+        "bookName": "חידושי הלכות נדה על שולחן ערוך יורה דעה",
+        "authorName": "רבי יהונתן אייבשיץ"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6739,
+      "kind": "rename",
+      "old": {
+        "bookName": "חדושי הר\"י מיגאש על בבא בתרא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "חידושי הר\"י מיגאש על בבא בתרא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6740,
+      "kind": "rename",
+      "old": {
+        "bookName": "חדושי הר\"י מיגאש על שבועות",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "חידושי הר\"י מיגאש על שבועות",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6741,
+      "kind": "rename",
+      "old": {
+        "bookName": "חדושי הרא\"ה על כתובות",
+        "authorName": "רבנו אהרן הלוי [הרא\"ה] מברצלונה"
+      },
+      "new": {
+        "bookName": "חידושי הרא\"ה על כתובות",
+        "authorName": "רבנו אהרן הלוי [הרא\"ה] מברצלונה"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6742,
+      "kind": "rename",
+      "old": {
+        "bookName": "חדושי הרי מיגאש על בבא מציעא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "חידושי הרי מיגאש על בבא מציעא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6743,
+      "kind": "rename",
+      "old": {
+        "bookName": "חדושי רע״א על תלמוד בבלי",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "חידושי רע״א על תלמוד בבלי",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6744,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על בבא בתרא",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על בבא בתרא",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6745,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על בבא מציעא",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על בבא מציעא",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6746,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על בבא קמא",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על בבא קמא",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6747,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על ביצה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על ביצה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6748,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על בכורות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על בכורות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6749,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על גיטין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על גיטין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6750,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על הוריות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על הוריות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6751,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על חולין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על חולין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6752,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על יבמות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על יבמות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6753,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על מכות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על מכות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6754,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על מנחות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על מנחות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6755,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על נדרים",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על נדרים",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6756,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על סוטה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על סוטה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6757,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על סוכה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על סוכה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6758,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על סנהדרין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על סנהדרין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6759,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על עבודה זרה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על עבודה זרה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6760,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על פסחים",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על פסחים",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6761,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על קידושין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על קידושין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6762,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על ראש השנה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על ראש השנה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6763,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על שבועות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על שבועות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
     }
   ]
 }
