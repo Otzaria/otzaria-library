@@ -91438,6 +91438,132 @@
       },
       "commit": null,
       "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6764,
+      "kind": "rename",
+      "old": {
+        "bookName": "זמרת הארץ לקוטי תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "זמרת הארץ ליקוטי תנינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6765,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטי הפרדס",
+        "authorName": "רש״י"
+      },
+      "new": {
+        "bookName": "ליקוטי הפרדס",
+        "authorName": "רש״י"
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6766,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטי חבר בן חיים",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "ליקוטי חבר בן חיים",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6767,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטי מדרשים מכתב יד",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "ליקוטי מדרשים מכתב יד",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6768,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטי מעשיות ומדרשים (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "ליקוטי מעשיות ומדרשים (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6769,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטי שלמה",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "ליקוטי שלמה",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6770,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטי תורה",
+        "authorName": "רבי שניאור זלמן [הגר\"ז] מלאדי"
+      },
+      "new": {
+        "bookName": "ליקוטי תורה",
+        "authorName": "רבי שניאור זלמן [הגר\"ז] מלאדי"
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6771,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטים ממדרש שוחר טוב כתב יד",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "ליקוטים ממדרש שוחר טוב כתב יד",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6772,
+      "kind": "rename",
+      "old": {
+        "bookName": "מראי מקומות הערות וציונים על לקוטי תורה",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "מראי מקומות הערות וציונים על ליקוטי תורה",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
     }
   ]
 }
