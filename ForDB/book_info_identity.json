@@ -92572,6 +92572,20 @@
       },
       "commit": null,
       "changeSetId": "a507d99e75f1598d915acc03"
+    },
+    {
+      "id": 6845,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספתא עדויות",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תוספתא עדיות",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "26db9d043b04a16ed7801bcb"
     }
   ]
 }
