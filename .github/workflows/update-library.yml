@@ -307,9 +307,25 @@ jobs:
           existing_is_draft=""
           # One paginated snapshot supplies metadata and assets for all candidates.
           # ForDB and handoff releases cannot participate in library recovery.
-          gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases?per_page=100" > recovery/releases.json
-          python3 "$RUNNER_TEMP/otzaria-release-asset-checks.py" candidates \
-            --release recovery/releases.json > recovery/candidates.jsonl
+          # The listing pages by offset, so a release deleted mid-scan (other
+          # workflows delete theirs) silently hides a neighbour. A hidden match
+          # would yield a second draft for the same inputs. Accept a snapshot
+          # only when the next one lists the same candidates.
+          previous_candidates=""
+          stable=false
+          for _ in 1 2 3 4; do
+            gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases?per_page=100" > recovery/releases.json
+            python3 "$RUNNER_TEMP/otzaria-release-asset-checks.py" candidates \
+              --release recovery/releases.json > recovery/candidates.jsonl
+            current_candidates="$(jq -r '[.id, .tag_name] | @tsv' recovery/candidates.jsonl | sort)"
+            current_candidates="${current_candidates:-none}"
+            if [[ "$current_candidates" == "$previous_candidates" ]]; then
+              stable=true
+              break
+            fi
+            previous_candidates="$current_candidates"
+          done
+          [[ "$stable" == true ]] || { echo "Release listing kept changing; retry the run" >&2; exit 1; }
           while IFS= read -r release_json; do
             IFS=$'\t' read -r release_id tag is_draft target_commitish < <(
               jq -r '[.id, .tag_name, .draft, .target_commitish] | @tsv' <<< "$release_json")
@@ -386,6 +402,9 @@ jobs:
             echo "tag=$existing_tag" >> "$GITHUB_OUTPUT"
             echo "release_id=$existing_release_id" >> "$GITHUB_OUTPUT"
             if [[ "$existing_is_draft" == true ]]; then
+              # A complete draft is published by the next step, which (with Emit)
+              # reads the provenance from the working directory.
+              cp recovery/matched-provenance.json otzaria_release_provenance.json
               echo "reused=false" >> "$GITHUB_OUTPUT"
             else
               tag_target="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${existing_tag}" --jq '.object.sha')"
@@ -417,18 +436,45 @@ jobs:
             > recovery/created-release.json
           release_id="$(jq -er '.id' recovery/created-release.json)"
           [[ "$release_id" =~ ^[1-9][0-9]*$ ]]
+          # Unlike the former gh release upload, gh api never retries. A failed
+          # attempt can leave a partial asset under the same name, which makes the
+          # next POST fail (422), so delete it before retrying.
+          upload_asset() {
+            local asset="$1" attempt stale_ids stale_id
+            for attempt in 1 2 3 4; do
+              if gh api --method POST -H "Content-Type: application/octet-stream" \
+                "https://uploads.github.com/repos/${GITHUB_REPOSITORY}/releases/$release_id/assets?name=$asset" \
+                --input "$asset" > /dev/null; then
+                return 0
+              fi
+              [[ "$attempt" -lt 4 ]] || break
+              echo "Upload of $asset failed (attempt $attempt); retrying" >&2
+              sleep $((attempt * 15))
+              stale_ids="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases/$release_id/assets?per_page=100" \
+                --jq ".[] | select(.name == \"$asset\") | .id")" || continue
+              for stale_id in $stale_ids; do
+                gh api --method DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/$stale_id" > /dev/null || true
+              done
+            done
+            return 1
+          }
           # Keep the former gh-release upload concurrency, bounded to four files.
           # Wait for every child, including when one upload fails.
           upload_pids=()
           for asset in otzaria_latest.zip otzaria_dicta_latest.zip talmud_bavli_latest.tar.zst otzaria_release_provenance.json; do
-            gh api --method POST -H "Content-Type: application/octet-stream" \
-              "https://uploads.github.com/repos/${GITHUB_REPOSITORY}/releases/$release_id/assets?name=$asset" \
-              --input "$asset" > /dev/null &
+            upload_asset "$asset" &
             upload_pids+=("$!")
           done
           uploads_ok=true
           for pid in "${upload_pids[@]}"; do wait "$pid" || uploads_ok=false; done
-          [[ "$uploads_ok" == true ]]
+          if [[ "$uploads_ok" != true ]]; then
+            # An incomplete draft for this commit would block every later run
+            # (recovery treats it as a conflicting or mismatched draft). It was
+            # never published and has no tag, so remove it.
+            gh api --method DELETE "repos/${GITHUB_REPOSITORY}/releases/$release_id" > /dev/null \
+              || echo "Could not delete incomplete draft $tag ($release_id); delete it by hand" >&2
+            exit 1
+          fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "release_id=$release_id" >> "$GITHUB_OUTPUT"
           echo "reused=false" >> "$GITHUB_OUTPUT"
