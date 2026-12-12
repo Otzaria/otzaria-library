@@ -91578,6 +91578,76 @@
       },
       "commit": null,
       "changeSetId": "4b8801ce75be2bebc0020c2b"
+    },
+    {
+      "id": 6774,
+      "kind": "rename",
+      "old": {
+        "bookName": "ביאור הגר״א על תקוני הזהר",
+        "authorName": "רבנו אליהו [הגר\"א] ב\"ר שלמה זלמן מווילנה"
+      },
+      "new": {
+        "bookName": "ביאור הגר״א על תיקוני הזהר",
+        "authorName": "רבנו אליהו [הגר\"א] ב\"ר שלמה זלמן מווילנה"
+      },
+      "commit": null,
+      "changeSetId": "bd18942e274d83108d246224"
+    },
+    {
+      "id": 6775,
+      "kind": "rename",
+      "old": {
+        "bookName": "הזהר המתורגם - תקוני הזהר",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "הזהר המתורגם - תיקוני הזהר",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "bd18942e274d83108d246224"
+    },
+    {
+      "id": 6776,
+      "kind": "rename",
+      "old": {
+        "bookName": "תקון מדות הנפש",
+        "authorName": "רבנו שלמה אבן גבירול"
+      },
+      "new": {
+        "bookName": "תיקון מדות הנפש",
+        "authorName": "רבנו שלמה אבן גבירול"
+      },
+      "commit": null,
+      "changeSetId": "bd18942e274d83108d246224"
+    },
+    {
+      "id": 6777,
+      "kind": "rename",
+      "old": {
+        "bookName": "תקוני הזהר",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תיקוני הזהר",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "bd18942e274d83108d246224"
+    },
+    {
+      "id": 6778,
+      "kind": "rename",
+      "old": {
+        "bookName": "תקוני הזהר מסודר על פי הגר״א",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תיקוני הזהר מסודר על פי הגר״א",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "bd18942e274d83108d246224"
     }
   ]
 }
