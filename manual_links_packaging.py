@@ -13,11 +13,9 @@ import hashlib
 import json
 import os
 import platform
-import shutil
 import stat
 import struct
 import sys
-import tempfile
 import zipfile
 import re
 import zlib
@@ -50,6 +48,23 @@ BOOK_ROOTS = (
     "BeitAharonVeYisraelToOtzaria/ספרים/אוצריא",
     "hameshivToOtzaria/ספרים/אוצריא",
 )
+BOOKS_DIR = "אוצריא"
+ROOT_FILES = ("metadata.json", CONFIG_NAME, LINEAGE_NAME, TOOLCHAIN_NAME)
+MANIFEST_MEMBER = "files_manifest.json"
+
+# Every ZIP member is deflated at this level, set on the member itself.
+# Until #1947 (T03) the writer asked ZipFile for level 9 but handed
+# ZipFile.open() a ready ZipInfo, which in CPython 3.12 does not inherit the
+# archive's level: every member was really compressed at zlib's default, 6,
+# while the result said "deflate-9".  Level 6 is kept (the same bytes) and the
+# result now names it.  Another level changes the archive bytes, so it must come
+# with a new policy label -- never a silent edit under the old one.
+ZIP_DEFLATE_LEVEL = 6
+ZIP_COMPRESSION_POLICY = "deflate-6"
+ZIP_DATE_TIME = (1980, 1, 1, 0, 0, 0)
+# Members are fed to the compressor in reads of this size.  Part of the byte
+# contract in practice: keep it unless the archive bytes are re-proven.
+ZIP_CHUNK_SIZE = 1024 * 1024
 
 
 class PackagingError(ValueError):
@@ -82,6 +97,21 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def file_digest(path: Path, digests: dict[Path, str] | None) -> str:
+    """``sha256_file`` computed once per run: ``digests`` is that run's memo.
+
+    The memo lives in one process and is keyed by path only; it is never
+    persisted and never consults mtimes.  A file that changes after it was
+    hashed is caught where it is read again (``write_zip_members``).
+    """
+    if digests is None:
+        return sha256_file(path)
+    value = digests.get(path)
+    if value is None:
+        value = digests[path] = sha256_file(path)
+    return value
 
 
 def safe_relative_path(value: object, field: str) -> PurePosixPath:
@@ -172,9 +202,11 @@ def add_file_record(digest, path: str, file_path: Path, file_sha256: str | None 
     digest.update(bytes.fromhex(file_sha256 or sha256_file(file_path)))
 
 
-def tree_hashes(workspace: Path, config: dict) -> tuple[str, str, list[tuple[str, Path]]]:
+def tree_hashes(
+    workspace: Path, config: dict, digests: dict[Path, str] | None = None
+) -> tuple[str, str, list[tuple[str, Path]]]:
     states, files = scan_roots(workspace, config)
-    file_digests = {file_path: sha256_file(file_path) for _, file_path in files}
+    file_digests = {file_path: file_digest(file_path, digests) for _, file_path in files}
     source = hashlib.sha256(MAGIC)
     for root, state in states:
         root_bytes = root.encode("utf-8")
@@ -236,6 +268,7 @@ def validate_lineage(
     config: dict,
     lineage: object,
     computed_trees: tuple[str, str, list[tuple[str, Path]]] | None = None,
+    digests: dict[Path, str] | None = None,
 ) -> dict:
     if (
         not isinstance(lineage, dict)
@@ -313,8 +346,8 @@ def validate_lineage(
     for field in ("source_links_tree_sha256", "packaged_links_tree_sha256", "config_sha256"):
         if not isinstance(lineage.get(field), str) or not SHA256_RE.fullmatch(lineage[field]):
             raise PackagingError(f"lineage.{field} must be a SHA-256")
-    source_hash, packaged_hash, _ = computed_trees or tree_hashes(workspace, config)
-    actual_config = sha256_file(workspace / CONFIG_NAME)
+    source_hash, packaged_hash, _ = computed_trees or tree_hashes(workspace, config, digests)
+    actual_config = file_digest(workspace / CONFIG_NAME, digests)
     expected = {
         "source_links_tree_sha256": source_hash,
         "packaged_links_tree_sha256": packaged_hash,
@@ -323,12 +356,18 @@ def validate_lineage(
     for field, value in expected.items():
         if lineage[field] != value:
             raise PackagingError(f"lineage mismatch for {field}: expected {value}, got {lineage[field]}")
-    return {**expected, "lineage_sha256": sha256_file(lineage_path)}
+    return {**expected, "lineage_sha256": file_digest(lineage_path, digests)}
 
 
-def copy_regular_tree(source: Path, destination: Path, overwrite: bool) -> None:
+def regular_tree_files(source: Path) -> list[tuple[str, Path]]:
+    """Every file below a book root as ``(relative POSIX path, path)``.
+
+    Rejects what the old staging copy rejected: a root that is not a real
+    directory, a symlinked directory and any non-regular file.
+    """
     if source.is_symlink() or not source.is_dir():
         raise PackagingError(f"book root is not a real directory: {source}")
+    files = []
     for root, directories, names in os.walk(source, followlinks=False):
         root_path = Path(root)
         for directory in directories:
@@ -338,49 +377,156 @@ def copy_regular_tree(source: Path, destination: Path, overwrite: bool) -> None:
         for name in names:
             path = root_path / name
             assert_regular(path)
-            relative = path.relative_to(source)
-            target = destination / relative
-            if target.exists() and not overwrite:
-                raise PackagingError(f"staging collision: {target}")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(path, target)
+            files.append((path.relative_to(source).as_posix(), path))
+    return files
 
 
-def manifest(workspace: Path, config: dict) -> dict:
+def manifest(workspace: Path, config: dict, digests: dict[Path, str] | None = None) -> dict:
     result = {}
-    for name in ("metadata.json", CONFIG_NAME, LINEAGE_NAME, TOOLCHAIN_NAME):
+    for name in ROOT_FILES:
         path = workspace / name
+        if path.is_symlink():
+            raise PackagingError(f"symlink is forbidden: {path}")
         if path.is_file():
-            result[name] = {"hash": sha256_file(path)}
+            result[name] = {"hash": file_digest(path, digests)}
     for root_rel in BOOK_ROOTS:
         root = workspace / root_rel
         if not root.exists():
             continue
         for path in sorted(root.rglob("*"), key=lambda item: item.as_posix().encode("utf-8")):
             if path.is_file() and not path.is_symlink():
-                result[path.relative_to(workspace).as_posix()] = {"hash": sha256_file(path)}
+                result[path.relative_to(workspace).as_posix()] = {"hash": file_digest(path, digests)}
     _, files = scan_roots(workspace, config)
     for path, file_path in files:
-        result[path] = {"hash": sha256_file(file_path)}
+        result[path] = {"hash": file_digest(file_path, digests)}
     for _, file_path in scan_alt_toc(workspace):
-        result[file_path.relative_to(workspace).as_posix()] = {"hash": sha256_file(file_path)}
+        result[file_path.relative_to(workspace).as_posix()] = {"hash": file_digest(file_path, digests)}
     return result
 
 
-def write_reproducible_zip(source: Path, output: Path) -> None:
+def package_members(
+    workspace: Path, links: list[tuple[str, Path]], alt_toc: list[tuple[str, Path]]
+) -> dict[str, Path]:
+    """The archive's file members (all but the manifest): output path -> source file.
+
+    This is the tree the old code built by copying into a staging directory,
+    resolved without copying.  Books from all ``BOOK_ROOTS`` merge below
+    ``אוצריא/`` and a later root replaces an earlier root's file at the same
+    path (the staging copy used ``overwrite=True``).  A file in one root where
+    another root has a directory made that copy fail; it is fatal here too.
+    Links, alt_toc and the root files may never replace anything.
+    """
+    members: dict[str, Path] = {}
+    for root_rel in BOOK_ROOTS:
+        root = workspace / root_rel
+        if root.exists() or root.is_symlink():
+            for relative, path in regular_tree_files(root):
+                members[f"{BOOKS_DIR}/{relative}"] = path
+    for name in members:
+        parent = PurePosixPath(name).parent
+        while str(parent) != BOOKS_DIR:
+            if str(parent) in members:
+                raise PackagingError(f"book path is both a file and a directory across book roots: {parent}")
+            parent = parent.parent
+
+    def add_new(name: str, path: Path) -> None:
+        if name in members:
+            raise PackagingError(f"unexpected packaged-path collision: {name}")
+        members[name] = path
+
+    for packaged_path, path in links:
+        add_new(packaged_path, path)
+    # The DB generator reads alt_toc/ beside links/ in the package root.
+    for packaged_path, path in alt_toc:
+        add_new(packaged_path, path)
+    for name in ROOT_FILES:
+        path = workspace / name
+        if path.is_symlink():
+            raise PackagingError(f"symlink is forbidden: {path}")
+        if path.is_file():
+            add_new(name, path)
+    return members
+
+
+def set_deflate_level(info: zipfile.ZipInfo, level: int) -> None:
+    """Pin a member's level; ``ZipFile.open(ZipInfo, "w")`` does not inherit it.
+
+    CPython 3.12 keeps it in ``_compresslevel``; 3.13 renamed it to
+    ``compress_level`` (the old name remains an alias there).  No attribute at
+    all would silently fall back to zlib's default, so it is fatal.
+    """
+    for attribute in ("compress_level", "_compresslevel"):
+        if hasattr(zipfile.ZipInfo, attribute):
+            setattr(info, attribute, level)
+            if getattr(info, attribute) != level:
+                raise PackagingError(f"zipfile ignored the member compression level {level}")
+            return
+    raise PackagingError("this zipfile has no per-member compression level")
+
+
+def zip_member_info(name: str) -> zipfile.ZipInfo:
+    info = zipfile.ZipInfo(name, date_time=ZIP_DATE_TIME)
+    info.compress_type = zipfile.ZIP_DEFLATED
+    set_deflate_level(info, ZIP_DEFLATE_LEVEL)
+    info.create_system = 3
+    info.external_attr = 0o100644 << 16
+    info.flag_bits |= 0x800
+    return info
+
+
+def write_zip_members(
+    output: Path,
+    members: list[tuple[str, Path | bytes]],
+    expected_digests: dict[Path, str] | None = None,
+) -> None:
+    """Write ``members`` in the given order, each deflated at ``ZIP_DEFLATE_LEVEL``.
+
+    With ``expected_digests``, every source file must be listed there, and the
+    bytes actually archived must hash to it: a file that changed after the
+    manifest hashed it fails the build instead of shipping unlisted bytes.
+
+    The archive is written beside ``output`` under a temporary name and moved
+    into place only when complete, so a failure never leaves a partial archive
+    under the release name.
+    """
     output.unlink(missing_ok=True)
-    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9, allowZip64=True) as archive:
-        for path in sorted(source.rglob("*"), key=lambda item: item.relative_to(source).as_posix().encode("utf-8")):
-            if not path.is_file():
-                continue
-            name = path.relative_to(source).as_posix()
-            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.create_system = 3
-            info.external_attr = 0o100644 << 16
-            info.flag_bits |= 0x800
-            with path.open("rb") as source_handle, archive.open(info, "w", force_zip64=True) as output_handle:
-                shutil.copyfileobj(source_handle, output_handle, length=1024 * 1024)
+    temporary = output.with_name(f".{output.name}.{os.getpid()}.partial")
+    temporary.unlink(missing_ok=True)
+    try:
+        with zipfile.ZipFile(
+            temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=ZIP_DEFLATE_LEVEL, allowZip64=True
+        ) as archive:
+            for name, source in members:
+                with archive.open(zip_member_info(name), "w", force_zip64=True) as output_handle:
+                    if isinstance(source, bytes):
+                        view = memoryview(source)
+                        for start in range(0, len(view), ZIP_CHUNK_SIZE):
+                            output_handle.write(view[start : start + ZIP_CHUNK_SIZE])
+                        continue
+                    digest = None
+                    if expected_digests is not None:
+                        if source not in expected_digests:
+                            raise PackagingError(f"archived file is missing from the manifest: {source}")
+                        digest = hashlib.sha256()
+                    with source.open("rb") as source_handle:
+                        while chunk := source_handle.read(ZIP_CHUNK_SIZE):
+                            if digest is not None:
+                                digest.update(chunk)
+                            output_handle.write(chunk)
+                    if digest is not None and digest.hexdigest() != expected_digests[source]:
+                        raise PackagingError(f"file changed while it was being packaged: {source}")
+        os.replace(temporary, output)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+
+
+def write_reproducible_zip(source: Path, output: Path) -> None:
+    members = [
+        (relative, path)
+        for relative, path in sorted(regular_tree_files(source), key=lambda item: item[0].encode("utf-8"))
+    ]
+    write_zip_members(output, members)
 
 
 def package(args: argparse.Namespace) -> int:
@@ -389,40 +535,26 @@ def package(args: argparse.Namespace) -> int:
     lineage_path = workspace / LINEAGE_NAME
     if not lineage_path.is_file():
         raise PackagingError("manual_links_lineage.json is required before packaging")
-    computed_trees = tree_hashes(workspace, config)
-    hashes = validate_lineage(workspace, config, load_json(lineage_path), computed_trees)
+    # One independent hash pass per source file, shared by tree hashes, lineage
+    # and manifest. The writer verifies bytes again while streaming them into ZIP,
+    # without another file-reading pass.
+    digests: dict[Path, str] = {}
+    computed_trees = tree_hashes(workspace, config, digests)
+    hashes = validate_lineage(workspace, config, load_json(lineage_path), computed_trees, digests)
     _, _, links = computed_trees
 
     output = Path(args.output).resolve()
-    with tempfile.TemporaryDirectory(prefix="otzaria-package-") as temporary:
-        staging = Path(temporary)
-        books = staging / "אוצריא"
-        for root_rel in BOOK_ROOTS:
-            root = workspace / root_rel
-            if root.exists():
-                # Preserve the legacy source precedence for books.  Link files use
-                # create-new semantics below and can never be overwritten.
-                copy_regular_tree(root, books, overwrite=True)
-        links_dir = staging / "links"
-        links_dir.mkdir(parents=True, exist_ok=True)
-        for packaged_path, source in links:
-            target = staging / packaged_path
-            if target.exists():
-                raise PackagingError(f"unexpected link staging collision: {packaged_path}")
-            shutil.copyfile(source, target)
-        # The DB generator reads alt_toc/ beside links/ in the package root.
-        for packaged_path, source in scan_alt_toc(workspace):
-            target = staging / packaged_path
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
-
-        manifest_path = staging / "files_manifest.json"
-        manifest_path.write_bytes(canonical_bytes(manifest(workspace, config)))
-        for name in ("metadata.json", CONFIG_NAME, LINEAGE_NAME, TOOLCHAIN_NAME):
-            source = workspace / name
-            if source.is_file():
-                shutil.copyfile(source, staging / name)
-        write_reproducible_zip(staging, output)
+    members: dict[str, Path | bytes] = package_members(workspace, links, scan_alt_toc(workspace))
+    # The manifest lists source paths, so a book replaced by a later root is
+    # still listed even though only the later file is archived.
+    if MANIFEST_MEMBER in members:
+        raise PackagingError(f"unexpected packaged-path collision: {MANIFEST_MEMBER}")
+    members[MANIFEST_MEMBER] = canonical_bytes(manifest(workspace, config, digests))
+    write_zip_members(
+        output,
+        sorted(members.items(), key=lambda item: item[0].encode("utf-8")),
+        expected_digests=digests,
+    )
 
     result = {
         "schema_version": 1,
@@ -430,7 +562,7 @@ def package(args: argparse.Namespace) -> int:
         "runtime": {
             "python": platform.python_version(),
             "zlib": zlib.ZLIB_VERSION,
-            "zip_compression": "deflate-9",
+            "zip_compression": ZIP_COMPRESSION_POLICY,
         },
         "toolchain": load_json(workspace / TOOLCHAIN_NAME),
         **hashes,
@@ -442,9 +574,11 @@ def package(args: argparse.Namespace) -> int:
 def check(args: argparse.Namespace) -> int:
     workspace = Path(args.workspace).resolve()
     config = validate_config(load_json(workspace / CONFIG_NAME))
-    source_hash, packaged_hash, files = tree_hashes(workspace, config)
+    digests: dict[Path, str] = {}
+    computed_trees = tree_hashes(workspace, config, digests)
+    source_hash, packaged_hash, files = computed_trees
     result = {
-        "config_sha256": sha256_file(workspace / CONFIG_NAME),
+        "config_sha256": file_digest(workspace / CONFIG_NAME, digests),
         "source_links_tree_sha256": source_hash,
         "packaged_links_tree_sha256": packaged_hash,
         "packaged_file_count": len(files),
@@ -453,7 +587,7 @@ def check(args: argparse.Namespace) -> int:
         lineage_path = workspace / LINEAGE_NAME
         if not lineage_path.is_file():
             raise PackagingError("manual_links_lineage.json is required")
-        result.update(validate_lineage(workspace, config, load_json(lineage_path)))
+        result.update(validate_lineage(workspace, config, load_json(lineage_path), computed_trees, digests))
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     return 0
 
