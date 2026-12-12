@@ -92586,6 +92586,244 @@
       },
       "commit": null,
       "changeSetId": "26db9d043b04a16ed7801bcb"
+    },
+    {
+      "id": 6846,
+      "kind": "rename",
+      "old": {
+        "bookName": "זמרת הארץ ליקוטי תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "זמרת הארץ ליקוטי תניינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6847,
+      "kind": "rename",
+      "old": {
+        "bookName": "חבצלת השרון מהדורא תנינא",
+        "authorName": "רבי דוד מנחם מאניש באב\"ד"
+      },
+      "new": {
+        "bookName": "חבצלת השרון מהדורא תניינא",
+        "authorName": "רבי דוד מנחם מאניש באב\"ד"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6848,
+      "kind": "rename",
+      "old": {
+        "bookName": "לבושי מרדכי על אבן העזר מהדורא תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "לבושי מרדכי על אבן העזר מהדורא תניינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6849,
+      "kind": "rename",
+      "old": {
+        "bookName": "לבושי מרדכי על אורח חיים מהדורא תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "לבושי מרדכי על אורח חיים מהדורא תניינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6850,
+      "kind": "rename",
+      "old": {
+        "bookName": "לבושי מרדכי על חושן משפט מהדורא תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "לבושי מרדכי על חושן משפט מהדורא תניינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6851,
+      "kind": "rename",
+      "old": {
+        "bookName": "לבושי מרדכי על יורה דעה מהדורא תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "לבושי מרדכי על יורה דעה מהדורא תניינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6852,
+      "kind": "rename",
+      "old": {
+        "bookName": "מצפה אריה תנינא חלק א",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "מצפה אריה תניינא חלק א",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6853,
+      "kind": "rename",
+      "old": {
+        "bookName": "מצפה אריה תנינא חלק ב",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "מצפה אריה תניינא חלק ב",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6854,
+      "kind": "rename",
+      "old": {
+        "bookName": "נודע ביהודה מהדורא תנינא",
+        "authorName": "רבי יחזקאל לנדא"
+      },
+      "new": {
+        "bookName": "נודע ביהודה מהדורא תניינא",
+        "authorName": "רבי יחזקאל לנדא"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6855,
+      "kind": "rename",
+      "old": {
+        "bookName": "עין הבדלח תנינא",
+        "authorName": "רבי חיים צבי מאנהיימר"
+      },
+      "new": {
+        "bookName": "עין הבדלח תניינא",
+        "authorName": "רבי חיים צבי מאנהיימר"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6856,
+      "kind": "rename",
+      "old": {
+        "bookName": "שואל ומשיב מהדורא תנינא",
+        "authorName": "רבי יוסף שאול נתנזון"
+      },
+      "new": {
+        "bookName": "שואל ומשיב מהדורא תניינא",
+        "authorName": "רבי יוסף שאול נתנזון"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6857,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות הרי\"ד על מגילה מהדורא תנינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על מגילה מהדורא תניינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6858,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות הרי\"ד על עבודה זרה מהדורא תנינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על עבודה זרה מהדורא תניינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6859,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות הרי\"ד על עירובין מהדורא תנינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על עירובין מהדורא תניינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6860,
+      "kind": "rename",
+      "old": {
+        "bookName": "תקנת עזרא (מעילה תנינא)",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תקנת עזרא (מעילה תניינא)",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6861,
+      "kind": "rename",
+      "old": {
+        "bookName": "תשובה שלמה אורח חיים יורה דעה מהדורא תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תשובה שלמה אורח חיים יורה דעה מהדורא תניינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6862,
+      "kind": "rename",
+      "old": {
+        "bookName": "תשורת ש״י מהדורא תנינא",
+        "authorName": "רבי שלמה יהודה טבק"
+      },
+      "new": {
+        "bookName": "תשורת ש״י מהדורא תניינא",
+        "authorName": "רבי שלמה יהודה טבק"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
     }
   ]
 }
