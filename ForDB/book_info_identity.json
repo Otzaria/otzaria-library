@@ -92488,6 +92488,90 @@
       },
       "commit": null,
       "changeSetId": "de5a9ab2c71ebf8bbf68a262"
+    },
+    {
+      "id": 6839,
+      "kind": "rename",
+      "old": {
+        "bookName": "לחם שמים על משנה מידות",
+        "authorName": "רבי יעקב ב\"ר צבי [היעב\"ץ] עמדין"
+      },
+      "new": {
+        "bookName": "לחם שמים על משנה מדות",
+        "authorName": "רבי יעקב ב\"ר צבי [היעב\"ץ] עמדין"
+      },
+      "commit": null,
+      "changeSetId": "a507d99e75f1598d915acc03"
+    },
+    {
+      "id": 6840,
+      "kind": "rename",
+      "old": {
+        "bookName": "מאירי על משנה מידות",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "מאירי על משנה מדות",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "a507d99e75f1598d915acc03"
+    },
+    {
+      "id": 6841,
+      "kind": "rename",
+      "old": {
+        "bookName": "מדות ודעות",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "מידות ודעות",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "a507d99e75f1598d915acc03"
+    },
+    {
+      "id": 6842,
+      "kind": "rename",
+      "old": {
+        "bookName": "מעלות המדות",
+        "authorName": "רבנו יחיאל ב\"ר יקותיאל"
+      },
+      "new": {
+        "bookName": "מעלות המידות",
+        "authorName": "רבנו יחיאל ב\"ר יקותיאל"
+      },
+      "commit": null,
+      "changeSetId": "a507d99e75f1598d915acc03"
+    },
+    {
+      "id": 6843,
+      "kind": "rename",
+      "old": {
+        "bookName": "ספר המדות",
+        "authorName": "רבי נחמן מברסלב"
+      },
+      "new": {
+        "bookName": "ספר המידות",
+        "authorName": "רבי נחמן מברסלב"
+      },
+      "commit": null,
+      "changeSetId": "a507d99e75f1598d915acc03"
+    },
+    {
+      "id": 6844,
+      "kind": "rename",
+      "old": {
+        "bookName": "תיקון מדות הנפש",
+        "authorName": "רבנו שלמה אבן גבירול"
+      },
+      "new": {
+        "bookName": "תיקון מידות הנפש",
+        "authorName": "רבנו שלמה אבן גבירול"
+      },
+      "commit": null,
+      "changeSetId": "a507d99e75f1598d915acc03"
     }
   ]
 }
