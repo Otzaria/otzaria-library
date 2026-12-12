@@ -91564,6 +91564,20 @@
       },
       "commit": null,
       "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6773,
+      "kind": "rename",
+      "old": {
+        "bookName": "נמוקי אורח חיים",
+        "authorName": "רבי חיים אלעזר שפירא"
+      },
+      "new": {
+        "bookName": "נימוקי אורח חיים",
+        "authorName": "רבי חיים אלעזר שפירא"
+      },
+      "commit": null,
+      "changeSetId": "4b8801ce75be2bebc0020c2b"
     }
   ]
 }
