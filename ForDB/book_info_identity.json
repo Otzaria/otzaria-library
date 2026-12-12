@@ -92824,6 +92824,90 @@
       },
       "commit": null,
       "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6863,
+      "kind": "rename",
+      "old": {
+        "bookName": "אור יקר על ענין הנבואה",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "אור יקר על עניין הנבואה",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "9b7286b8e188522ab3761b06"
+    },
+    {
+      "id": 6864,
+      "kind": "rename",
+      "old": {
+        "bookName": "דרישות בעניני המלאכים",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "דרישות בענייני המלאכים",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "9b7286b8e188522ab3761b06"
+    },
+    {
+      "id": 6865,
+      "kind": "rename",
+      "old": {
+        "bookName": "ענין גוג ומגוג (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "עניין גוג ומגוג (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "9b7286b8e188522ab3761b06"
+    },
+    {
+      "id": 6866,
+      "kind": "rename",
+      "old": {
+        "bookName": "ענין חירם מלך צור (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "עניין חירם מלך צור (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "9b7286b8e188522ab3761b06"
+    },
+    {
+      "id": 6867,
+      "kind": "rename",
+      "old": {
+        "bookName": "ענין כסא שלמה (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "עניין כסא שלמה (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "9b7286b8e188522ab3761b06"
+    },
+    {
+      "id": 6868,
+      "kind": "rename",
+      "old": {
+        "bookName": "תשובות רבנו יעקב - בענין תפלה",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תשובות רבנו יעקב - בעניין תפלה",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "9b7286b8e188522ab3761b06"
     }
   ]
 }
