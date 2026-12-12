@@ -92418,6 +92418,76 @@
       },
       "commit": null,
       "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6834,
+      "kind": "rename",
+      "old": {
+        "bookName": "הזהר המתורגם - זוהר חדש",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "הזהר המתורגם - זהר חדש",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "de5a9ab2c71ebf8bbf68a262"
+    },
+    {
+      "id": 6835,
+      "kind": "rename",
+      "old": {
+        "bookName": "הקדמות לחכמת האמת - ספר הזוהר",
+        "authorName": "הרב יהודה לייב הלוי אשלג"
+      },
+      "new": {
+        "bookName": "הקדמות לחכמת האמת - ספר הזהר",
+        "authorName": "הרב יהודה לייב הלוי אשלג"
+      },
+      "commit": null,
+      "changeSetId": "de5a9ab2c71ebf8bbf68a262"
+    },
+    {
+      "id": 6836,
+      "kind": "rename",
+      "old": {
+        "bookName": "זוהר הרקיע",
+        "authorName": "רבנו שמעון ב\"ר צמח [הרשב\"ץ] דוראן"
+      },
+      "new": {
+        "bookName": "זהר הרקיע",
+        "authorName": "רבנו שמעון ב\"ר צמח [הרשב\"ץ] דוראן"
+      },
+      "commit": null,
+      "changeSetId": "de5a9ab2c71ebf8bbf68a262"
+    },
+    {
+      "id": 6837,
+      "kind": "rename",
+      "old": {
+        "bookName": "מבוא לספר הזוהר",
+        "authorName": "הרב יהודה לייב הלוי אשלג"
+      },
+      "new": {
+        "bookName": "מבוא לספר הזהר",
+        "authorName": "הרב יהודה לייב הלוי אשלג"
+      },
+      "commit": null,
+      "changeSetId": "de5a9ab2c71ebf8bbf68a262"
+    },
+    {
+      "id": 6838,
+      "kind": "rename",
+      "old": {
+        "bookName": "פירוש מאמר הזוהר ריש משפטים",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "פירוש מאמר הזהר ריש משפטים",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "de5a9ab2c71ebf8bbf68a262"
     }
   ]
 }
