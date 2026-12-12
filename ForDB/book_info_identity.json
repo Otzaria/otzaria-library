@@ -90852,6 +90852,214 @@
         "authorName": "רמב״ן"
       },
       "commit": "b8b5022384e4f7e8b235f991ed5d52e448c9242f"
+    },
+    {
+      "id": 6721,
+      "kind": "rename",
+      "old": {
+        "bookName": "אבני מילואים א - ב",
+        "authorName": "רבי אריה לייב הכהן הלר [בעל הקצות]"
+      },
+      "new": {
+        "bookName": "אבני מילואים א - ב",
+        "authorName": "רבי אריה לייב הכהן הלר"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6722,
+      "kind": "rename",
+      "old": {
+        "bookName": "אבני מילואים",
+        "authorName": "רבי אריה לייב הכהן הלר [בעל הקצות]"
+      },
+      "new": {
+        "bookName": "אבני מילואים",
+        "authorName": "רבי אריה לייב הכהן הלר"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6723,
+      "kind": "rename",
+      "old": {
+        "bookName": "אגרא דפרקא",
+        "authorName": "רבי צבי אלימלך שפירא מדינוב [בעל ה'בני יששכר']"
+      },
+      "new": {
+        "bookName": "אגרא דפרקא",
+        "authorName": "רבי צבי אלימלך שפירא מדינוב"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6724,
+      "kind": "rename",
+      "old": {
+        "bookName": "בית פנחס על יבמות",
+        "authorName": "רבי פנחס הלוי הורוויץ"
+      },
+      "new": {
+        "bookName": "בית פנחס על יבמות",
+        "authorName": "רבי פנחס הלוי איש הורוויץ"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6725,
+      "kind": "rename",
+      "old": {
+        "bookName": "בית פנחס על מכות",
+        "authorName": "רבי פנחס הלוי הורוויץ"
+      },
+      "new": {
+        "bookName": "בית פנחס על מכות",
+        "authorName": "רבי פנחס הלוי איש הורוויץ"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6726,
+      "kind": "rename",
+      "old": {
+        "bookName": "בלבבי משכן אבנה - ט",
+        "authorName": "הרב איתמר שוורץ [מהקלטות]"
+      },
+      "new": {
+        "bookName": "בלבבי משכן אבנה - ט",
+        "authorName": "הרב איתמר שוורץ"
+      },
+      "commit": "95ff5156002cef842117e620ab3c04588f72a297"
+    },
+    {
+      "id": 6727,
+      "kind": "rename",
+      "old": {
+        "bookName": "גבעת פנחס",
+        "authorName": "רבי פנחס הלוי הורוויץ"
+      },
+      "new": {
+        "bookName": "גבעת פנחס",
+        "authorName": "רבי פנחס הלוי איש הורוויץ"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6728,
+      "kind": "rename",
+      "old": {
+        "bookName": "דברים נחמדים",
+        "authorName": "רבי צבי אלימלך שפירא מדינוב [בעל ה'בני יששכר']"
+      },
+      "new": {
+        "bookName": "דברים נחמדים",
+        "authorName": "רבי צבי אלימלך שפירא מדינוב"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6729,
+      "kind": "rename",
+      "old": {
+        "bookName": "דרשות וחידושי רבי יוסף פינטו בן רבי אברהם",
+        "authorName": "רבי יוסף ב\"ר אברהם פינטו"
+      },
+      "new": {
+        "bookName": "דרשות וחידושי רבי יוסף פינטו בן רבי אברהם",
+        "authorName": "רבי יוסף פינטו"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6730,
+      "kind": "rename",
+      "old": {
+        "bookName": "והיה ברכה",
+        "authorName": "רבי צבי אלימלך שפירא מדינוב [בעל ה'בני יששכר']"
+      },
+      "new": {
+        "bookName": "והיה ברכה",
+        "authorName": "רבי צבי אלימלך שפירא מדינוב"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6731,
+      "kind": "rename",
+      "old": {
+        "bookName": "זכר יהוסף חלק א",
+        "authorName": "רבי יוסף זכריה שטרן"
+      },
+      "new": {
+        "bookName": "זכר יהוסף חלק א",
+        "authorName": "רבי יוסף זכריה שטערן"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6732,
+      "kind": "rename",
+      "old": {
+        "bookName": "חבור יפה מהישועה",
+        "authorName": "רב ניסים גאון"
+      },
+      "new": {
+        "bookName": "חבור יפה מהישועה",
+        "authorName": "רב נסים גאון"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6733,
+      "kind": "rename",
+      "old": {
+        "bookName": "ים של שלמה על יבמות",
+        "authorName": "רבי שלמה לוריא"
+      },
+      "new": {
+        "bookName": "ים של שלמה על יבמות",
+        "authorName": "רבי שלמה לוריא [המהרש\"ל]"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6734,
+      "kind": "rename",
+      "old": {
+        "bookName": "מרבה תבונה",
+        "authorName": "רבי יהושע איזיק שפירא"
+      },
+      "new": {
+        "bookName": "מרבה תבונה",
+        "authorName": "רבי יהושע יצחק שפירא [ר' אייזל חריף]"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6735,
+      "kind": "rename",
+      "old": {
+        "bookName": "פרדס הגדול",
+        "authorName": "רבי שלמה יצחקי"
+      },
+      "new": {
+        "bookName": "פרדס הגדול",
+        "authorName": "רש״י"
+      },
+      "commit": "95ff5156002cef842117e620ab3c04588f72a297"
+    },
+    {
+      "id": 6736,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות הרא״ש על גיטין",
+        "authorName": "רבינו אשר בן יחיאל"
+      },
+      "new": {
+        "bookName": "תוספות הרא״ש על גיטין",
+        "authorName": "רבנו אשר ב\"ר יחיאל"
+      },
+      "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
     }
   ]
 }
