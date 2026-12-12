@@ -54,6 +54,15 @@ hameshivToOtzaria/ספרים/אוצריא
 מקור שחסר שם נארז כרגיל, אבל ספריו לא מופיעים ב־`SourcesBooks.csv`.
 `test_source_lists_contract.py` אוכף שהרשימה שווה ל־`BOOK_ROOTS`, חוץ משני שורשי ספריא הריקים.
 
+### תיקיית מקור חדשה — רשימת חובה
+
+1. שורש ב־`BOOK_ROOTS` וב־`PACKAGED_PREFIXES` וב־`folders` של `sync_and_merge_folders.py`.
+2. שורה במיפוי `_sourceMappings` בקובץ `lib/book_common/view/book_source_dialog.dart` שבריפו
+   [otzaria](https://github.com/Otzaria/otzaria) (שם בעברית, קישור ולוגו). המפתח הוא שם התיקייה באותיות
+   קטנות, בלי מקפים ובלי הסיומת `ToOtzaria`.
+3. תמונת הלוגו ב־`assets/logo_books/` באוצריא, ואותה תמונה כ־`logo.png` בתיקיית המקור כאן.
+4. רשומה ברשימת המקורות ב־`lib/settings/tabs/about_settings_data.dart` (הגדרות → אודות) ובתמונות ב־README של otzaria.
+
 ### מה *לא* נארז
 
 - `MoreBooks/ספרים/` שאינו תחת `אוצריא/`

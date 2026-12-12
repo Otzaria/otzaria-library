@@ -223,6 +223,8 @@ the library for [otzaria](https://github.com/Otzaria/otzaria) app, with the scri
 
 #### המשיב (hameshiv) - תיקיית `hameshivToOtzaria`
 
+<img src="hameshivToOtzaria/logo.png" alt="המשיב" width="120" />
+
 **טקסטים:** נקראו ב־OCR של [המשיב](https://hameshiv.com) מסריקות (רובן מ־HebrewBooks), ונמסרו לאוצריא
 בלי תנאים. בקשה אחת: קרדיט מפורש, והוא מוצג בבאנר בראש כל ספר.  
 **מקור:** [hameshiv-otzaria-books](https://github.com/MOSHEBUCK/hameshiv-otzaria-books)

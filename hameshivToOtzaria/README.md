@@ -2,6 +2,8 @@
 
 # המשיב → אוצריא
 
+<img src="logo.png" alt="המשיב" width="120" />
+
 ספרים שנקראו ב־OCR של [המשיב](https://hameshiv.com) מסריקות (רובן מ־HebrewBooks), מתוך
 המאגר [hameshiv-otzaria-books](https://github.com/MOSHEBUCK/hameshiv-otzaria-books).
 הטקסטים נמסרו לאוצריא בלי תנאים. הבקשה היחידה היא קרדיט מפורש.
