@@ -91060,6 +91060,1868 @@
         "authorName": "רבנו אשר ב\"ר יחיאל"
       },
       "commit": "478d7c71bcdeefb8449cbce956232c6baf99a178"
+    },
+    {
+      "id": 6737,
+      "kind": "rename",
+      "old": {
+        "bookName": "דרוש חדושי הלבנה",
+        "authorName": "רבי יום טוב ליפמן הלר הלוי"
+      },
+      "new": {
+        "bookName": "דרוש חידושי הלבנה",
+        "authorName": "רבי יום טוב ליפמן הלר הלוי"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6738,
+      "kind": "rename",
+      "old": {
+        "bookName": "חדושי הלכות נדה על שולחן ערוך יורה דעה",
+        "authorName": "רבי יהונתן אייבשיץ"
+      },
+      "new": {
+        "bookName": "חידושי הלכות נדה על שולחן ערוך יורה דעה",
+        "authorName": "רבי יהונתן אייבשיץ"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6739,
+      "kind": "rename",
+      "old": {
+        "bookName": "חדושי הר\"י מיגאש על בבא בתרא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "חידושי הר\"י מיגאש על בבא בתרא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6740,
+      "kind": "rename",
+      "old": {
+        "bookName": "חדושי הר\"י מיגאש על שבועות",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "חידושי הר\"י מיגאש על שבועות",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6741,
+      "kind": "rename",
+      "old": {
+        "bookName": "חדושי הרא\"ה על כתובות",
+        "authorName": "רבנו אהרן הלוי [הרא\"ה] מברצלונה"
+      },
+      "new": {
+        "bookName": "חידושי הרא\"ה על כתובות",
+        "authorName": "רבנו אהרן הלוי [הרא\"ה] מברצלונה"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6742,
+      "kind": "rename",
+      "old": {
+        "bookName": "חדושי הרי מיגאש על בבא מציעא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "חידושי הרי מיגאש על בבא מציעא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6743,
+      "kind": "rename",
+      "old": {
+        "bookName": "חדושי רע״א על תלמוד בבלי",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "חידושי רע״א על תלמוד בבלי",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6744,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על בבא בתרא",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על בבא בתרא",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6745,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על בבא מציעא",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על בבא מציעא",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6746,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על בבא קמא",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על בבא קמא",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6747,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על ביצה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על ביצה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6748,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על בכורות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על בכורות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6749,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על גיטין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על גיטין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6750,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על הוריות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על הוריות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6751,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על חולין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על חולין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6752,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על יבמות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על יבמות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6753,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על מכות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על מכות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6754,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על מנחות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על מנחות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6755,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על נדרים",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על נדרים",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6756,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על סוטה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על סוטה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6757,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על סוכה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על סוכה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6758,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על סנהדרין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על סנהדרין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6759,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על עבודה זרה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על עבודה זרה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6760,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על פסחים",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על פסחים",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6761,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על קידושין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על קידושין",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6762,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על ראש השנה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על ראש השנה",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6763,
+      "kind": "rename",
+      "old": {
+        "bookName": "מהרש\"א - חדושי הלכות על שבועות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "new": {
+        "bookName": "מהרש\"א - חידושי הלכות על שבועות",
+        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
+      },
+      "commit": null,
+      "changeSetId": "ece2d6066ac0780beca86dbe"
+    },
+    {
+      "id": 6764,
+      "kind": "rename",
+      "old": {
+        "bookName": "זמרת הארץ לקוטי תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "זמרת הארץ ליקוטי תנינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6765,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטי הפרדס",
+        "authorName": "רש״י"
+      },
+      "new": {
+        "bookName": "ליקוטי הפרדס",
+        "authorName": "רש״י"
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6766,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטי חבר בן חיים",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "ליקוטי חבר בן חיים",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6767,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטי מדרשים מכתב יד",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "ליקוטי מדרשים מכתב יד",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6768,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטי מעשיות ומדרשים (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "ליקוטי מעשיות ומדרשים (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6769,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטי שלמה",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "ליקוטי שלמה",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6770,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטי תורה",
+        "authorName": "רבי שניאור זלמן [הגר\"ז] מלאדי"
+      },
+      "new": {
+        "bookName": "ליקוטי תורה",
+        "authorName": "רבי שניאור זלמן [הגר\"ז] מלאדי"
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6771,
+      "kind": "rename",
+      "old": {
+        "bookName": "לקוטים ממדרש שוחר טוב כתב יד",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "ליקוטים ממדרש שוחר טוב כתב יד",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6772,
+      "kind": "rename",
+      "old": {
+        "bookName": "מראי מקומות הערות וציונים על לקוטי תורה",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "מראי מקומות הערות וציונים על ליקוטי תורה",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "0ac1a0aa8e140638c3215c1f"
+    },
+    {
+      "id": 6773,
+      "kind": "rename",
+      "old": {
+        "bookName": "נמוקי אורח חיים",
+        "authorName": "רבי חיים אלעזר שפירא"
+      },
+      "new": {
+        "bookName": "נימוקי אורח חיים",
+        "authorName": "רבי חיים אלעזר שפירא"
+      },
+      "commit": null,
+      "changeSetId": "4b8801ce75be2bebc0020c2b"
+    },
+    {
+      "id": 6774,
+      "kind": "rename",
+      "old": {
+        "bookName": "ביאור הגר״א על תקוני הזהר",
+        "authorName": "רבנו אליהו [הגר\"א] ב\"ר שלמה זלמן מווילנה"
+      },
+      "new": {
+        "bookName": "ביאור הגר״א על תיקוני הזהר",
+        "authorName": "רבנו אליהו [הגר\"א] ב\"ר שלמה זלמן מווילנה"
+      },
+      "commit": null,
+      "changeSetId": "bd18942e274d83108d246224"
+    },
+    {
+      "id": 6775,
+      "kind": "rename",
+      "old": {
+        "bookName": "הזהר המתורגם - תקוני הזהר",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "הזהר המתורגם - תיקוני הזהר",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "bd18942e274d83108d246224"
+    },
+    {
+      "id": 6776,
+      "kind": "rename",
+      "old": {
+        "bookName": "תקון מדות הנפש",
+        "authorName": "רבנו שלמה אבן גבירול"
+      },
+      "new": {
+        "bookName": "תיקון מדות הנפש",
+        "authorName": "רבנו שלמה אבן גבירול"
+      },
+      "commit": null,
+      "changeSetId": "bd18942e274d83108d246224"
+    },
+    {
+      "id": 6777,
+      "kind": "rename",
+      "old": {
+        "bookName": "תקוני הזהר",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תיקוני הזהר",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "bd18942e274d83108d246224"
+    },
+    {
+      "id": 6778,
+      "kind": "rename",
+      "old": {
+        "bookName": "תקוני הזהר מסודר על פי הגר״א",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תיקוני הזהר מסודר על פי הגר״א",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "bd18942e274d83108d246224"
+    },
+    {
+      "id": 6779,
+      "kind": "rename",
+      "old": {
+        "bookName": "אגרת התשובה לרבינו יונה",
+        "authorName": "רבנו יונה גירונדי"
+      },
+      "new": {
+        "bookName": "אגרת התשובה לרבנו יונה",
+        "authorName": "רבנו יונה גירונדי"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6780,
+      "kind": "rename",
+      "old": {
+        "bookName": "פירוש מיוחס לרבינו שמעיה על מסכת מדות",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "פירוש מיוחס לרבנו שמעיה על מסכת מדות",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6781,
+      "kind": "rename",
+      "old": {
+        "bookName": "פירוש רבינו ישמעאל בן חכמון על עירובין",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "פירוש רבנו ישמעאל בן חכמון על עירובין",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6782,
+      "kind": "rename",
+      "old": {
+        "bookName": "פסקי רבינו מענדל קלויזנער על מסכת חולין",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "פסקי רבנו מענדל קלויזנער על מסכת חולין",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6783,
+      "kind": "rename",
+      "old": {
+        "bookName": "פסקי רבינו מענדל קלויזנער על מסכת עז",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "פסקי רבנו מענדל קלויזנער על מסכת עז",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6784,
+      "kind": "rename",
+      "old": {
+        "bookName": "פסקי רבינו מענדל קלויזנער על מסכת שבת",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "פסקי רבנו מענדל קלויזנער על מסכת שבת",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6785,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו אפרים על בבא קמא",
+        "authorName": "רבנו אפרים"
+      },
+      "new": {
+        "bookName": "רבנו אפרים על בבא קמא",
+        "authorName": "רבנו אפרים"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6786,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו גרשום על בבא בתרא",
+        "authorName": "גרשום בן יהודה"
+      },
+      "new": {
+        "bookName": "רבנו גרשום על בבא בתרא",
+        "authorName": "גרשום בן יהודה"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6787,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו גרשום על בכורות",
+        "authorName": "גרשום בן יהודה"
+      },
+      "new": {
+        "bookName": "רבנו גרשום על בכורות",
+        "authorName": "גרשום בן יהודה"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6788,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו גרשום על חולין",
+        "authorName": "גרשום בן יהודה"
+      },
+      "new": {
+        "bookName": "רבנו גרשום על חולין",
+        "authorName": "גרשום בן יהודה"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6789,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו גרשום על כריתות",
+        "authorName": "גרשום בן יהודה"
+      },
+      "new": {
+        "bookName": "רבנו גרשום על כריתות",
+        "authorName": "גרשום בן יהודה"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6790,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו גרשום על מכות",
+        "authorName": "גרשום בן יהודה"
+      },
+      "new": {
+        "bookName": "רבנו גרשום על מכות",
+        "authorName": "גרשום בן יהודה"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6791,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו גרשום על מנחות",
+        "authorName": "גרשום בן יהודה"
+      },
+      "new": {
+        "bookName": "רבנו גרשום על מנחות",
+        "authorName": "גרשום בן יהודה"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6792,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו גרשום על מעילה",
+        "authorName": "גרשום בן יהודה"
+      },
+      "new": {
+        "bookName": "רבנו גרשום על מעילה",
+        "authorName": "גרשום בן יהודה"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6793,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו גרשום על ערכין",
+        "authorName": "גרשום בן יהודה"
+      },
+      "new": {
+        "bookName": "רבנו גרשום על ערכין",
+        "authorName": "גרשום בן יהודה"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6794,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו גרשום על תמורה",
+        "authorName": "גרשום בן יהודה"
+      },
+      "new": {
+        "bookName": "רבנו גרשום על תמורה",
+        "authorName": "גרשום בן יהודה"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6795,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו גרשום על תמיד",
+        "authorName": "גרשום בן יהודה"
+      },
+      "new": {
+        "bookName": "רבנו גרשום על תמיד",
+        "authorName": "גרשום בן יהודה"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6796,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו גרשום על תענית",
+        "authorName": "גרשום בן יהודה"
+      },
+      "new": {
+        "bookName": "רבנו גרשום על תענית",
+        "authorName": "גרשום בן יהודה"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6797,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חיים הלוי",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "רבנו חיים הלוי",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6798,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל בן שמואל על עירובין",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "רבנו חננאל בן שמואל על עירובין",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6799,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על בבא קמא",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על בבא קמא",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6800,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על במדבר",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על במדבר",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6801,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על בראשית",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על בראשית",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6802,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על דברים",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על דברים",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6803,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על הוריות",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על הוריות",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6804,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על ויקרא",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על ויקרא",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6805,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מגילה",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מגילה",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6806,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת בבא מציעא",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת בבא מציעא",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6807,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת ביצה",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת ביצה",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6808,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת חגיגה",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת חגיגה",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6809,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת יומא",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת יומא",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6810,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת מועד קטן",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת מועד קטן",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6811,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת מכות",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת מכות",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6812,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת סוכה",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת סוכה",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6813,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת סנהדרין",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת סנהדרין",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6814,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת עירובין",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת עירובין",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6815,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת פסחים",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת פסחים",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6816,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת ראש השנה",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת ראש השנה",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6817,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת שבועות",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת שבועות",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6818,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על מסכת שבת",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על מסכת שבת",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6819,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על עבודה זרה",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על עבודה זרה",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6820,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על שמות",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על שמות",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6821,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו חננאל על תענית",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "new": {
+        "bookName": "רבנו חננאל על תענית",
+        "authorName": "רבנו חננאל [ר\"ח]"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6822,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו יהונתן מלוניל על עבודה זרה",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "רבנו יהונתן מלוניל על עבודה זרה",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6823,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו יהונתן מלוניל על עירובין",
+        "authorName": "רבנו יהונתן מלוניל"
+      },
+      "new": {
+        "bookName": "רבנו יהונתן מלוניל על עירובין",
+        "authorName": "רבנו יהונתן מלוניל"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6824,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו יונה על ברכות",
+        "authorName": "רבנו יונה גירונדי"
+      },
+      "new": {
+        "bookName": "רבנו יונה על ברכות",
+        "authorName": "רבנו יונה גירונדי"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6825,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו יונה על משלי",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "רבנו יונה על משלי",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6826,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו יונה על פרקי אבות",
+        "authorName": "רבנו יונה גירונדי"
+      },
+      "new": {
+        "bookName": "רבנו יונה על פרקי אבות",
+        "authorName": "רבנו יונה גירונדי"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6827,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו סעדיה גאון על בראשית",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "רב סעדיה גאון על בראשית",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6828,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו סעדיה גאון על נחמיה",
+        "authorName": "רב סעדיה גאון"
+      },
+      "new": {
+        "bookName": "רב סעדיה גאון על נחמיה",
+        "authorName": "רב סעדיה גאון"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6829,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו סעדיה גאון על עזרא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "רב סעדיה גאון על עזרא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6830,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבינו שמעיה על משנה מדות",
+        "authorName": "רבנו שמעיה השושני"
+      },
+      "new": {
+        "bookName": "רבנו שמעיה על משנה מדות",
+        "authorName": "רבנו שמעיה השושני"
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6831,
+      "kind": "rename",
+      "old": {
+        "bookName": "שו״ת רבינו בצלאל אשכנזי",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "שו״ת רבנו בצלאל אשכנזי",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6832,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות רבינו יהודה החסיד על ברכות",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תוספות רבנו יהודה החסיד על ברכות",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6833,
+      "kind": "rename",
+      "old": {
+        "bookName": "תשובות וקטעים מפירושו של רבינו אברהם מן ההר",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תשובות וקטעים מפירושו של רבנו אברהם מן ההר",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "da8b7cb8891269b6afedd3ae"
+    },
+    {
+      "id": 6834,
+      "kind": "rename",
+      "old": {
+        "bookName": "הזהר המתורגם - זוהר חדש",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "הזהר המתורגם - זהר חדש",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "de5a9ab2c71ebf8bbf68a262"
+    },
+    {
+      "id": 6835,
+      "kind": "rename",
+      "old": {
+        "bookName": "הקדמות לחכמת האמת - ספר הזוהר",
+        "authorName": "הרב יהודה לייב הלוי אשלג"
+      },
+      "new": {
+        "bookName": "הקדמות לחכמת האמת - ספר הזהר",
+        "authorName": "הרב יהודה לייב הלוי אשלג"
+      },
+      "commit": null,
+      "changeSetId": "de5a9ab2c71ebf8bbf68a262"
+    },
+    {
+      "id": 6836,
+      "kind": "rename",
+      "old": {
+        "bookName": "זוהר הרקיע",
+        "authorName": "רבנו שמעון ב\"ר צמח [הרשב\"ץ] דוראן"
+      },
+      "new": {
+        "bookName": "זהר הרקיע",
+        "authorName": "רבנו שמעון ב\"ר צמח [הרשב\"ץ] דוראן"
+      },
+      "commit": null,
+      "changeSetId": "de5a9ab2c71ebf8bbf68a262"
+    },
+    {
+      "id": 6837,
+      "kind": "rename",
+      "old": {
+        "bookName": "מבוא לספר הזוהר",
+        "authorName": "הרב יהודה לייב הלוי אשלג"
+      },
+      "new": {
+        "bookName": "מבוא לספר הזהר",
+        "authorName": "הרב יהודה לייב הלוי אשלג"
+      },
+      "commit": null,
+      "changeSetId": "de5a9ab2c71ebf8bbf68a262"
+    },
+    {
+      "id": 6838,
+      "kind": "rename",
+      "old": {
+        "bookName": "פירוש מאמר הזוהר ריש משפטים",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "פירוש מאמר הזהר ריש משפטים",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "de5a9ab2c71ebf8bbf68a262"
+    },
+    {
+      "id": 6839,
+      "kind": "rename",
+      "old": {
+        "bookName": "לחם שמים על משנה מידות",
+        "authorName": "רבי יעקב ב\"ר צבי [היעב\"ץ] עמדין"
+      },
+      "new": {
+        "bookName": "לחם שמים על משנה מדות",
+        "authorName": "רבי יעקב ב\"ר צבי [היעב\"ץ] עמדין"
+      },
+      "commit": null,
+      "changeSetId": "a507d99e75f1598d915acc03"
+    },
+    {
+      "id": 6840,
+      "kind": "rename",
+      "old": {
+        "bookName": "מאירי על משנה מידות",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "מאירי על משנה מדות",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "a507d99e75f1598d915acc03"
+    },
+    {
+      "id": 6841,
+      "kind": "rename",
+      "old": {
+        "bookName": "מדות ודעות",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "מידות ודעות",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "a507d99e75f1598d915acc03"
+    },
+    {
+      "id": 6842,
+      "kind": "rename",
+      "old": {
+        "bookName": "מעלות המדות",
+        "authorName": "רבנו יחיאל ב\"ר יקותיאל"
+      },
+      "new": {
+        "bookName": "מעלות המידות",
+        "authorName": "רבנו יחיאל ב\"ר יקותיאל"
+      },
+      "commit": null,
+      "changeSetId": "a507d99e75f1598d915acc03"
+    },
+    {
+      "id": 6843,
+      "kind": "rename",
+      "old": {
+        "bookName": "ספר המדות",
+        "authorName": "רבי נחמן מברסלב"
+      },
+      "new": {
+        "bookName": "ספר המידות",
+        "authorName": "רבי נחמן מברסלב"
+      },
+      "commit": null,
+      "changeSetId": "a507d99e75f1598d915acc03"
+    },
+    {
+      "id": 6844,
+      "kind": "rename",
+      "old": {
+        "bookName": "תיקון מדות הנפש",
+        "authorName": "רבנו שלמה אבן גבירול"
+      },
+      "new": {
+        "bookName": "תיקון מידות הנפש",
+        "authorName": "רבנו שלמה אבן גבירול"
+      },
+      "commit": null,
+      "changeSetId": "a507d99e75f1598d915acc03"
+    },
+    {
+      "id": 6845,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספתא עדויות",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תוספתא עדיות",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "26db9d043b04a16ed7801bcb"
+    },
+    {
+      "id": 6846,
+      "kind": "rename",
+      "old": {
+        "bookName": "זמרת הארץ ליקוטי תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "זמרת הארץ ליקוטי תניינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6847,
+      "kind": "rename",
+      "old": {
+        "bookName": "חבצלת השרון מהדורא תנינא",
+        "authorName": "רבי דוד מנחם מאניש באב\"ד"
+      },
+      "new": {
+        "bookName": "חבצלת השרון מהדורא תניינא",
+        "authorName": "רבי דוד מנחם מאניש באב\"ד"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6848,
+      "kind": "rename",
+      "old": {
+        "bookName": "לבושי מרדכי על אבן העזר מהדורא תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "לבושי מרדכי על אבן העזר מהדורא תניינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6849,
+      "kind": "rename",
+      "old": {
+        "bookName": "לבושי מרדכי על אורח חיים מהדורא תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "לבושי מרדכי על אורח חיים מהדורא תניינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6850,
+      "kind": "rename",
+      "old": {
+        "bookName": "לבושי מרדכי על חושן משפט מהדורא תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "לבושי מרדכי על חושן משפט מהדורא תניינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6851,
+      "kind": "rename",
+      "old": {
+        "bookName": "לבושי מרדכי על יורה דעה מהדורא תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "לבושי מרדכי על יורה דעה מהדורא תניינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6852,
+      "kind": "rename",
+      "old": {
+        "bookName": "מצפה אריה תנינא חלק א",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "מצפה אריה תניינא חלק א",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6853,
+      "kind": "rename",
+      "old": {
+        "bookName": "מצפה אריה תנינא חלק ב",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "מצפה אריה תניינא חלק ב",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6854,
+      "kind": "rename",
+      "old": {
+        "bookName": "נודע ביהודה מהדורא תנינא",
+        "authorName": "רבי יחזקאל לנדא"
+      },
+      "new": {
+        "bookName": "נודע ביהודה מהדורא תניינא",
+        "authorName": "רבי יחזקאל לנדא"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6855,
+      "kind": "rename",
+      "old": {
+        "bookName": "עין הבדלח תנינא",
+        "authorName": "רבי חיים צבי מאנהיימר"
+      },
+      "new": {
+        "bookName": "עין הבדלח תניינא",
+        "authorName": "רבי חיים צבי מאנהיימר"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6856,
+      "kind": "rename",
+      "old": {
+        "bookName": "שואל ומשיב מהדורא תנינא",
+        "authorName": "רבי יוסף שאול נתנזון"
+      },
+      "new": {
+        "bookName": "שואל ומשיב מהדורא תניינא",
+        "authorName": "רבי יוסף שאול נתנזון"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6857,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות הרי\"ד על מגילה מהדורא תנינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על מגילה מהדורא תניינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6858,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות הרי\"ד על עבודה זרה מהדורא תנינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על עבודה זרה מהדורא תניינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6859,
+      "kind": "rename",
+      "old": {
+        "bookName": "תוספות הרי\"ד על עירובין מהדורא תנינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "new": {
+        "bookName": "תוספות הרי\"ד על עירובין מהדורא תניינא",
+        "authorName": "רבנו ישעיה דטראני [הרי\"ד]"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6860,
+      "kind": "rename",
+      "old": {
+        "bookName": "תקנת עזרא (מעילה תנינא)",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תקנת עזרא (מעילה תניינא)",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6861,
+      "kind": "rename",
+      "old": {
+        "bookName": "תשובה שלמה אורח חיים יורה דעה מהדורא תנינא",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תשובה שלמה אורח חיים יורה דעה מהדורא תניינא",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6862,
+      "kind": "rename",
+      "old": {
+        "bookName": "תשורת ש״י מהדורא תנינא",
+        "authorName": "רבי שלמה יהודה טבק"
+      },
+      "new": {
+        "bookName": "תשורת ש״י מהדורא תניינא",
+        "authorName": "רבי שלמה יהודה טבק"
+      },
+      "commit": null,
+      "changeSetId": "661731335cef6c960c8287d4"
+    },
+    {
+      "id": 6863,
+      "kind": "rename",
+      "old": {
+        "bookName": "אור יקר על ענין הנבואה",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "אור יקר על עניין הנבואה",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "9b7286b8e188522ab3761b06"
+    },
+    {
+      "id": 6864,
+      "kind": "rename",
+      "old": {
+        "bookName": "דרישות בעניני המלאכים",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "דרישות בענייני המלאכים",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "9b7286b8e188522ab3761b06"
+    },
+    {
+      "id": 6865,
+      "kind": "rename",
+      "old": {
+        "bookName": "ענין גוג ומגוג (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "עניין גוג ומגוג (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "9b7286b8e188522ab3761b06"
+    },
+    {
+      "id": 6866,
+      "kind": "rename",
+      "old": {
+        "bookName": "ענין חירם מלך צור (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "עניין חירם מלך צור (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "9b7286b8e188522ab3761b06"
+    },
+    {
+      "id": 6867,
+      "kind": "rename",
+      "old": {
+        "bookName": "ענין כסא שלמה (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "עניין כסא שלמה (ילקוט מדרשים)",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "9b7286b8e188522ab3761b06"
+    },
+    {
+      "id": 6868,
+      "kind": "rename",
+      "old": {
+        "bookName": "תשובות רבנו יעקב - בענין תפלה",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "תשובות רבנו יעקב - בעניין תפלה",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "9b7286b8e188522ab3761b06"
+    },
+    {
+      "id": 6869,
+      "kind": "rename",
+      "old": {
+        "bookName": "אבני מילואים",
+        "authorName": "רבי אריה לייב הכהן הלר"
+      },
+      "new": {
+        "bookName": "שו״ת אבני מילואים",
+        "authorName": "רבי אריה לייב הכהן הלר"
+      },
+      "commit": null,
+      "changeSetId": "b5e24d070caf977f38be157f"
     }
   ]
 }
