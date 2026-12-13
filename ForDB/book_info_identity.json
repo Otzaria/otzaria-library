@@ -92908,6 +92908,20 @@
       },
       "commit": null,
       "changeSetId": "9b7286b8e188522ab3761b06"
+    },
+    {
+      "id": 6869,
+      "kind": "rename",
+      "old": {
+        "bookName": "אבני מילואים",
+        "authorName": "רבי אריה לייב הכהן הלר"
+      },
+      "new": {
+        "bookName": "שו״ת אבני מילואים",
+        "authorName": "רבי אריה לייב הכהן הלר"
+      },
+      "commit": null,
+      "changeSetId": "b5e24d070caf977f38be157f"
     }
   ]
 }
