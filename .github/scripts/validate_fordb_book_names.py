@@ -102,6 +102,7 @@ BOOK_INFO = os.path.join(FORDB, "book_info.csv")
 SEFARIA_CHANGES = os.path.join(FORDB, "sefaria_metadata_changes.csv")
 BOOK_MOVES = os.path.join(FORDB, "book_moves.csv")
 COMMENTATOR_TITLES = os.path.join(FORDB, "commentator_collective_titles.csv")
+BOOK_BASE_TEXTS = os.path.join(FORDB, "book_base_texts.csv")
 INLINE_MARKER_ALT_TOC = os.path.join(FORDB, "inline_marker_alt_toc.csv")
 GEMARA_DAF_ALT_TOC = os.path.join(FORDB, "gemara_daf_alt_toc.csv")
 FORDB_METADATA = os.path.join(FORDB, "all_metadata.json")
@@ -1248,12 +1249,15 @@ def main():
         ("ForDB/book_info.csv", BOOK_INFO, "bookName"),
         ("ForDB/book_moves.csv", BOOK_MOVES, "name"),
         ("ForDB/commentator_collective_titles.csv", COMMENTATOR_TITLES, "bookName"),
+        ("ForDB/book_base_texts.csv", BOOK_BASE_TEXTS, "bookName"),
+        ("ForDB/book_base_texts.csv", BOOK_BASE_TEXTS, "baseBookName"),
         ("ForDB/inline_marker_alt_toc.csv", INLINE_MARKER_ALT_TOC, "bookName"),
         ("ForDB/gemara_daf_alt_toc.csv", GEMARA_DAF_ALT_TOC, "bookName"),
     ):
         if not os.path.exists(path):
             continue  # commentator_collective_titles.csv וקבצי ה-alt_toc אופציונליים
-        if args.fix:
+        # baseBookName אינו מיושר בשינוי שם; שורה שבסיסה התייתם מפילה ואינה נמחקת בשקט.
+        if args.fix and col != "baseBookName":
             removed.extend(
                 (file_label, name, "orphan")
                 for _line_no, name in remove_orphans(
@@ -1324,7 +1328,7 @@ def main():
     def collect_spelling(file_label, entries):
         drift = find_spelling_drift(entries, packaged_titles)
         if drift:
-            spelling[file_label] = drift
+            spelling.setdefault(file_label, []).extend(drift)
 
     collect_spelling(
         "ForDB/book_renames.csv",
@@ -1335,6 +1339,8 @@ def main():
         ("ForDB/book_info.csv", BOOK_INFO, "bookName"),
         ("ForDB/book_moves.csv", BOOK_MOVES, "name"),
         ("ForDB/commentator_collective_titles.csv", COMMENTATOR_TITLES, "bookName"),
+        ("ForDB/book_base_texts.csv", BOOK_BASE_TEXTS, "bookName"),
+        ("ForDB/book_base_texts.csv", BOOK_BASE_TEXTS, "baseBookName"),
         ("ForDB/inline_marker_alt_toc.csv", INLINE_MARKER_ALT_TOC, "bookName"),
         ("ForDB/gemara_daf_alt_toc.csv", GEMARA_DAF_ALT_TOC, "bookName"),
     ):

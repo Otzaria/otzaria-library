@@ -460,6 +460,8 @@ class JsonTarget:
 #   metadata.json            - Generator.loadMetadata (מחבר, תיאור), לפי שם הקובץ הגולמי.
 #   all_metadata_with_file_paths.json - הרשימה הקנונית של המאמת עצמו (לא מגיע ל-DB).
 #   book_banners / book_protection - טבלאות book_banner / book_protection, לפי מקור + bookName.
+#   book_base_texts             - seedAllMetadata (book_base_text). רק bookName מיושר, בלי drop_superseded (כמה בסיסים לספר);
+#                                 baseBookName נבדק במאמת, ושם בסיס שהשתנה מפיל אותו גם ב--fix.
 #   commentator_collective_titles - SeedCollectiveTitles (book.collectiveTitleHe/En), לפי book.title.
 #   gemara_daf_alt_toc          - buildGemaraDafAltToc (תוכן עניינים לפי דפי הגמרא), לפי book.title.
 #   inline_marker_alt_toc       - buildInlineMarkerAltToc (תוכן עניינים מסמנים בטקסט), לפי book.title.
@@ -467,6 +469,7 @@ class JsonTarget:
 CSV_TARGETS = (
     CsvTarget("ForDB/book_info.csv", "bookName", "db", True),
     CsvTarget("ForDB/book_moves.csv", "name", "db", True),
+    CsvTarget("ForDB/book_base_texts.csv", "bookName", "db", False, optional=True),
     CsvTarget("ForDB/commentator_collective_titles.csv", "bookName", "db", True, optional=True),
     CsvTarget("ForDB/gemara_daf_alt_toc.csv", "bookName", "db", True, optional=True),
     CsvTarget("ForDB/inline_marker_alt_toc.csv", "bookName", "db", True, optional=True),
