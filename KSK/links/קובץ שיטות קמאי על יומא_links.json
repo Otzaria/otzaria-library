@@ -40,7 +40,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 55,
+    "line_index_1": 56,
     "line_index_2": 3,
     "heRef_2": "יומא ב., א",
     "ref_2": "Yoma 2a:1",
@@ -64,7 +64,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 59,
+    "line_index_1": 60,
     "line_index_2": 5,
     "heRef_2": "יומא ב., ג",
     "ref_2": "Yoma 2a:3",
@@ -304,7 +304,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 202,
+    "line_index_1": 203,
     "line_index_2": 84,
     "heRef_2": "יומא ה., ח",
     "ref_2": "Yoma 5a:8",
@@ -448,7 +448,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 278,
+    "line_index_1": 279,
     "line_index_2": 123,
     "heRef_2": "יומא ו:, ז",
     "ref_2": "Yoma 6b:7",
@@ -616,7 +616,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 349,
+    "line_index_1": 350,
     "line_index_2": 166,
     "heRef_2": "יומא ח:, ו",
     "ref_2": "Yoma 8b:6",
@@ -624,7 +624,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 351,
+    "line_index_1": 352,
     "line_index_2": 168,
     "heRef_2": "יומא ח:, ח",
     "ref_2": "Yoma 8b:8",
@@ -712,7 +712,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 432,
+    "line_index_1": 433,
     "line_index_2": 190,
     "heRef_2": "יומא ט:, יג",
     "ref_2": "Yoma 9b:13",
@@ -720,7 +720,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 434,
+    "line_index_1": 435,
     "line_index_2": 192,
     "heRef_2": "יומא ט:, טו",
     "ref_2": "Yoma 9b:15",
@@ -728,7 +728,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 436,
+    "line_index_1": 437,
     "line_index_2": 194,
     "heRef_2": "יומא ט:, יז",
     "ref_2": "Yoma 9b:17",
@@ -904,7 +904,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 526,
+    "line_index_1": 527,
     "line_index_2": 228,
     "heRef_2": "יומא יא., ו",
     "ref_2": "Yoma 11a:6",
@@ -912,7 +912,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 530,
+    "line_index_1": 531,
     "line_index_2": 228,
     "heRef_2": "יומא יא., ו",
     "ref_2": "Yoma 11a:6",
@@ -1016,7 +1016,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 638,
+    "line_index_1": 639,
     "line_index_2": 259,
     "heRef_2": "יומא יב., ו",
     "ref_2": "Yoma 12a:6",
@@ -1040,7 +1040,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 640,
+    "line_index_1": 641,
     "line_index_2": 264,
     "heRef_2": "יומא יב., יא",
     "ref_2": "Yoma 12a:11",
@@ -1192,7 +1192,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 750,
+    "line_index_1": 751,
     "line_index_2": 305,
     "heRef_2": "יומא יד., ג",
     "ref_2": "Yoma 14a:3",
@@ -1272,7 +1272,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 768,
+    "line_index_1": 769,
     "line_index_2": 322,
     "heRef_2": "יומא יד:, ח",
     "ref_2": "Yoma 14b:8",
@@ -1304,7 +1304,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 811,
+    "line_index_1": 812,
     "line_index_2": 333,
     "heRef_2": "יומא טו., ט",
     "ref_2": "Yoma 15a:9",
@@ -1320,7 +1320,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 815,
+    "line_index_1": 816,
     "line_index_2": 337,
     "heRef_2": "יומא טו., יג",
     "ref_2": "Yoma 15a:13",
@@ -1328,18 +1328,10 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 820,
+    "line_index_1": 821,
     "line_index_2": 338,
     "heRef_2": "יומא טו., יד",
     "ref_2": "Yoma 15a:14",
-    "path_2": "יומא.txt",
-    "Conection Type": "source"
-  },
-  {
-    "line_index_1": 824,
-    "line_index_2": 339,
-    "heRef_2": "יומא טו., טו",
-    "ref_2": "Yoma 15a:15",
     "path_2": "יומא.txt",
     "Conection Type": "source"
   },
@@ -1353,6 +1345,14 @@
   },
   {
     "line_index_1": 826,
+    "line_index_2": 339,
+    "heRef_2": "יומא טו., טו",
+    "ref_2": "Yoma 15a:15",
+    "path_2": "יומא.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 827,
     "line_index_2": 339,
     "heRef_2": "יומא טו., טו",
     "ref_2": "Yoma 15a:15",
@@ -1392,7 +1392,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 860,
+    "line_index_1": 861,
     "line_index_2": 348,
     "heRef_2": "יומא טו:, ז",
     "ref_2": "Yoma 15b:7",
@@ -1400,7 +1400,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 862,
+    "line_index_1": 863,
     "line_index_2": 348,
     "heRef_2": "יומא טו:, ז",
     "ref_2": "Yoma 15b:7",
@@ -1424,7 +1424,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 885,
+    "line_index_1": 886,
     "line_index_2": 354,
     "heRef_2": "יומא טז., ה",
     "ref_2": "Yoma 16a:5",
@@ -1480,7 +1480,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 903,
+    "line_index_1": 904,
     "line_index_2": 363,
     "heRef_2": "יומא טז:, ג",
     "ref_2": "Yoma 16b:3",
@@ -1536,7 +1536,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 944,
+    "line_index_1": 945,
     "line_index_2": 379,
     "heRef_2": "יומא יח., ב",
     "ref_2": "Yoma 18a:2",
@@ -1552,7 +1552,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 946,
+    "line_index_1": 947,
     "line_index_2": 384,
     "heRef_2": "יומא יח., ז",
     "ref_2": "Yoma 18a:7",
@@ -1624,7 +1624,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 950,
+    "line_index_1": 951,
     "line_index_2": 390,
     "heRef_2": "יומא יח., יג",
     "ref_2": "Yoma 18a:13",
@@ -1640,7 +1640,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 992,
+    "line_index_1": 993,
     "line_index_2": 396,
     "heRef_2": "יומא יח:, א",
     "ref_2": "Yoma 18b:1",
@@ -1656,7 +1656,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 996,
+    "line_index_1": 997,
     "line_index_2": 400,
     "heRef_2": "יומא יח:, ה",
     "ref_2": "Yoma 18b:5",
@@ -1720,7 +1720,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1044,
+    "line_index_1": 1045,
     "line_index_2": 408,
     "heRef_2": "יומא יט., ה",
     "ref_2": "Yoma 19a:5",
@@ -1776,7 +1776,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1082,
+    "line_index_1": 1083,
     "line_index_2": 426,
     "heRef_2": "יומא יט:, ט",
     "ref_2": "Yoma 19b:9",
@@ -1784,7 +1784,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1084,
+    "line_index_1": 1085,
     "line_index_2": 426,
     "heRef_2": "יומא יט:, ט",
     "ref_2": "Yoma 19b:9",
@@ -1800,7 +1800,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1087,
+    "line_index_1": 1088,
     "line_index_2": 428,
     "heRef_2": "יומא יט:, יא",
     "ref_2": "Yoma 19b:11",
@@ -1808,7 +1808,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1089,
+    "line_index_1": 1090,
     "line_index_2": 428,
     "heRef_2": "יומא יט:, יא",
     "ref_2": "Yoma 19b:11",
@@ -1848,7 +1848,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1134,
+    "line_index_1": 1135,
     "line_index_2": 436,
     "heRef_2": "יומא כ., ב",
     "ref_2": "Yoma 20a:2",
@@ -1904,7 +1904,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1173,
+    "line_index_1": 1174,
     "line_index_2": 445,
     "heRef_2": "יומא כ:, ה",
     "ref_2": "Yoma 20b:5",
@@ -1912,7 +1912,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1177,
+    "line_index_1": 1178,
     "line_index_2": 447,
     "heRef_2": "יומא כ:, ז",
     "ref_2": "Yoma 20b:7",
@@ -1920,7 +1920,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1179,
+    "line_index_1": 1180,
     "line_index_2": 450,
     "heRef_2": "יומא כ:, י",
     "ref_2": "Yoma 20b:10",
@@ -1936,7 +1936,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1184,
+    "line_index_1": 1185,
     "line_index_2": 456,
     "heRef_2": "יומא כא., ד",
     "ref_2": "Yoma 21a:4",
@@ -2032,7 +2032,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1261,
+    "line_index_1": 1262,
     "line_index_2": 481,
     "heRef_2": "יומא כב., ג",
     "ref_2": "Yoma 22a:3",
@@ -2136,7 +2136,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1299,
+    "line_index_1": 1300,
     "line_index_2": 495,
     "heRef_2": "יומא כב:, ג",
     "ref_2": "Yoma 22b:3",
@@ -2144,7 +2144,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1301,
+    "line_index_1": 1302,
     "line_index_2": 502,
     "heRef_2": "יומא כב:, י",
     "ref_2": "Yoma 22b:10",
@@ -2168,7 +2168,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1305,
+    "line_index_1": 1306,
     "line_index_2": 510,
     "heRef_2": "יומא כב:, יח",
     "ref_2": "Yoma 22b:18",
@@ -2176,7 +2176,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1307,
+    "line_index_1": 1308,
     "line_index_2": 510,
     "heRef_2": "יומא כב:, יח",
     "ref_2": "Yoma 22b:18",
@@ -2216,7 +2216,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1393,
+    "line_index_1": 1394,
     "line_index_2": 523,
     "heRef_2": "יומא כג., ט",
     "ref_2": "Yoma 23a:9",
@@ -2224,7 +2224,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1389,
+    "line_index_1": 1390,
     "line_index_2": 524,
     "heRef_2": "יומא כג., י",
     "ref_2": "Yoma 23a:10",
@@ -2256,7 +2256,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1395,
+    "line_index_1": 1396,
     "line_index_2": 527,
     "heRef_2": "יומא כג., יג",
     "ref_2": "Yoma 23a:13",
@@ -2264,7 +2264,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1397,
+    "line_index_1": 1398,
     "line_index_2": 527,
     "heRef_2": "יומא כג., יג",
     "ref_2": "Yoma 23a:13",
@@ -2336,7 +2336,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1472,
+    "line_index_1": 1473,
     "line_index_2": 581,
     "heRef_2": "יומא כה., ד",
     "ref_2": "Yoma 25a:4",
@@ -2344,7 +2344,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1474,
+    "line_index_1": 1475,
     "line_index_2": 581,
     "heRef_2": "יומא כה., ד",
     "ref_2": "Yoma 25a:4",
@@ -2408,7 +2408,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1483,
+    "line_index_1": 1484,
     "line_index_2": 587,
     "heRef_2": "יומא כה., י",
     "ref_2": "Yoma 25a:10",
@@ -2480,7 +2480,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1528,
+    "line_index_1": 1529,
     "line_index_2": 609,
     "heRef_2": "יומא כו., ב",
     "ref_2": "Yoma 26a:2",
@@ -2704,7 +2704,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1688,
+    "line_index_1": 1689,
     "line_index_2": 676,
     "heRef_2": "יומא כח., י",
     "ref_2": "Yoma 28a:10",
@@ -2728,7 +2728,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1690,
+    "line_index_1": 1691,
     "line_index_2": 677,
     "heRef_2": "יומא כח., יא",
     "ref_2": "Yoma 28a:11",
@@ -2744,7 +2744,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1706,
+    "line_index_1": 1707,
     "line_index_2": 681,
     "heRef_2": "יומא כח:, ג",
     "ref_2": "Yoma 28b:3",
@@ -2776,7 +2776,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1708,
+    "line_index_1": 1709,
     "line_index_2": 684,
     "heRef_2": "יומא כח:, ו",
     "ref_2": "Yoma 28b:6",
@@ -2784,7 +2784,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1710,
+    "line_index_1": 1711,
     "line_index_2": 684,
     "heRef_2": "יומא כח:, ו",
     "ref_2": "Yoma 28b:6",
@@ -2808,7 +2808,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1712,
+    "line_index_1": 1713,
     "line_index_2": 692,
     "heRef_2": "יומא כח:, יד",
     "ref_2": "Yoma 28b:14",
@@ -2816,7 +2816,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1716,
+    "line_index_1": 1717,
     "line_index_2": 694,
     "heRef_2": "יומא כח:, טז",
     "ref_2": "Yoma 28b:16",
@@ -2824,7 +2824,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1718,
+    "line_index_1": 1719,
     "line_index_2": 694,
     "heRef_2": "יומא כח:, טז",
     "ref_2": "Yoma 28b:16",
@@ -2856,7 +2856,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1762,
+    "line_index_1": 1763,
     "line_index_2": 696,
     "heRef_2": "יומא כט., א",
     "ref_2": "Yoma 29a:1",
@@ -2864,7 +2864,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1764,
+    "line_index_1": 1765,
     "line_index_2": 697,
     "heRef_2": "יומא כט., ב",
     "ref_2": "Yoma 29a:2",
@@ -2872,7 +2872,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1766,
+    "line_index_1": 1767,
     "line_index_2": 697,
     "heRef_2": "יומא כט., ב",
     "ref_2": "Yoma 29a:2",
@@ -2888,7 +2888,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1768,
+    "line_index_1": 1769,
     "line_index_2": 698,
     "heRef_2": "יומא כט., ג",
     "ref_2": "Yoma 29a:3",
@@ -2936,7 +2936,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1794,
+    "line_index_1": 1795,
     "line_index_2": 711,
     "heRef_2": "יומא כט:, ו",
     "ref_2": "Yoma 29b:6",
@@ -2976,7 +2976,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1888,
+    "line_index_1": 1889,
     "line_index_2": 717,
     "heRef_2": "יומא ל., ד",
     "ref_2": "Yoma 30a:4",
@@ -3040,7 +3040,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1921,
+    "line_index_1": 1922,
     "line_index_2": 729,
     "heRef_2": "יומא ל:, ו",
     "ref_2": "Yoma 30b:6",
@@ -3096,7 +3096,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1960,
+    "line_index_1": 1961,
     "line_index_2": 744,
     "heRef_2": "יומא לא:, א",
     "ref_2": "Yoma 31b:1",
@@ -3104,7 +3104,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1962,
+    "line_index_1": 1963,
     "line_index_2": 746,
     "heRef_2": "יומא לא:, ג",
     "ref_2": "Yoma 31b:3",
@@ -3112,7 +3112,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1964,
+    "line_index_1": 1965,
     "line_index_2": 746,
     "heRef_2": "יומא לא:, ג",
     "ref_2": "Yoma 31b:3",
@@ -3136,7 +3136,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1966,
+    "line_index_1": 1967,
     "line_index_2": 748,
     "heRef_2": "יומא לא:, ה",
     "ref_2": "Yoma 31b:5",
@@ -3144,7 +3144,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 1968,
+    "line_index_1": 1969,
     "line_index_2": 748,
     "heRef_2": "יומא לא:, ה",
     "ref_2": "Yoma 31b:5",
@@ -3232,7 +3232,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2045,
+    "line_index_1": 2046,
     "line_index_2": 782,
     "heRef_2": "יומא לג., ב",
     "ref_2": "Yoma 33a:2",
@@ -3376,7 +3376,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2155,
+    "line_index_1": 2156,
     "line_index_2": 824,
     "heRef_2": "יומא לד:, ד",
     "ref_2": "Yoma 34b:4",
@@ -3432,7 +3432,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2157,
+    "line_index_1": 2158,
     "line_index_2": 828,
     "heRef_2": "יומא לד:, ח",
     "ref_2": "Yoma 34b:8",
@@ -3440,7 +3440,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2159,
+    "line_index_1": 2160,
     "line_index_2": 828,
     "heRef_2": "יומא לד:, ח",
     "ref_2": "Yoma 34b:8",
@@ -3472,7 +3472,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2205,
+    "line_index_1": 2206,
     "line_index_2": 839,
     "heRef_2": "יומא לה:, ה",
     "ref_2": "Yoma 35b:5",
@@ -3480,7 +3480,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2207,
+    "line_index_1": 2208,
     "line_index_2": 841,
     "heRef_2": "יומא לה:, ז",
     "ref_2": "Yoma 35b:7",
@@ -3552,7 +3552,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2271,
+    "line_index_1": 2272,
     "line_index_2": 852,
     "heRef_2": "יומא לו., ב",
     "ref_2": "Yoma 36a:2",
@@ -3696,7 +3696,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2412,
+    "line_index_1": 2413,
     "line_index_2": 878,
     "heRef_2": "יומא לז., ד",
     "ref_2": "Yoma 37a:4",
@@ -3704,7 +3704,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2416,
+    "line_index_1": 2417,
     "line_index_2": 878,
     "heRef_2": "יומא לז., ד",
     "ref_2": "Yoma 37a:4",
@@ -3712,7 +3712,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2420,
+    "line_index_1": 2421,
     "line_index_2": 879,
     "heRef_2": "יומא לז., ה",
     "ref_2": "Yoma 37a:5",
@@ -3728,7 +3728,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2424,
+    "line_index_1": 2425,
     "line_index_2": 880,
     "heRef_2": "יומא לז., ו",
     "ref_2": "Yoma 37a:6",
@@ -3752,7 +3752,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2426,
+    "line_index_1": 2427,
     "line_index_2": 885,
     "heRef_2": "יומא לז., יא",
     "ref_2": "Yoma 37a:11",
@@ -3768,7 +3768,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2422,
+    "line_index_1": 2423,
     "line_index_2": 891,
     "heRef_2": "יומא לז., יז",
     "ref_2": "Yoma 37a:17",
@@ -3776,7 +3776,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2452,
+    "line_index_1": 2453,
     "line_index_2": 893,
     "heRef_2": "יומא לז:, א",
     "ref_2": "Yoma 37b:1",
@@ -3784,7 +3784,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2456,
+    "line_index_1": 2457,
     "line_index_2": 894,
     "heRef_2": "יומא לז:, ב",
     "ref_2": "Yoma 37b:2",
@@ -3808,7 +3808,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2480,
+    "line_index_1": 2481,
     "line_index_2": 901,
     "heRef_2": "יומא לח., ב",
     "ref_2": "Yoma 38a:2",
@@ -3832,7 +3832,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2482,
+    "line_index_1": 2483,
     "line_index_2": 905,
     "heRef_2": "יומא לח., ו",
     "ref_2": "Yoma 38a:6",
@@ -3848,7 +3848,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2484,
+    "line_index_1": 2485,
     "line_index_2": 909,
     "heRef_2": "יומא לח., י",
     "ref_2": "Yoma 38a:10",
@@ -3864,7 +3864,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2488,
+    "line_index_1": 2489,
     "line_index_2": 913,
     "heRef_2": "יומא לח., יד",
     "ref_2": "Yoma 38a:14",
@@ -3880,7 +3880,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2509,
+    "line_index_1": 2510,
     "line_index_2": 918,
     "heRef_2": "יומא לח:, ב",
     "ref_2": "Yoma 38b:2",
@@ -3888,7 +3888,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2511,
+    "line_index_1": 2512,
     "line_index_2": 918,
     "heRef_2": "יומא לח:, ב",
     "ref_2": "Yoma 38b:2",
@@ -4000,7 +4000,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2588,
+    "line_index_1": 2589,
     "line_index_2": 958,
     "heRef_2": "יומא לט:, ז",
     "ref_2": "Yoma 39b:7",
@@ -4048,7 +4048,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2622,
+    "line_index_1": 2623,
     "line_index_2": 992,
     "heRef_2": "יומא מ:, ד",
     "ref_2": "Yoma 40b:4",
@@ -4064,7 +4064,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2632,
+    "line_index_1": 2633,
     "line_index_2": 1003,
     "heRef_2": "יומא מא., ב",
     "ref_2": "Yoma 41a:2",
@@ -4088,7 +4088,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2640,
+    "line_index_1": 2641,
     "line_index_2": 1020,
     "heRef_2": "יומא מא:, ג",
     "ref_2": "Yoma 41b:3",
@@ -4128,7 +4128,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2644,
+    "line_index_1": 2645,
     "line_index_2": 1034,
     "heRef_2": "יומא מא:, יז",
     "ref_2": "Yoma 41b:17",
@@ -4176,7 +4176,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2684,
+    "line_index_1": 2685,
     "line_index_2": 1064,
     "heRef_2": "יומא מב:, ט",
     "ref_2": "Yoma 42b:9",
@@ -4216,7 +4216,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2700,
+    "line_index_1": 2701,
     "line_index_2": 1074,
     "heRef_2": "יומא מג., ה",
     "ref_2": "Yoma 43a:5",
@@ -4240,7 +4240,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2712,
+    "line_index_1": 2713,
     "line_index_2": 1088,
     "heRef_2": "יומא מג:, ד",
     "ref_2": "Yoma 43b:4",
@@ -4256,7 +4256,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2716,
+    "line_index_1": 2717,
     "line_index_2": 1093,
     "heRef_2": "יומא מג:, ט",
     "ref_2": "Yoma 43b:9",
@@ -4336,7 +4336,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2761,
+    "line_index_1": 2762,
     "line_index_2": 1119,
     "heRef_2": "יומא מד:, ד",
     "ref_2": "Yoma 44b:4",
@@ -4360,7 +4360,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2763,
+    "line_index_1": 2764,
     "line_index_2": 1131,
     "heRef_2": "יומא מד:, טז",
     "ref_2": "Yoma 44b:16",
@@ -4392,7 +4392,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2801,
+    "line_index_1": 2802,
     "line_index_2": 1151,
     "heRef_2": "יומא מה:, ב",
     "ref_2": "Yoma 45b:2",
@@ -4480,7 +4480,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2852,
+    "line_index_1": 2853,
     "line_index_2": 1195,
     "heRef_2": "יומא מז., ז",
     "ref_2": "Yoma 47a:7",
@@ -4496,7 +4496,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2854,
+    "line_index_1": 2855,
     "line_index_2": 1197,
     "heRef_2": "יומא מז., ט",
     "ref_2": "Yoma 47a:9",
@@ -4504,7 +4504,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2856,
+    "line_index_1": 2857,
     "line_index_2": 1197,
     "heRef_2": "יומא מז., ט",
     "ref_2": "Yoma 47a:9",
@@ -4512,7 +4512,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2858,
+    "line_index_1": 2859,
     "line_index_2": 1199,
     "heRef_2": "יומא מז., יא",
     "ref_2": "Yoma 47a:11",
@@ -4544,7 +4544,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2860,
+    "line_index_1": 2861,
     "line_index_2": 1207,
     "heRef_2": "יומא מז., יט",
     "ref_2": "Yoma 47a:19",
@@ -4576,7 +4576,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2892,
+    "line_index_1": 2893,
     "line_index_2": 1225,
     "heRef_2": "יומא מח., ג",
     "ref_2": "Yoma 48a:3",
@@ -4616,7 +4616,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2907,
+    "line_index_1": 2908,
     "line_index_2": 1244,
     "heRef_2": "יומא מט., ד",
     "ref_2": "Yoma 49a:4",
@@ -4696,7 +4696,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2948,
+    "line_index_1": 2949,
     "line_index_2": 1295,
     "heRef_2": "יומא נ:, ז",
     "ref_2": "Yoma 50b:7",
@@ -4712,7 +4712,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2958,
+    "line_index_1": 2959,
     "line_index_2": 1309,
     "heRef_2": "יומא נא., ה",
     "ref_2": "Yoma 51a:5",
@@ -4776,7 +4776,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2995,
+    "line_index_1": 2996,
     "line_index_2": 1324,
     "heRef_2": "יומא נב., א",
     "ref_2": "Yoma 52a:1",
@@ -4792,7 +4792,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 2997,
+    "line_index_1": 2998,
     "line_index_2": 1329,
     "heRef_2": "יומא נב., ו",
     "ref_2": "Yoma 52a:6",
@@ -4808,7 +4808,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3013,
+    "line_index_1": 3014,
     "line_index_2": 1342,
     "heRef_2": "יומא נב:, ח",
     "ref_2": "Yoma 52b:8",
@@ -4968,7 +4968,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3163,
+    "line_index_1": 3164,
     "line_index_2": 1385,
     "heRef_2": "יומא נג:, ו",
     "ref_2": "Yoma 53b:6",
@@ -5000,7 +5000,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3165,
+    "line_index_1": 3166,
     "line_index_2": 1389,
     "heRef_2": "יומא נג:, י",
     "ref_2": "Yoma 53b:10",
@@ -5024,7 +5024,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3169,
+    "line_index_1": 3170,
     "line_index_2": 1390,
     "heRef_2": "יומא נג:, יא",
     "ref_2": "Yoma 53b:11",
@@ -5032,7 +5032,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3171,
+    "line_index_1": 3172,
     "line_index_2": 1390,
     "heRef_2": "יומא נג:, יא",
     "ref_2": "Yoma 53b:11",
@@ -5072,7 +5072,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3173,
+    "line_index_1": 3174,
     "line_index_2": 1392,
     "heRef_2": "יומא נג:, יג",
     "ref_2": "Yoma 53b:13",
@@ -5096,7 +5096,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3217,
+    "line_index_1": 3218,
     "line_index_2": 1414,
     "heRef_2": "יומא נד., יז",
     "ref_2": "Yoma 54a:17",
@@ -5104,7 +5104,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3219,
+    "line_index_1": 3220,
     "line_index_2": 1415,
     "heRef_2": "יומא נד., יח",
     "ref_2": "Yoma 54a:18",
@@ -5128,7 +5128,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3248,
+    "line_index_1": 3249,
     "line_index_2": 1425,
     "heRef_2": "יומא נה., א",
     "ref_2": "Yoma 55a:1",
@@ -5152,7 +5152,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3258,
+    "line_index_1": 3259,
     "line_index_2": 1446,
     "heRef_2": "יומא נה:, ב",
     "ref_2": "Yoma 55b:2",
@@ -5160,7 +5160,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3262,
+    "line_index_1": 3263,
     "line_index_2": 1446,
     "heRef_2": "יומא נה:, ב",
     "ref_2": "Yoma 55b:2",
@@ -5224,7 +5224,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3311,
+    "line_index_1": 3312,
     "line_index_2": 1512,
     "heRef_2": "יומא נח., י",
     "ref_2": "Yoma 58a:10",
@@ -5264,7 +5264,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3343,
+    "line_index_1": 3344,
     "line_index_2": 1538,
     "heRef_2": "יומא נט., ח",
     "ref_2": "Yoma 59a:8",
@@ -5272,7 +5272,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3345,
+    "line_index_1": 3346,
     "line_index_2": 1539,
     "heRef_2": "יומא נט., ט",
     "ref_2": "Yoma 59a:9",
@@ -5344,7 +5344,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3408,
+    "line_index_1": 3409,
     "line_index_2": 1573,
     "heRef_2": "יומא ס:, ה",
     "ref_2": "Yoma 60b:5",
@@ -5384,7 +5384,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3427,
+    "line_index_1": 3428,
     "line_index_2": 1606,
     "heRef_2": "יומא סא:, י",
     "ref_2": "Yoma 61b:10",
@@ -5448,7 +5448,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3459,
+    "line_index_1": 3460,
     "line_index_2": 1633,
     "heRef_2": "יומא סב:, יד",
     "ref_2": "Yoma 62b:14",
@@ -5648,7 +5648,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3587,
+    "line_index_1": 3588,
     "line_index_2": 1748,
     "heRef_2": "יומא סו:, ט",
     "ref_2": "Yoma 66b:9",
@@ -5664,7 +5664,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3592,
+    "line_index_1": 3593,
     "line_index_2": 1752,
     "heRef_2": "יומא סו:, יג",
     "ref_2": "Yoma 66b:13",
@@ -5688,7 +5688,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3596,
+    "line_index_1": 3597,
     "line_index_2": 1759,
     "heRef_2": "יומא סו:, כ",
     "ref_2": "Yoma 66b:20",
@@ -5696,7 +5696,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3598,
+    "line_index_1": 3599,
     "line_index_2": 1759,
     "heRef_2": "יומא סו:, כ",
     "ref_2": "Yoma 66b:20",
@@ -5744,7 +5744,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3628,
+    "line_index_1": 3629,
     "line_index_2": 1768,
     "heRef_2": "יומא סז., ח",
     "ref_2": "Yoma 67a:8",
@@ -5832,7 +5832,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3657,
+    "line_index_1": 3658,
     "line_index_2": 1786,
     "heRef_2": "יומא סז:, יג",
     "ref_2": "Yoma 67b:13",
@@ -5856,7 +5856,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3659,
+    "line_index_1": 3660,
     "line_index_2": 1787,
     "heRef_2": "יומא סז:, יד",
     "ref_2": "Yoma 67b:14",
@@ -5920,7 +5920,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3714,
+    "line_index_1": 3715,
     "line_index_2": 1808,
     "heRef_2": "יומא סח:, ז",
     "ref_2": "Yoma 68b:7",
@@ -5976,7 +5976,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3737,
+    "line_index_1": 3738,
     "line_index_2": 1813,
     "heRef_2": "יומא סח:, יב",
     "ref_2": "Yoma 68b:12",
@@ -6000,7 +6000,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3739,
+    "line_index_1": 3740,
     "line_index_2": 1815,
     "heRef_2": "יומא סח:, יד",
     "ref_2": "Yoma 68b:14",
@@ -6008,7 +6008,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3741,
+    "line_index_1": 3742,
     "line_index_2": 1815,
     "heRef_2": "יומא סח:, יד",
     "ref_2": "Yoma 68b:14",
@@ -6064,7 +6064,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3790,
+    "line_index_1": 3791,
     "line_index_2": 1829,
     "heRef_2": "יומא סט., ז",
     "ref_2": "Yoma 69a:7",
@@ -6080,7 +6080,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3794,
+    "line_index_1": 3795,
     "line_index_2": 1836,
     "heRef_2": "יומא סט., יד",
     "ref_2": "Yoma 69a:14",
@@ -6104,7 +6104,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3816,
+    "line_index_1": 3817,
     "line_index_2": 1848,
     "heRef_2": "יומא סט:, ט",
     "ref_2": "Yoma 69b:9",
@@ -6112,7 +6112,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 3824,
+    "line_index_1": 3825,
     "line_index_2": 1851,
     "heRef_2": "יומא סט:, יב",
     "ref_2": "Yoma 69b:12",
@@ -6384,14 +6384,6 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4023,
-    "line_index_2": 1946,
-    "heRef_2": "יומא עב., יב",
-    "ref_2": "Yoma 72a:12",
-    "path_2": "יומא.txt",
-    "Conection Type": "source"
-  },
-  {
     "line_index_1": 4024,
     "line_index_2": 1946,
     "heRef_2": "יומא עב., יב",
@@ -6400,7 +6392,15 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4026,
+    "line_index_1": 4025,
+    "line_index_2": 1946,
+    "heRef_2": "יומא עב., יב",
+    "ref_2": "Yoma 72a:12",
+    "path_2": "יומא.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 4027,
     "line_index_2": 1946,
     "heRef_2": "יומא עב., יב",
     "ref_2": "Yoma 72a:12",
@@ -6424,7 +6424,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4037,
+    "line_index_1": 4038,
     "line_index_2": 1954,
     "heRef_2": "יומא עב:, ו",
     "ref_2": "Yoma 72b:6",
@@ -6448,7 +6448,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4039,
+    "line_index_1": 4040,
     "line_index_2": 1968,
     "heRef_2": "יומא עב:, כ",
     "ref_2": "Yoma 72b:20",
@@ -6680,7 +6680,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4287,
+    "line_index_1": 4288,
     "line_index_2": 2004,
     "heRef_2": "יומא עג:, יד",
     "ref_2": "Yoma 73b:14",
@@ -6688,7 +6688,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4289,
+    "line_index_1": 4290,
     "line_index_2": 2004,
     "heRef_2": "יומא עג:, יד",
     "ref_2": "Yoma 73b:14",
@@ -6792,7 +6792,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4411,
+    "line_index_1": 4412,
     "line_index_2": 2040,
     "heRef_2": "יומא עה., ב",
     "ref_2": "Yoma 75a:2",
@@ -6800,7 +6800,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4413,
+    "line_index_1": 4414,
     "line_index_2": 2049,
     "heRef_2": "יומא עה., יא",
     "ref_2": "Yoma 75a:11",
@@ -6808,7 +6808,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4415,
+    "line_index_1": 4416,
     "line_index_2": 2056,
     "heRef_2": "יומא עה., יח",
     "ref_2": "Yoma 75a:18",
@@ -6816,7 +6816,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4417,
+    "line_index_1": 4418,
     "line_index_2": 2056,
     "heRef_2": "יומא עה., יח",
     "ref_2": "Yoma 75a:18",
@@ -6832,7 +6832,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4427,
+    "line_index_1": 4428,
     "line_index_2": 2069,
     "heRef_2": "יומא עה:, ט",
     "ref_2": "Yoma 75b:9",
@@ -6848,7 +6848,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4437,
+    "line_index_1": 4438,
     "line_index_2": 2083,
     "heRef_2": "יומא עו., ה",
     "ref_2": "Yoma 76a:5",
@@ -6872,7 +6872,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4441,
+    "line_index_1": 4442,
     "line_index_2": 2093,
     "heRef_2": "יומא עו., טו",
     "ref_2": "Yoma 76a:15",
@@ -6904,7 +6904,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4491,
+    "line_index_1": 4492,
     "line_index_2": 2111,
     "heRef_2": "יומא עז., ד",
     "ref_2": "Yoma 77a:4",
@@ -7216,7 +7216,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4626,
+    "line_index_1": 4627,
     "line_index_2": 2133,
     "heRef_2": "יומא עז:, יא",
     "ref_2": "Yoma 77b:11",
@@ -7224,7 +7224,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4628,
+    "line_index_1": 4629,
     "line_index_2": 2133,
     "heRef_2": "יומא עז:, יא",
     "ref_2": "Yoma 77b:11",
@@ -7232,7 +7232,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4630,
+    "line_index_1": 4631,
     "line_index_2": 2133,
     "heRef_2": "יומא עז:, יא",
     "ref_2": "Yoma 77b:11",
@@ -7240,7 +7240,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4632,
+    "line_index_1": 4633,
     "line_index_2": 2137,
     "heRef_2": "יומא עז:, טו",
     "ref_2": "Yoma 77b:15",
@@ -7248,7 +7248,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4634,
+    "line_index_1": 4635,
     "line_index_2": 2139,
     "heRef_2": "יומא עז:, יז",
     "ref_2": "Yoma 77b:17",
@@ -7304,7 +7304,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4730,
+    "line_index_1": 4731,
     "line_index_2": 2147,
     "heRef_2": "יומא עח., ז",
     "ref_2": "Yoma 78a:7",
@@ -7432,7 +7432,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4844,
+    "line_index_1": 4845,
     "line_index_2": 2156,
     "heRef_2": "יומא עח:, א",
     "ref_2": "Yoma 78b:1",
@@ -7440,7 +7440,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4846,
+    "line_index_1": 4847,
     "line_index_2": 2156,
     "heRef_2": "יומא עח:, א",
     "ref_2": "Yoma 78b:1",
@@ -7448,7 +7448,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4848,
+    "line_index_1": 4849,
     "line_index_2": 2156,
     "heRef_2": "יומא עח:, א",
     "ref_2": "Yoma 78b:1",
@@ -7456,7 +7456,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4850,
+    "line_index_1": 4851,
     "line_index_2": 2156,
     "heRef_2": "יומא עח:, א",
     "ref_2": "Yoma 78b:1",
@@ -7600,7 +7600,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 4852,
+    "line_index_1": 4853,
     "line_index_2": 2162,
     "heRef_2": "יומא עח:, ז",
     "ref_2": "Yoma 78b:7",
@@ -7672,7 +7672,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5015,
+    "line_index_1": 5016,
     "line_index_2": 2173,
     "heRef_2": "יומא עט:, א",
     "ref_2": "Yoma 79b:1",
@@ -7680,7 +7680,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5017,
+    "line_index_1": 5018,
     "line_index_2": 2176,
     "heRef_2": "יומא עט:, ד",
     "ref_2": "Yoma 79b:4",
@@ -7688,7 +7688,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5019,
+    "line_index_1": 5020,
     "line_index_2": 2176,
     "heRef_2": "יומא עט:, ד",
     "ref_2": "Yoma 79b:4",
@@ -7792,7 +7792,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5131,
+    "line_index_1": 5132,
     "line_index_2": 2205,
     "heRef_2": "יומא פ:, ד",
     "ref_2": "Yoma 80b:4",
@@ -7800,7 +7800,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5133,
+    "line_index_1": 5134,
     "line_index_2": 2207,
     "heRef_2": "יומא פ:, ו",
     "ref_2": "Yoma 80b:6",
@@ -7808,7 +7808,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5136,
+    "line_index_1": 5137,
     "line_index_2": 2207,
     "heRef_2": "יומא פ:, ו",
     "ref_2": "Yoma 80b:6",
@@ -8048,7 +8048,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5393,
+    "line_index_1": 5394,
     "line_index_2": 2243,
     "heRef_2": "יומא פא:, ח",
     "ref_2": "Yoma 81b:8",
@@ -8056,7 +8056,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5395,
+    "line_index_1": 5396,
     "line_index_2": 2243,
     "heRef_2": "יומא פא:, ח",
     "ref_2": "Yoma 81b:8",
@@ -8072,7 +8072,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5397,
+    "line_index_1": 5398,
     "line_index_2": 2246,
     "heRef_2": "יומא פא:, יא",
     "ref_2": "Yoma 81b:11",
@@ -8648,7 +8648,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5833,
+    "line_index_1": 5834,
     "line_index_2": 2305,
     "heRef_2": "יומא פד., ב",
     "ref_2": "Yoma 84a:2",
@@ -8656,7 +8656,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5835,
+    "line_index_1": 5836,
     "line_index_2": 2306,
     "heRef_2": "יומא פד., ג",
     "ref_2": "Yoma 84a:3",
@@ -8664,7 +8664,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5837,
+    "line_index_1": 5838,
     "line_index_2": 2306,
     "heRef_2": "יומא פד., ג",
     "ref_2": "Yoma 84a:3",
@@ -8672,7 +8672,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5839,
+    "line_index_1": 5840,
     "line_index_2": 2306,
     "heRef_2": "יומא פד., ג",
     "ref_2": "Yoma 84a:3",
@@ -8688,7 +8688,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5845,
+    "line_index_1": 5846,
     "line_index_2": 2313,
     "heRef_2": "יומא פד., י",
     "ref_2": "Yoma 84a:10",
@@ -8936,7 +8936,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5960,
+    "line_index_1": 5961,
     "line_index_2": 2322,
     "heRef_2": "יומא פד:, ז",
     "ref_2": "Yoma 84b:7",
@@ -8952,7 +8952,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 5962,
+    "line_index_1": 5963,
     "line_index_2": 2325,
     "heRef_2": "יומא פד:, י",
     "ref_2": "Yoma 84b:10",
@@ -9072,7 +9072,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 6048,
+    "line_index_1": 6049,
     "line_index_2": 2354,
     "heRef_2": "יומא פה:, ו",
     "ref_2": "Yoma 85b:6",
@@ -9176,7 +9176,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 6050,
+    "line_index_1": 6051,
     "line_index_2": 2361,
     "heRef_2": "יומא פה:, יג",
     "ref_2": "Yoma 85b:13",
@@ -9184,7 +9184,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 6052,
+    "line_index_1": 6053,
     "line_index_2": 2361,
     "heRef_2": "יומא פה:, יג",
     "ref_2": "Yoma 85b:13",
@@ -9464,7 +9464,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 6444,
+    "line_index_1": 6445,
     "line_index_2": 2398,
     "heRef_2": "יומא פו:, יח",
     "ref_2": "Yoma 86b:18",
@@ -9480,7 +9480,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 6455,
+    "line_index_1": 6456,
     "line_index_2": 2401,
     "heRef_2": "יומא פז., א",
     "ref_2": "Yoma 87a:1",
@@ -9488,7 +9488,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 6457,
+    "line_index_1": 6458,
     "line_index_2": 2401,
     "heRef_2": "יומא פז., א",
     "ref_2": "Yoma 87a:1",
@@ -9744,7 +9744,7 @@
     "Conection Type": "source"
   },
   {
-    "line_index_1": 6851,
+    "line_index_1": 6852,
     "line_index_2": 2425,
     "heRef_2": "יומא פז:, ז",
     "ref_2": "Yoma 87b:7",
