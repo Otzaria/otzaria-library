@@ -344,6 +344,85 @@ class CategoryDescriptionPathsTest(unittest.TestCase):
         self.assertEqual(validator.check_category_description_paths("/nonexistent/a.csv", "/nonexistent/b.csv"), [])
 
 
+class CategoryPathTablesTest(unittest.TestCase):
+    """Optional tables keyed by a final shelf path (book_order, category_order), checked like
+    BookCategoryOrder.kt: normalized path, valid value, after category renames and moves."""
+
+    def check(self, label, lines, renames=(), moves=()):
+        _label, _path, header, key_cols, value_col, valid = next(
+            t for t in validator.CATEGORY_PATH_TABLES if t[0] == label)
+        with tempfile.TemporaryDirectory() as tmp:
+            renames_path = os.path.join(tmp, "category_renames.csv")
+            with open(renames_path, "w", encoding="utf-8", newline="") as handle:
+                csv.writer(handle).writerows(renames)
+            moves_path = os.path.join(tmp, "category_moves.csv")
+            with open(moves_path, "w", encoding="utf-8", newline="") as handle:
+                csv.writer(handle).writerows([["Source path", "Destination parent path"], *moves])
+            path = os.path.join(tmp, "table.csv")
+            with open(path, "w", encoding="utf-8", newline="") as handle:
+                handle.write("\n".join(lines) + "\n")
+            return validator.check_category_path_table(
+                renames_path, path, header, key_cols, value_col, valid, moves_path)
+
+    def test_the_committed_tables_pass(self):
+        for label, path, header, key_cols, value_col, valid in validator.CATEGORY_PATH_TABLES:
+            with self.subTest(label=label):
+                self.assertEqual(validator.check_category_path_table(
+                    validator.CATEGORY_RENAMES, path, header, key_cols, value_col, valid), [])
+
+    def test_the_tables_are_shipped_and_book_names_follow_renames(self):
+        import fordb_archive
+        targets = {t.path: t for t in validator.book_renames_follow.CSV_TARGETS}
+        for label, *_rest in validator.CATEGORY_PATH_TABLES:
+            self.assertIn(label, fordb_archive.SHIPPED)
+        order = targets["ForDB/book_order.csv"]
+        self.assertEqual((order.column, order.drop_superseded, order.category_column),
+                         ("name", False, "Category path"))
+
+    def test_book_order_rows(self):
+        head = "name,Category path,orderIndex"
+        ok = [head, "בראשית רבה,מדרש/אגדה/מדרש רבה,1", "בראשית רבה,מדרש/אגדה/אחר,0"]
+        self.assertEqual(self.check("ForDB/book_order.csv", ok), [])
+        for lines in (
+            ["name,Category path,order", "בראשית רבה,מדרש/אגדה/מדרש רבה,1"],
+            [head, "בראשית רבה,מדרש/אגדה/מדרש רבה,ראשון"],
+            [head, "בראשית רבה,מדרש/אגדה/מדרש רבה,-1"],
+            [head, f"בראשית רבה,מדרש/אגדה/מדרש רבה,{2**31}"],
+            [head, " ,מדרש/אגדה/מדרש רבה,1"],
+            [head, "בראשית רבה,מדרש//מדרש רבה,1"],
+            [head, "בראשית רבה,מדרש/אגדה/מדרש רבה"],
+            ok + [" בראשית רבה , מדרש / אגדה/מדרש רבה ,2"],
+        ):
+            with self.subTest(lines=lines):
+                self.assertEqual(len(self.check("ForDB/book_order.csv", lines)), 1)
+
+    def test_paths_compare_with_gershayim_normalized(self):
+        lines = ["Category path,orderIndex", 'תנ"ך/ראשונים,1', "תנ״ך/ראשונים,2"]
+        self.assertEqual(len(self.check("ForDB/category_order.csv", lines)), 1)
+
+    def test_a_path_with_a_renamed_category_is_an_error(self):
+        rules = [["מילונים וספרי יעץ", "ספרות עזר"], ["ראשונים על", "ראשונים"]]
+        for path in ("מילונים וספרי יעץ/דקדוק", "תנ״ך/ראשונים על התנ״ך"):
+            with self.subTest(path=path):
+                self.assertEqual(len(self.check("ForDB/category_order.csv", ["Category path,orderIndex", f"{path},3"], rules)), 1)
+        self.assertEqual(self.check("ForDB/category_order.csv", ["Category path,orderIndex", "ספרות עזר/דקדוק,3",
+                                                                  "תנ״ך/ראשונים,4"], rules), [])
+
+    def test_a_path_under_a_moved_category_is_an_error(self):
+        moves = [["הלכה/שולחן ערוך הרב", "הלכה/אחרונים"]]
+        for path in ("הלכה/שולחן ערוך הרב", "הלכה/שולחן ערוך הרב/מפרשים"):
+            with self.subTest(path=path):
+                self.assertEqual(len(self.check("ForDB/category_order.csv", ["Category path,orderIndex", f"{path},3"],
+                                                moves=moves)), 1)
+        self.assertEqual(self.check("ForDB/category_order.csv", ["Category path,orderIndex", "הלכה/אחרונים/שולחן ערוך הרב,3",
+                                                                  "הלכה/שולחן ערוך הרבה,4"], moves=moves), [])
+
+    def test_a_missing_file_passes(self):
+        self.assertEqual(validator.check_category_path_table(
+            "/nonexistent/a.csv", "/nonexistent/b.csv", ["Category path", "orderIndex"],
+            ("Category path",), "orderIndex", validator.is_order_index), [])
+
+
 class DivineNameOverridesTest(unittest.TestCase):
     """divine_name_overrides.csv must be read exactly as DivineNameOverrides.parse reads it:
     one row the generator does not understand makes it drop the whole list."""

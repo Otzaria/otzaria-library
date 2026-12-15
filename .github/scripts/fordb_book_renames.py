@@ -24,6 +24,7 @@ import csv
 import io
 import json
 import os
+import posixpath
 import re
 import subprocess
 from dataclasses import dataclass, field
@@ -431,11 +432,17 @@ class CsvTarget:
     # עמודת מקור (תיקייה עליונה): השורה שייכת רק לספר של אותו מקור. קובץ כזה אופציונלי.
     source_column: str = None
     optional: bool = False  # קובץ שהיעדרו תקין גם בלי עמודת מקור
+    # עמודת נתיב מדף: ספר ששינה גם תיקייה נחסם, כי הנתיב אינו מיושר אוטומטית.
+    category_column: str = None
 
 
 def book_info_extension():
     from book_info_contract import EXTENSION  # book_info_contract מייבא את המודול הזה
     return EXTENSION
+
+
+def _folder(path):
+    return posixpath.dirname(path.replace("\\", "/"))
 
 
 def source_of(path):
@@ -460,6 +467,8 @@ class JsonTarget:
 #   metadata.json            - Generator.loadMetadata (מחבר, תיאור), לפי שם הקובץ הגולמי.
 #   all_metadata_with_file_paths.json - הרשימה הקנונית של המאמת עצמו (לא מגיע ל-DB).
 #   book_banners / book_protection - טבלאות book_banner / book_protection, לפי מקור + bookName.
+#   book_order                  - book.orderIndex לספר במדף, לפי book.title ונתיב המדף. בלי drop_superseded
+#                                 (אותו שם יכול להופיע בשני מדפים); שינוי שם שמזיז גם תיקייה נחסם.
 #   commentator_collective_titles - SeedCollectiveTitles (book.collectiveTitleHe/En), לפי book.title.
 #   gemara_daf_alt_toc          - buildGemaraDafAltToc (תוכן עניינים לפי דפי הגמרא), לפי book.title.
 #   inline_marker_alt_toc       - buildInlineMarkerAltToc (תוכן עניינים מסמנים בטקסט), לפי book.title.
@@ -467,6 +476,7 @@ class JsonTarget:
 CSV_TARGETS = (
     CsvTarget("ForDB/book_info.csv", "bookName", "db", True),
     CsvTarget("ForDB/book_moves.csv", "name", "db", True),
+    CsvTarget("ForDB/book_order.csv", "name", "db", False, optional=True, category_column="Category path"),
     CsvTarget("ForDB/commentator_collective_titles.csv", "bookName", "db", True, optional=True),
     CsvTarget("ForDB/gemara_daf_alt_toc.csv", "bookName", "db", True, optional=True),
     CsvTarget("ForDB/inline_marker_alt_toc.csv", "bookName", "db", True, optional=True),
@@ -708,6 +718,9 @@ def _plan_once(repo, renames, db_title, key, db_prefixes, links_roots):
             rid, rename = hit
             new_value = _title_for(rename, target.spelling, db_title)
             if old_value == new_value:
+                continue
+            if target.category_column is not None and _folder(rename.old_path) != _folder(rename.new_path):
+                plan.blocked[rid] = f"{target.path}: הספר עבר תיקייה; יש לעדכן את {target.category_column} ידנית"
                 continue
             if source_col is not None:
                 row_source = _csv_value(text, fields[source_col]) if len(fields) > source_col else ""
