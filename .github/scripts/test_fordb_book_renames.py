@@ -496,6 +496,30 @@ class UnsafeRenamesAreHeldTest(FixtureTestCase):
         self.assertIn(f'"title":"{OLD}"', self.repo.read("metadata.json"))
 
 
+class BookOrderFollowTest(FixtureTestCase):
+    """book_order.csv names a shelf too: a rename in place follows it, a rename that also changes
+    folder is held (the path is not rewritten), and a row is never dropped by name alone."""
+
+    def setUp(self):
+        super().setUp()
+        self.repo.write({"ForDB/book_order.csv": f"name,Category path,orderIndex\n{OLD},חסידות,3\n"})
+        self.repo.commit("book_order")
+
+    def test_a_rename_in_the_same_folder_renames_the_row(self):
+        self.repo.move(f"{HASIDUT}/{OLD}.txt", f"{HASIDUT}/{NEW}.txt")
+        self.repo.commit("שינוי שם")
+        code, output = self.repo.run_validator("--fix", "--rename-base", self.repo.base)
+        self.assertEqual(code, 0, output)
+        self.assertEqual(csv_rows(self.repo.read("ForDB/book_order.csv"))[1], [NEW, "חסידות", "3"])
+
+    def test_a_rename_that_also_changes_folder_is_held(self):
+        rename_incident(self.repo)
+        code, output = self.repo.run_validator("--fix", "--rename-base", self.repo.base)
+        self.assertEqual(code, 1, output)
+        self.assertIn("הספר עבר תיקייה", output)
+        self.assertEqual(csv_rows(self.repo.read("ForDB/book_order.csv"))[1], [OLD, "חסידות", "3"])
+
+
 class ExistingEntriesForTheNewNameTest(FixtureTestCase):
     def test_a_new_blank_author_row_preserves_every_existing_coauthor(self):
         rows = self.repo.read("ForDB/book_info.csv") + f'"{NEW}","","ראשונים","","",""\n'

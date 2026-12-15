@@ -36,9 +36,13 @@ SHIPPED = frozenset({
     # מידע על ספרים מהאתר: הדור (seedGenerations), ובכותרת של 11 עמודות גם נושאים, דפוס ותיאור.
     "ForDB/book_info.csv",
     "ForDB/book_moves.csv",
+    # סדר ספר בתוך מדף (book.orderIndex), גובר על הסדר מהמטא-דאטה; קובץ חסר = אין כללים.
+    "ForDB/book_order.csv",
     "ForDB/book_protection.csv",
     "ForDB/book_renames.csv",
     "ForDB/category_moves.csv",
+    # סדר מדף בתוך מדף האב (category.orderIndex); קובץ חסר = אין כללים.
+    "ForDB/category_order.csv",
     "ForDB/category_renames.csv",
     # שם המפרש כישות (book.collectiveTitleHe/En) לספרים שאינם מספריא; קובץ חסר = אין מילוי.
     "ForDB/commentator_collective_titles.csv",
