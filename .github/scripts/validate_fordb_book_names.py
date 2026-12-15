@@ -42,6 +42,7 @@ sefariaToOtzaria/.../otzaria/utils.py):
     אחת. אחרת SeedAllMetadata נכשל באמצע הבנייה.
   * book_order.csv / category_order.csv: כותרת מדויקת, orderIndex שלם, נתיב מדף בשמות שאחרי
     category_renames.csv, ושורה אחת לכל ספר במדף / לכל מדף. שם הספר נבדק כמו ב-book_moves.
+  * shelf_leading_books.csv: כמו book_order.csv, עם leads של 0 או 1.
   * book_renames.csv: שם ה*מקור* (העמודה השמאלית) מול sources - הספר שמשנים חייב להתקיים
     (שינוי לא "יתום"). שם היעד אינו נבדק בנפרד.
   * כפילויות שם בתוך ה-ZIP: שני קבצי ספרים שונים עם אותו שם מנוקה בתיקיות הנארזות
@@ -105,6 +106,7 @@ SEFARIA_CHANGES = os.path.join(FORDB, "sefaria_metadata_changes.csv")
 BOOK_MOVES = os.path.join(FORDB, "book_moves.csv")
 BOOK_ORDER = os.path.join(FORDB, "book_order.csv")
 CATEGORY_ORDER = os.path.join(FORDB, "category_order.csv")
+SHELF_LEADING = os.path.join(FORDB, "shelf_leading_books.csv")
 COMMENTATOR_TITLES = os.path.join(FORDB, "commentator_collective_titles.csv")
 INLINE_MARKER_ALT_TOC = os.path.join(FORDB, "inline_marker_alt_toc.csv")
 GEMARA_DAF_ALT_TOC = os.path.join(FORDB, "gemara_daf_alt_toc.csv")
@@ -549,6 +551,8 @@ CATEGORY_PATH_TABLES = (
      ("name", "Category path"), "orderIndex", is_order_index),
     ("ForDB/category_order.csv", CATEGORY_ORDER, ["Category path", "orderIndex"],
      ("Category path",), "orderIndex", is_order_index),
+    ("ForDB/shelf_leading_books.csv", SHELF_LEADING, ["name", "Category path", "leads"],
+     ("name", "Category path"), "leads", lambda value: value.strip() in ("0", "1")),
 )
 
 
@@ -1345,6 +1349,7 @@ def main():
         ("ForDB/book_info.csv", BOOK_INFO, "bookName"),
         ("ForDB/book_moves.csv", BOOK_MOVES, "name"),
         ("ForDB/book_order.csv", BOOK_ORDER, "name"),
+        ("ForDB/shelf_leading_books.csv", SHELF_LEADING, "name"),
         ("ForDB/commentator_collective_titles.csv", COMMENTATOR_TITLES, "bookName"),
         ("ForDB/inline_marker_alt_toc.csv", INLINE_MARKER_ALT_TOC, "bookName"),
         ("ForDB/gemara_daf_alt_toc.csv", GEMARA_DAF_ALT_TOC, "bookName"),
@@ -1433,6 +1438,7 @@ def main():
         ("ForDB/book_info.csv", BOOK_INFO, "bookName"),
         ("ForDB/book_moves.csv", BOOK_MOVES, "name"),
         ("ForDB/book_order.csv", BOOK_ORDER, "name"),
+        ("ForDB/shelf_leading_books.csv", SHELF_LEADING, "name"),
         ("ForDB/commentator_collective_titles.csv", COMMENTATOR_TITLES, "bookName"),
         ("ForDB/inline_marker_alt_toc.csv", INLINE_MARKER_ALT_TOC, "bookName"),
         ("ForDB/gemara_daf_alt_toc.csv", GEMARA_DAF_ALT_TOC, "bookName"),

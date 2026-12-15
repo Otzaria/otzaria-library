@@ -53,6 +53,8 @@ SHIPPED = frozenset({
     "ForDB/sefaria_author_changes.csv",
     "ForDB/sefaria_category_changes.csv",
     "ForDB/sefaria_metadata_changes.csv",
+    # ספר שמוצג לפני תתי-המדפים של המדף שלו (book.leadsShelf), גובר על הכלל האוטומטי; קובץ חסר = אין כללים.
+    "ForDB/shelf_leading_books.csv",
     # ראשי התיבות שמקבלים גרשיים בשם ספר מאוצריא (BookDisplayTitles); גם המאמת קורא אותו.
     "ForDB/title_acronyms.txt",
 })
