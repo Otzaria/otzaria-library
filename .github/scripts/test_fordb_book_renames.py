@@ -520,6 +520,19 @@ class BookOrderFollowTest(FixtureTestCase):
         self.assertEqual(csv_rows(self.repo.read("ForDB/book_order.csv"))[1], [OLD, "חסידות", "3"])
 
 
+class ShelfLeadingFollowTest(FixtureTestCase):
+    """shelf_leading_books.csv follows a rename in place like book_order.csv."""
+
+    def test_a_rename_in_the_same_folder_renames_the_row(self):
+        self.repo.write({"ForDB/shelf_leading_books.csv": f"name,Category path,leads\n{OLD},חסידות,1\n"})
+        self.repo.commit("shelf_leading_books")
+        self.repo.move(f"{HASIDUT}/{OLD}.txt", f"{HASIDUT}/{NEW}.txt")
+        self.repo.commit("שינוי שם")
+        code, output = self.repo.run_validator("--fix", "--rename-base", self.repo.base)
+        self.assertEqual(code, 0, output)
+        self.assertEqual(csv_rows(self.repo.read("ForDB/shelf_leading_books.csv"))[1], [NEW, "חסידות", "1"])
+
+
 class ExistingEntriesForTheNewNameTest(FixtureTestCase):
     def test_a_new_blank_author_row_preserves_every_existing_coauthor(self):
         rows = self.repo.read("ForDB/book_info.csv") + f'"{NEW}","","ראשונים","","",""\n'

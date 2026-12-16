@@ -375,9 +375,10 @@ class CategoryPathTablesTest(unittest.TestCase):
         targets = {t.path: t for t in validator.book_renames_follow.CSV_TARGETS}
         for label, *_rest in validator.CATEGORY_PATH_TABLES:
             self.assertIn(label, fordb_archive.SHIPPED)
-        order = targets["ForDB/book_order.csv"]
-        self.assertEqual((order.column, order.drop_superseded, order.category_column),
-                         ("name", False, "Category path"))
+        for label in ("ForDB/book_order.csv", "ForDB/shelf_leading_books.csv"):
+            target = targets[label]
+            self.assertEqual((target.column, target.drop_superseded, target.category_column),
+                             ("name", False, "Category path"))
 
     def test_book_order_rows(self):
         head = "name,Category path,orderIndex"
@@ -395,6 +396,22 @@ class CategoryPathTablesTest(unittest.TestCase):
         ):
             with self.subTest(lines=lines):
                 self.assertEqual(len(self.check("ForDB/book_order.csv", lines)), 1)
+
+    def test_shelf_leading_rows(self):
+        head = "name,Category path,leads"
+        ok = [head, "ספר יראים,הלכה/ספרי מצוות/ספר יראים,1", "פרקי דרבי אליעזר,מדרש/אגדה/פרקי דרבי אליעזר,0"]
+        self.assertEqual(self.check("ForDB/shelf_leading_books.csv", ok), [])
+        for lines in (
+            ["name,Category path,lead", "ספר יראים,הלכה/ספרי מצוות/ספר יראים,1"],
+            [head, "ספר יראים,הלכה/ספרי מצוות/ספר יראים,2"],
+            [head, " ,הלכה/ספרי מצוות/ספר יראים,1"],
+            ok + [" ספר יראים , הלכה / ספרי מצוות/ספר יראים ,0"],
+            ok + ['פרקי דרבי אליעזר,מדרש/אגדה/פרקי דרבי אליעזר,1'],
+        ):
+            with self.subTest(lines=lines):
+                self.assertEqual(len(self.check("ForDB/shelf_leading_books.csv", lines)), 1)
+        gershayim = [head, 'ספר יצירה,קבלה/ספר יצירה/נוסח הגר"א,1', "ספר יצירה,קבלה/ספר יצירה/נוסח הגר״א,0"]
+        self.assertEqual(len(self.check("ForDB/shelf_leading_books.csv", gershayim)), 1)
 
     def test_paths_compare_with_gershayim_normalized(self):
         lines = ["Category path,orderIndex", 'תנ"ך/ראשונים,1', "תנ״ך/ראשונים,2"]

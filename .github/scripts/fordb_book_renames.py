@@ -471,6 +471,7 @@ class JsonTarget:
 #                                 baseBookName נבדק במאמת, ושם בסיס שהשתנה מפיל אותו גם ב--fix.
 #   book_order                  - book.orderIndex לספר במדף, לפי book.title ונתיב המדף. בלי drop_superseded
 #                                 (אותו שם יכול להופיע בשני מדפים); שינוי שם שמזיז גם תיקייה נחסם.
+#   shelf_leading_books         - book.leadsShelf (ספר לפני תתי-המדפים), לפי book.title ונתיב המדף; כמו book_order.
 #   commentator_collective_titles - SeedCollectiveTitles (book.collectiveTitleHe/En), לפי book.title.
 #   gemara_daf_alt_toc          - buildGemaraDafAltToc (תוכן עניינים לפי דפי הגמרא), לפי book.title.
 #   inline_marker_alt_toc       - buildInlineMarkerAltToc (תוכן עניינים מסמנים בטקסט), לפי book.title.
@@ -483,6 +484,7 @@ CSV_TARGETS = (
     CsvTarget("ForDB/commentator_collective_titles.csv", "bookName", "db", True, optional=True),
     CsvTarget("ForDB/gemara_daf_alt_toc.csv", "bookName", "db", True, optional=True),
     CsvTarget("ForDB/inline_marker_alt_toc.csv", "bookName", "db", True, optional=True),
+    CsvTarget("ForDB/shelf_leading_books.csv", "name", "db", False, optional=True, category_column="Category path"),
     CsvTarget("ForDB/sefaria_metadata_changes.csv", "title", "db", False),
     CsvTarget("ForDB/book_banners.csv", "bookName", "db", False, "sourceName"),
     CsvTarget("ForDB/book_protection.csv", "bookName", "db", False, "sourceName"),
