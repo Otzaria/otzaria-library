@@ -40,6 +40,8 @@ sefariaToOtzaria/.../otzaria/utils.py):
   * sefaria_category_changes.csv: נתיב חייב להשתמש בשם הקטגוריה אחרי category_renames.csv
     (קטגוריה ממוזגת, כמו «מילונים וספרי יעץ» ← «ספרות עזר», נעלמת מהעץ), וכל נתיב מופיע פעם
     אחת. אחרת SeedAllMetadata נכשל באמצע הבנייה.
+  * book_order.csv / category_order.csv: כותרת מדויקת, orderIndex שלם, נתיב מדף בשמות שאחרי
+    category_renames.csv, ושורה אחת לכל ספר במדף / לכל מדף. שם הספר נבדק כמו ב-book_moves.
   * book_renames.csv: שם ה*מקור* (העמודה השמאלית) מול sources - הספר שמשנים חייב להתקיים
     (שינוי לא "יתום"). שם היעד אינו נבדק בנפרד.
   * כפילויות שם בתוך ה-ZIP: שני קבצי ספרים שונים עם אותו שם מנוקה בתיקיות הנארזות
@@ -101,6 +103,8 @@ BOOK_RENAMES = os.path.join(FORDB, "book_renames.csv")
 BOOK_INFO = os.path.join(FORDB, "book_info.csv")
 SEFARIA_CHANGES = os.path.join(FORDB, "sefaria_metadata_changes.csv")
 BOOK_MOVES = os.path.join(FORDB, "book_moves.csv")
+BOOK_ORDER = os.path.join(FORDB, "book_order.csv")
+CATEGORY_ORDER = os.path.join(FORDB, "category_order.csv")
 COMMENTATOR_TITLES = os.path.join(FORDB, "commentator_collective_titles.csv")
 BOOK_BASE_TEXTS = os.path.join(FORDB, "book_base_texts.csv")
 INLINE_MARKER_ALT_TOC = os.path.join(FORDB, "inline_marker_alt_toc.csv")
@@ -113,6 +117,7 @@ BOOK_PROTECTION = os.path.join(FORDB, "book_protection.csv")
 DIVINE_NAME_OVERRIDES = os.path.join(FORDB, "divine_name_overrides.csv")
 # שינוי שמות קטגוריות (נוצל במיזוג עצים, כמו «מילונים וספרי יעץ» ← «ספרות עזר») ותיאורי המדפים.
 CATEGORY_RENAMES = os.path.join(FORDB, "category_renames.csv")
+CATEGORY_MOVES = os.path.join(FORDB, "category_moves.csv")
 CATEGORY_DESCRIPTIONS = os.path.join(FORDB, "sefaria_category_changes.csv")
 
 # דוח --fix עבור ה-workflow: נכתב רק כאשר הוסר משהו בפועל.
@@ -480,9 +485,8 @@ def check_category_description_paths(renames_path, descriptions_path):
     """
     if not os.path.exists(renames_path) or not os.path.exists(descriptions_path):
         return []
-    _, rename_rows = read_csv_rows(renames_path, has_header=False)
     # כלל תחילית נאכף ב-RenameCategoriesPostProcess לפי רשימה סגורה; כאן רק התאמה מדויקת.
-    renamed = {row[0]: row[1] for row in rename_rows if len(row) >= 2 and row[0] != row[1]}
+    renamed = category_rename_map(renames_path)
     _, rows = read_csv_rows(descriptions_path, has_header=True)
     errors, seen = [], {}
     for line_no, row in enumerate(rows, start=2):
@@ -494,8 +498,101 @@ def check_category_description_paths(renames_path, descriptions_path):
             errors.append((identifier, path, f"אותו נתיב כמו ברשומה {seen[path]}"))
         seen.setdefault(path, line_no)
         for segment in path.split("/"):
-            if segment in renamed:
-                errors.append((identifier, path, f"הקטגוריה «{segment}» משנה את שמה ל«{renamed[segment]}»; יש לכתוב את הנתיב בשם החדש"))
+            if category_segment(segment) in renamed:
+                new = renamed[category_segment(segment)]
+                errors.append((identifier, path, f"הקטגוריה «{segment}» משנה את שמה ל«{new}»; יש לכתוב את הנתיב בשם החדש"))
+    return errors
+
+
+# כללי התחילית של RenameCategoriesPostProcess (EXPLICIT_CATEGORY_PREFIX_RULES); כל השאר התאמה מדויקת.
+CATEGORY_PREFIX_RULES = ("ראשונים על", "אחרונים על", "פירושים מודרניים")
+INT_MAX = 2**31 - 1
+
+
+def category_segment(value):
+    """רכיב נתיב כמו normalizeCategoryPathSegment ב-SeforimLibrary: גרשיים ASCII ל-״, ובלי רווחי קצה."""
+    return value.replace('"', "״").strip()
+
+
+def category_rename_map(renames_path):
+    """שם ישן -> שם חדש מ-category_renames.csv, מנורמלים כרכיבי נתיב; קובץ חסר = מפה ריקה."""
+    if not os.path.exists(renames_path):
+        return {}
+    _, rows = read_csv_rows(renames_path, has_header=False)
+    pairs = ((category_segment(row[0]), category_segment(row[1])) for row in rows if len(row) >= 2)
+    return {old: new for old, new in pairs if old != new}
+
+
+def renamed_category(segment, renamed):
+    """השם החדש של רכיב שכלל שינוי שם תופס (מדויק, או תחילית מהרשימה הסגורה), אחרת None."""
+    if segment in renamed:
+        return renamed[segment]
+    return next((new for old, new in renamed.items() if old in CATEGORY_PREFIX_RULES and segment.startswith(old)), None)
+
+
+def moved_category_sources(moves_path):
+    """עמודת Source path של category_moves.csv, מנורמלת; קובץ חסר = אין הזזות."""
+    if not os.path.exists(moves_path):
+        return []
+    header, rows = read_csv_rows(moves_path, has_header=True)
+    idx = col_index(header, "Source path")
+    return ["/".join(category_segment(x) for x in row[idx].split("/")) for row in rows if len(row) > idx]
+
+
+def is_order_index(value):
+    """שלם בין 0 ל-Int.MAX_VALUE, כמו orderIndexOf ב-BookCategoryOrder.kt."""
+    return re.fullmatch(r"[+-]?[0-9]+", value.strip()) is not None and 0 <= int(value) <= INT_MAX
+
+
+# קבצים אופציונליים שמזהים מדף לפי נתיב: (תווית, נתיב, כותרת, עמודות המפתח, עמודת הערך, בדיקת הערך).
+CATEGORY_PATH_TABLES = (
+    ("ForDB/book_order.csv", BOOK_ORDER, ["name", "Category path", "orderIndex"],
+     ("name", "Category path"), "orderIndex", is_order_index),
+    ("ForDB/category_order.csv", CATEGORY_ORDER, ["Category path", "orderIndex"],
+     ("Category path",), "orderIndex", is_order_index),
+)
+
+
+def check_category_path_table(renames_path, path, expected_header, key_cols, value_col, valid_value,
+                              moves_path=CATEGORY_MOVES):
+    """בודק קובץ שמזהה מדף לפי "Category path" סופי (אחרי שינויי השם וההזזות), בנרמול של BookCategoryOrder.kt.
+    קובץ חסר תקין. מחזיר [(מזהה, ערך, סיבה)]."""
+    if not os.path.exists(path):
+        return []
+    header, rows = read_csv_rows(path, has_header=True)
+    if header != expected_header:
+        return [("כותרת", header, "הכותרת חייבת להיות " + ",".join(expected_header))]
+    renamed = category_rename_map(renames_path)
+    moved = moved_category_sources(moves_path)
+    path_idx = header.index("Category path")
+    value_idx = header.index(value_col)
+    errors, seen = [], {}
+    for line_no, row in enumerate(rows, start=2):
+        if not row:
+            continue
+        identifier = f"שורה {line_no}"
+        if len(row) != len(header):
+            errors.append((identifier, row, f"{len(row)} שדות במקום {len(header)}"))
+            continue
+        if not valid_value(row[value_idx]):
+            errors.append((identifier, row[value_idx], f"ערך לא תקין בעמודה {value_col}"))
+        if "name" in header and not row[header.index("name")].strip():
+            errors.append((identifier, row, "שם ספר ריק"))
+        segments = [category_segment(x) for x in row[path_idx].strip().split("/")]
+        category_path = "/".join(segments)
+        if any(not segment for segment in segments):
+            errors.append((identifier, row[path_idx], "נתיב מדף ריק או עם רכיב ריק"))
+        for segment in segments:
+            new = renamed_category(segment, renamed)
+            if new is not None:
+                errors.append((identifier, row[path_idx], f"הקטגוריה «{segment}» משנה את שמה ל«{new}»; יש לכתוב את הנתיב בשם החדש"))
+        for source in moved:
+            if category_path == source or category_path.startswith(source + "/"):
+                errors.append((identifier, row[path_idx], f"«{source}» מוזז ב-category_moves.csv; יש לכתוב את הנתיב אחרי ההזזה"))
+        key = tuple(category_path if col == "Category path" else row[header.index(col)].strip() for col in key_cols)
+        if key in seen:
+            errors.append((identifier, " / ".join(key), f"כפול (שורה {seen[key]})"))
+        seen.setdefault(key, line_no)
     return errors
 
 
@@ -1248,6 +1345,7 @@ def main():
     for file_label, path, col in (
         ("ForDB/book_info.csv", BOOK_INFO, "bookName"),
         ("ForDB/book_moves.csv", BOOK_MOVES, "name"),
+        ("ForDB/book_order.csv", BOOK_ORDER, "name"),
         ("ForDB/commentator_collective_titles.csv", COMMENTATOR_TITLES, "bookName"),
         ("ForDB/book_base_texts.csv", BOOK_BASE_TEXTS, "bookName"),
         ("ForDB/book_base_texts.csv", BOOK_BASE_TEXTS, "baseBookName"),
@@ -1338,6 +1436,7 @@ def main():
     for file_label, path, col in (
         ("ForDB/book_info.csv", BOOK_INFO, "bookName"),
         ("ForDB/book_moves.csv", BOOK_MOVES, "name"),
+        ("ForDB/book_order.csv", BOOK_ORDER, "name"),
         ("ForDB/commentator_collective_titles.csv", COMMENTATOR_TITLES, "bookName"),
         ("ForDB/book_base_texts.csv", BOOK_BASE_TEXTS, "bookName"),
         ("ForDB/book_base_texts.csv", BOOK_BASE_TEXTS, "baseBookName"),
@@ -1390,6 +1489,12 @@ def main():
 
     # 11) נתיבי תיאורי המדפים מול כללי שינוי השם של הקטגוריות.
     category_paths = check_category_description_paths(CATEGORY_RENAMES, CATEGORY_DESCRIPTIONS)
+    # 12) קבצים שמזהים מדף לפי נתיב (CATEGORY_PATH_TABLES).
+    path_tables = {}
+    for file_label, path, header, key_cols, value_col, valid_value in CATEGORY_PATH_TABLES:
+        errors = check_category_path_table(CATEGORY_RENAMES, path, header, key_cols, value_col, valid_value)
+        if errors:
+            path_tables[file_label] = errors
 
     print_rename_report(resolution, rename_plan, applied=args.fix)
     if args.fix:
@@ -1412,6 +1517,7 @@ def main():
         and not scoped
         and not divine
         and not category_paths
+        and not path_tables
     ):
         print(
             "\n✅ כל שמות הספרים ב-ForDB קיימים ברשימת הספרים הקנונית, מאויתים כפי שייכתבו "
@@ -1485,6 +1591,12 @@ def main():
     if category_paths:
         print(f"\n❌ {len(category_paths)} בעיות ב-ForDB/sefaria_category_changes.csv; הבנייה תיכשל:\n")
         for identifier, value, reason in category_paths:
+            print(f"     - {identifier}: {value!r} — {reason}")
+        print()
+
+    for file_label, errors in sorted(path_tables.items()):
+        print(f"\n❌ {len(errors)} בעיות ב-{file_label}:\n")
+        for identifier, value, reason in errors:
             print(f"     - {identifier}: {value!r} — {reason}")
         print()
 
