@@ -31,6 +31,8 @@ SHIPPED = frozenset({
     "ForDB/all_metadata.json",
     # טבלאות banner / book_banner / book_protection; קובץ חסר מפיל את הבנייה.
     "ForDB/book_banners.csv",
+    # ספר הבסיס (book_base_text) לספרים שאינם מספריא; קובץ חסר = אין הצהרות.
+    "ForDB/book_base_texts.csv",
     # מידע על ספרים מהאתר: הדור (seedGenerations), ובכותרת של 11 עמודות גם נושאים, דפוס ותיאור.
     "ForDB/book_info.csv",
     "ForDB/book_moves.csv",
