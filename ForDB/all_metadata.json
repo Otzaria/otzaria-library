@@ -13702,84 +13702,6 @@
   },
   {
     "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד פאת השדה מערכת א",
-    "enTitle": "Sdei Chemed peat hasadeh marechet alef",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1901
-    ],
-    "pubDateHeb": [
-      "ה׳תרס״א"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "כללים ומערכות בהלכה"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": null,
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד פאת השדה מערכות ב-ד",
-    "enTitle": "Sdei Chemed peat hasadeh marchot Bet-Dalet",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1902
-    ],
-    "pubDateHeb": [
-      "ה׳תרס״ב"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "כללים ומערכות בהלכה"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": null,
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד פאת השדה מערכת ה",
-    "enTitle": "Sdei Chemed peat hasadeh marechet He",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1902
-    ],
-    "pubDateHeb": [
-      "ה׳תרס״ב"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "כללים ומערכות בהלכה"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": null,
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
       "רבי יחיאל מיכל מורפצ'יק"
     ],
     "title": "סדר ברכות",
@@ -28397,6 +28319,13 @@
     "Sourcefolder": "MoreBooks"
   },
   {
+    "title": "שדי חמד כללים",
+    "heAuthors": [
+      "רבי חיים חזקיהו מדיני"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
     "title": "ספר השרשים לרד״ק",
     "heAuthors": [
       "רבנו דוד קמחי [הרד\"ק]"
@@ -31089,30 +31018,6 @@
   },
   {
     "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד כללים מערכת נ",
-    "enTitle": "Sdei Chemed Kelalim Maarechet Nun",
-    "authors": [
-      "Chaim Hezekiah Medini"
-    ],
-    "pubDate": null,
-    "pubDateHeb": null,
-    "pubPlaceStringEn": null,
-    "pubPlaceStringHe": null,
-    "heCategories": [
-      "ספרות עזר",
-      "אנציקלופדיות",
-      "שדי חמד"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": "ים החכמה",
-    "Sourcefolder": "yam-HaHachma"
-  },
-  {
-    "heAuthors": [
       "רבי אברהם צבי הירש פצנובסקי"
     ],
     "title": "גופי הלכות (פצנובסקי)",
@@ -31389,54 +31294,6 @@
   },
   {
     "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד כללים מערכת ס",
-    "enTitle": "Sdei Chemed Kelalim Maarechet Samech",
-    "authors": [
-      "Chaim Hezekiah Medini"
-    ],
-    "pubDate": null,
-    "pubDateHeb": null,
-    "pubPlaceStringEn": null,
-    "pubPlaceStringHe": null,
-    "heCategories": [
-      "ספרות עזר",
-      "אנציקלופדיות",
-      "שדי חמד"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": "ים החכמה",
-    "Sourcefolder": "yam-HaHachma"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד כללים מערכת ע",
-    "enTitle": "Sdei Chemed Kelalim Maarechet Ayin",
-    "authors": [
-      "Chaim Hezekiah Medini"
-    ],
-    "pubDate": null,
-    "pubDateHeb": null,
-    "pubPlaceStringEn": null,
-    "pubPlaceStringHe": null,
-    "heCategories": [
-      "ספרות עזר",
-      "אנציקלופדיות",
-      "שדי חמד"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": "ים החכמה",
-    "Sourcefolder": "yam-HaHachma"
-  },
-  {
-    "heAuthors": [
       "רבי יצחק חזקיה למפרונטי"
     ],
     "title": "פחד יצחק חלק ט",
@@ -31476,174 +31333,6 @@
       "ספרות עזר",
       "אנציקלופדיות",
       "פחד יצחק"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": "ים החכמה",
-    "Sourcefolder": "yam-HaHachma"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד כללים מערכת פ",
-    "enTitle": "Sdei Chemed Kelalim Maarechet Pe",
-    "authors": [
-      "Chaim Hezekiah Medini"
-    ],
-    "pubDate": null,
-    "pubDateHeb": null,
-    "pubPlaceStringEn": null,
-    "pubPlaceStringHe": null,
-    "heCategories": [
-      "ספרות עזר",
-      "אנציקלופדיות",
-      "שדי חמד"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": "ים החכמה",
-    "Sourcefolder": "yam-HaHachma"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד כללים מערכת צ",
-    "enTitle": "Sdei Chemed Kelalim Maarechet Tzadi",
-    "authors": [
-      "Chaim Hezekiah Medini"
-    ],
-    "pubDate": null,
-    "pubDateHeb": null,
-    "pubPlaceStringEn": null,
-    "pubPlaceStringHe": null,
-    "heCategories": [
-      "ספרות עזר",
-      "אנציקלופדיות",
-      "שדי חמד"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": "ים החכמה",
-    "Sourcefolder": "yam-HaHachma"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד כללים מערכת ק",
-    "enTitle": "Sdei Chemed Kelalim Maarechet Kuf",
-    "authors": [
-      "Chaim Hezekiah Medini"
-    ],
-    "pubDate": null,
-    "pubDateHeb": null,
-    "pubPlaceStringEn": null,
-    "pubPlaceStringHe": null,
-    "heCategories": [
-      "ספרות עזר",
-      "אנציקלופדיות",
-      "שדי חמד"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": "ים החכמה",
-    "Sourcefolder": "yam-HaHachma"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד כללים מערכת ר",
-    "enTitle": "Sdei Chemed Kelalim Maarechet Resh",
-    "authors": [
-      "Chaim Hezekiah Medini"
-    ],
-    "pubDate": null,
-    "pubDateHeb": null,
-    "pubPlaceStringEn": null,
-    "pubPlaceStringHe": null,
-    "heCategories": [
-      "ספרות עזר",
-      "אנציקלופדיות",
-      "שדי חמד"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": "ים החכמה",
-    "Sourcefolder": "yam-HaHachma"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד כללים מערכת ש",
-    "enTitle": "Sdei Chemed Kelalim Maarechet Shin",
-    "authors": [
-      "Chaim Hezekiah Medini"
-    ],
-    "pubDate": null,
-    "pubDateHeb": null,
-    "pubPlaceStringEn": null,
-    "pubPlaceStringHe": null,
-    "heCategories": [
-      "ספרות עזר",
-      "אנציקלופדיות",
-      "שדי חמד"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": "ים החכמה",
-    "Sourcefolder": "yam-HaHachma"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד כללים מערכת ת",
-    "enTitle": "Sdei Chemed Kelalim Maarechet Tav",
-    "authors": [
-      "Chaim Hezekiah Medini"
-    ],
-    "pubDate": null,
-    "pubDateHeb": null,
-    "pubPlaceStringEn": null,
-    "pubPlaceStringHe": null,
-    "heCategories": [
-      "ספרות עזר",
-      "אנציקלופדיות",
-      "שדי חמד"
-    ],
-    "categories": [
-      "Reference"
-    ],
-    "publisher": "ים החכמה",
-    "Sourcefolder": "yam-HaHachma"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד כללים מערכת ל",
-    "enTitle": "Sdei Chemed Kelalim Maarechet Lamed",
-    "authors": [
-      "Chaim Hezekiah Medini"
-    ],
-    "pubDate": null,
-    "pubDateHeb": null,
-    "pubPlaceStringEn": null,
-    "pubPlaceStringHe": null,
-    "heCategories": [
-      "ספרות עזר",
-      "אנציקלופדיות",
-      "שדי חמד"
     ],
     "categories": [
       "Reference"
@@ -41347,149 +41036,15 @@
     "heAuthors": [
       "רבי חיים חזקיהו מדיני"
     ],
-    "title": "שדי חמד אסיפת דינים מערכות טיבולו במשקה טבילת נדה",
-    "enTitle": "Sdei Chemed Asifat Dinim Maarachot Tibulo Bemashkeh Tevilat Niddah",
+    "title": "שדי חמד אסיפת דינים",
+    "enTitle": "Sdei Chemed Asifat Dinim",
     "authors": [
       "rabbi Chaim Hezekiah Medini"
     ],
-    "pubDate": [
-      1912
-    ],
-    "pubDateHeb": [
-      "ה׳תרע״ב"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "הלכה ומנהג"
-    ],
-    "categories": [
-      "Halakha and Minhaggim"
-    ],
-    "publisher": "ספריית דיקטה",
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד אסיפת דינים מערכת חריף",
-    "enTitle": "Sdei Chemed Asifat Dinim Maarechet Charif",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1912
-    ],
-    "pubDateHeb": [
-      "ה׳תרע״ב"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "הלכה ומנהג"
-    ],
-    "categories": [
-      "Halakha and Minhaggim"
-    ],
-    "publisher": "ספריית דיקטה",
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד אסיפת דינים מערכת חדש",
-    "enTitle": "Sdei Chemed Asifat Dinim Maarechet Chadash",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1912
-    ],
-    "pubDateHeb": [
-      "ה׳תרע״ב"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "הלכה ומנהג"
-    ],
-    "categories": [
-      "Halakha and Minhaggim"
-    ],
-    "publisher": "ספריית דיקטה",
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד אסיפת דינים מערכת חזקה במצות",
-    "enTitle": "Sdei Chemed Asifat Dinim Maarechet Chazaka BaMitzvot",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1912
-    ],
-    "pubDateHeb": [
-      "ה׳תרע״ב"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "הלכה ומנהג"
-    ],
-    "categories": [
-      "Halakha and Minhaggim"
-    ],
-    "publisher": "ספריית דיקטה",
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד אסיפת דינים מערכת סוכה",
-    "enTitle": "Sdei Chemed Asifat Dinim Maarechet Sukkah",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1912
-    ],
-    "pubDateHeb": [
-      "ה׳תרע״ב"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "הלכה ומנהג"
-    ],
-    "categories": [
-      "Halakha and Minhaggim"
-    ],
-    "publisher": "ספריית דיקטה",
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד אסיפת דינים מערכת יין נסך",
-    "enTitle": "Sdei Chemed Asifat Dinim Maarechet Yayin Nesech",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1912
-    ],
-    "pubDateHeb": [
-      "ה׳תרע״ב"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ורשה",
+    "pubDate": null,
+    "pubDateHeb": null,
+    "pubPlaceStringEn": null,
+    "pubPlaceStringHe": null,
     "heCategories": [
       "הלכה ומנהג"
     ],
@@ -42041,110 +41596,6 @@
     ],
     "categories": [
       "Talmud and Commentaries"
-    ],
-    "publisher": "ספריית דיקטה",
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד אסיפת דינים מערכת חירופין",
-    "enTitle": "Sdei Chemed Asifat Dinim Chirufin",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1912
-    ],
-    "pubDateHeb": [
-      "ה׳תרע״ב"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "הלכה ומנהג"
-    ],
-    "categories": [
-      "Halakha and Minhaggim"
-    ],
-    "publisher": "ספריית דיקטה",
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד אסיפת דינים מערכת חלב של נכרי",
-    "enTitle": "Sdei Chemed Asifat Dinim Maarechet Chalav Shel Nochri",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1912
-    ],
-    "pubDateHeb": [
-      "ה׳תרע״ב"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "הלכה ומנהג"
-    ],
-    "categories": [
-      "Halakha and Minhaggim"
-    ],
-    "publisher": "ספריית דיקטה",
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד אסיפת דינים מערכת פורים",
-    "enTitle": "Sdei Chemed Asifat Dinim Maarechet Purim",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1912
-    ],
-    "pubDateHeb": [
-      "ה׳תרע״ב"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "הלכה ומנהג"
-    ],
-    "categories": [
-      "Halakha and Minhaggim"
-    ],
-    "publisher": "ספריית דיקטה",
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד אסיפת דינים מערכת חליצה",
-    "enTitle": "Sdei Chemed Asifat Dinim Maarechet Chalitzah",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1912
-    ],
-    "pubDateHeb": [
-      "ה׳תרע״ב"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "הלכה ומנהג"
-    ],
-    "categories": [
-      "Halakha and Minhaggim"
     ],
     "publisher": "ספריית דיקטה",
     "Sourcefolder": "Dicta"
@@ -43757,32 +43208,6 @@
     ],
     "categories": [
       "Responsa"
-    ],
-    "publisher": "ספריית דיקטה",
-    "Sourcefolder": "Dicta"
-  },
-  {
-    "heAuthors": [
-      "רבי חיים חזקיהו מדיני"
-    ],
-    "title": "שדי חמד כללים מערכת מ",
-    "enTitle": "sdei chemed haklalim marchot Mem-Nun",
-    "authors": [
-      "rabbi Chaim Hezekiah Medini"
-    ],
-    "pubDate": [
-      1896
-    ],
-    "pubDateHeb": [
-      "ה׳תרנ״ו"
-    ],
-    "pubPlaceStringEn": "Warsaw",
-    "pubPlaceStringHe": "ווארשא",
-    "heCategories": [
-      "הלכה ומנהג"
-    ],
-    "categories": [
-      "Halakha and Minhaggim"
     ],
     "publisher": "ספריית דיקטה",
     "Sourcefolder": "Dicta"
