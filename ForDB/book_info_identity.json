@@ -92922,6 +92922,20 @@
       },
       "commit": null,
       "changeSetId": "b5e24d070caf977f38be157f"
+    },
+    {
+      "id": 6870,
+      "kind": "rename",
+      "old": {
+        "bookName": "דרך פקודך",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "דרך פקודיך",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "e0c49bcb7323d8662408b76f"
     }
   ]
 }
