@@ -92936,6 +92936,33 @@
       },
       "commit": null,
       "changeSetId": "e0c49bcb7323d8662408b76f"
+    },
+    {
+      "id": 6871,
+      "kind": "rename",
+      "old": {
+        "bookName": "אמרי משה",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "אמרי משה",
+        "authorName": "הרב משה סוקולובסקי"
+      },
+      "commit": null,
+      "changeSetId": "6b23f939884a2561c56d26f0"
+    },
+    {
+      "id": 6872,
+      "kind": "rename",
+      "old": {
+        "bookName": "אמרי משה",
+        "authorName": "הרב משה סוקולובסקי"
+      },
+      "new": {
+        "bookName": "אמרי משה",
+        "authorName": "רבי משה סוקולובסקי"
+      },
+      "commit": "3fd4aab5bef95a522c2f8baaee8aeff824226963"
     }
   ]
 }
