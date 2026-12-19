@@ -304,10 +304,10 @@ jobs:
           # Schema-qualified names and split archives follow the producer's contract.
           # Authenticate the DB, allocator state and provenance before the dry-run.
           bash .github/scripts/download_released_fordb_db.sh "$LIB_TAG" dbdir seforim-tool
+          CANDIDATE_SHA=$(sha256sum "$ARCHIVE_NAME" | cut -d' ' -f1)
           # הכלי הוא ראש ענף otzaria (סכמה 8) וה-DB שפורסם עדיין בסכמה 7: בלי העמודות
           # החדשות הוולידטור נופל על "no such column: b.leadsShelf" והשער חוסם הכל.
           python3 .github/scripts/upgrade_released_db_for_validation.py dbdir/seforim.db
-          CANDIDATE_SHA=$(sha256sum "$ARCHIVE_NAME" | cut -d' ' -f1)
 
           # עץ הספרייה שממנו נבנה ה-release מול העץ הנבדק: תיקייה שהתרוקנה מאז אינה
           # הופכת עוד לקטגוריה, אבל ב-DB הישן היא עדיין קיימת ולכן לא נתפסת בלעדיהם.

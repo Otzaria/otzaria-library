@@ -205,10 +205,10 @@ jobs:
           # Schema-qualified names and split archives follow the producer's contract.
           # Authenticate the DB, allocator state and provenance before the dry-run.
           bash .github/scripts/download_released_fordb_db.sh "$LIB_TAG" dbdir seforim-tool
+          CANDIDATE_SHA=$(sha256sum "$GITHUB_WORKSPACE/$ARCHIVE_NAME" | cut -d' ' -f1)
           # הכלי הוא ראש ענף otzaria (סכמה 8) וה-DB שפורסם עדיין בסכמה 7: בלי העמודות
           # החדשות הוולידטור נופל על "no such column: b.leadsShelf" ומצביע ה-ForDB נתקע.
           python3 .github/scripts/upgrade_released_db_for_validation.py dbdir/seforim.db
-          CANDIDATE_SHA=$(sha256sum "$GITHUB_WORKSPACE/$ARCHIVE_NAME" | cut -d' ' -f1)
           # The library tree of the released DB against this commit's: a book whose file
           # left since (e.g. a copy dropped for its Sefaria twin) is not in the next build.
           BASE_COMMIT=$(jq -r '.otzaria_target_commit' dbdir/build_provenance.json)
