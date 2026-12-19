@@ -105,7 +105,7 @@ jobs:
           PYTHONIOENCODING: "utf-8"
         run: |
           set -euo pipefail
-          python3 -m unittest test_validate_fordb_book_names test_book_display_titles test_fordb_book_renames test_book_info_writer test_book_info_contract test_library_tree test_check_author_mirrors test_check_locked_metadata test_update_locked_metadata test_follow_lock_renames test_fordb_archive -v
+          python3 -m unittest test_validate_fordb_book_names test_book_display_titles test_fordb_book_renames test_book_info_writer test_book_info_contract test_library_tree test_check_author_mirrors test_check_locked_metadata test_update_locked_metadata test_follow_lock_renames test_fordb_archive test_upgrade_released_db_for_validation -v
 
       # שינויי-שם נעקבים מהקומיט האחרון שהזרימה הזו אימתה *בהצלחה*, לא רק מ-
       # github.event.before: ריצה שנכשלה (למשל כשה-push של ה-auto-fix הפסיד במרוץ, כמו
@@ -304,6 +304,9 @@ jobs:
           # Schema-qualified names and split archives follow the producer's contract.
           # Authenticate the DB, allocator state and provenance before the dry-run.
           bash .github/scripts/download_released_fordb_db.sh "$LIB_TAG" dbdir seforim-tool
+          # הכלי הוא ראש ענף otzaria (סכמה 8) וה-DB שפורסם עדיין בסכמה 7: בלי העמודות
+          # החדשות הוולידטור נופל על "no such column: b.leadsShelf" והשער חוסם הכל.
+          python3 .github/scripts/upgrade_released_db_for_validation.py dbdir/seforim.db
           CANDIDATE_SHA=$(sha256sum "$ARCHIVE_NAME" | cut -d' ' -f1)
 
           # עץ הספרייה שממנו נבנה ה-release מול העץ הנבדק: תיקייה שהתרוקנה מאז אינה
