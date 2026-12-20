@@ -22,6 +22,9 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-24.04
+    env:
+      # <מזהה התוסף>@<גרסה>: הגרסה מקובעת, ולכן גם מפתח המטמון.
+      AUTHOR_DISPLAY_PLUGIN: 6ab6731d325e18d8b6fe3fb5@0.11.43
     steps:
       - uses: actions/checkout@v6
         with:
@@ -37,13 +40,44 @@ jobs:
             /.github/data/author_display_details_source.json
       - name: Validate author display identity safeguards
         run: python3 -m unittest discover -s .github/scripts -p test_author_display_details.py
-      - name: Validate against the released biographies bundle
+      # הגרסה מקובעת (@0.11.43), ולכן התוכן אינו משתנה: אחרי הורדה מוצלחת אחת ב-main אין
+      # עוד תלות ברשת של otzaria.org. ההורדה מ-runner של GitHub נתקעה שוב ושוב עד
+      # timeout של 90 שניות (curl 28, ארבע פעמים רצוף), והפילה את השער על כל דחיפה.
+      - name: Restore the pinned author display source
+        id: plugin
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ runner.temp }}/author-display-source.otzplugin
+          key: author-display-source-${{ env.AUTHOR_DISPLAY_PLUGIN }}
+
+      # כל הורדה בצעד משלה, עם תווית וזמנים: כשנכשלת רואים איזה מארח נתקע ובאיזה שלב
+      # (חיבור, תשובה, גוף), ולא רק "Connection timed out after 90002 milliseconds".
+      - name: Download the released biographies bundle
         run: |
-          curl -fsSL --retry 3 --max-time 90 \
+          curl -fsSL --connect-timeout 20 --max-time 120 \
+            --retry 5 --retry-all-errors --retry-delay 10 \
+            -w 'biographies bundle: http=%{http_code} bytes=%{size_download} connect=%{time_connect}s total=%{time_total}s\n' \
             -o "$RUNNER_TEMP/biographies-app.json.gz" \
             https://github.com/Otzaria/toldot-gedolei-yisrael/releases/latest/download/biographies-app.json.gz
-          curl -fsSL --retry 3 --max-time 90 \
+
+      - name: Download the author display source
+        if: ${{ steps.plugin.outputs.cache-hit != 'true' }}
+        run: |
+          curl -fsSL --connect-timeout 20 --max-time 120 \
+            --retry 5 --retry-all-errors --retry-delay 10 \
+            -w 'author display source: http=%{http_code} bytes=%{size_download} connect=%{time_connect}s total=%{time_total}s\n' \
             -o "$RUNNER_TEMP/author-display-source.otzplugin" \
-            'https://otzaria.org/api/plugins/6ab6731d325e18d8b6fe3fb5@0.11.43/download'
+            "https://otzaria.org/api/plugins/${AUTHOR_DISPLAY_PLUGIN}/download"
+
+      # נשמר רק ב-main ורק אחרי הורדה מוצלחת (הצעד הקודם נכשל = לא מגיעים לכאן).
+      - name: Save the pinned author display source
+        if: ${{ steps.plugin.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' }}
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ runner.temp }}/author-display-source.otzplugin
+          key: author-display-source-${{ env.AUTHOR_DISPLAY_PLUGIN }}
+
+      - name: Validate against the released biographies bundle
+        run: |
           python3 .github/scripts/validate_author_biographies.py \
             "$RUNNER_TEMP/biographies-app.json.gz" "$RUNNER_TEMP/author-display-source.otzplugin"
