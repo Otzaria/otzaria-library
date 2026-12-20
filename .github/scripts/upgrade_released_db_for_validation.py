@@ -16,6 +16,14 @@ works on a further copy and rolls back); the released asset is never touched.
 Add a column to COLUMNS only together with the SeforimLibrary commit that
 introduces it. The script is idempotent: a DB that already has the column (schema
 8 and later) is left as it is.
+
+The released DB also predates every line added to ``books_blacklist.txt`` since it
+was built. A Sefaria book that the next build skips (typically because its full text
+returns as an Otzaria copy under a gershayim spelling, e.g. «חידושי רמב"ן על כתובות»)
+is still in it, and ForDB rows that already name only the new book then fail the
+runtime gate as "names a book by its former title". With ``--books-blacklist`` the
+copy drops the Sefaria books that blacklist blocks, so the dry-run sees the book set
+the next build will have. ``book`` rows cascade to their lines, links and TOC.
 """
 from __future__ import annotations
 
@@ -23,6 +31,8 @@ import argparse
 import sqlite3
 import sys
 from pathlib import Path
+
+from check_sefaria_shadowed_books import load_sefaria_books_blacklist, normalize_title_key
 
 # (table, column, column definition) - the schema 8 delta, from SeforimLibrary
 # 0104560b "book.leadsShelf".
@@ -52,15 +62,55 @@ def upgrade(db_path: Path) -> list[str]:
     return changes
 
 
+def drop_blacklisted_sefaria_books(db_path: Path, blacklist_path: Path) -> list[str]:
+    """Delete the Sefaria books that ``books_blacklist.txt`` blocks; return their titles.
+
+    Mirrors SefariaBlacklists.isBookBlacklisted for the heTitle half: the key of
+    ``book.heRef`` (the export's Hebrew title, never rewritten) against the
+    blacklist's title keys. An English-title or ``category/title`` entry is not
+    modelled, so such a book stays, which can only make the dry-run stricter.
+    Only Sefaria books are touched: a blacklist line never blocks an Otzaria file.
+    """
+    if not blacklist_path.is_file():
+        raise SystemExit(f"books blacklist not found: {blacklist_path}")
+    keys = load_sefaria_books_blacklist(blacklist_path)
+    if not keys:
+        raise SystemExit(f"{blacklist_path}: no blacklist entries (wrong file?)")
+    conn = sqlite3.connect(str(db_path))
+    try:
+        # book.* children (lines, links, toc, ...) are ON DELETE CASCADE.
+        conn.execute("PRAGMA foreign_keys = ON")
+        rows = conn.execute(
+            "SELECT b.id, b.title, b.heRef FROM book b JOIN source s ON s.id = b.sourceId "
+            "WHERE s.name = 'Sefaria' AND b.heRef IS NOT NULL"
+        ).fetchall()
+        doomed = [(book_id, title) for book_id, title, he_ref in rows if normalize_title_key(he_ref) in keys]
+        conn.executemany("DELETE FROM book WHERE id = ?", [(book_id,) for book_id, _ in doomed])
+        conn.commit()
+    finally:
+        conn.close()
+    return sorted(title for _, title in doomed)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("db", type=Path, help="downloaded seforim.db (modified in place)")
+    parser.add_argument(
+        "--books-blacklist", type=Path,
+        help="books_blacklist.txt of the next build (SeforimLibrary generator/sefariasqlite resources): "
+             "Sefaria books it blocks are removed from the copy",
+    )
     args = parser.parse_args(argv)
     changes = upgrade(args.db)
     if changes:
         print("Upgraded the released DB copy for validation: added " + ", ".join(changes))
     else:
         print("Released DB already has every column the validator reads")
+    if args.books_blacklist is not None:
+        dropped = drop_blacklisted_sefaria_books(args.db, args.books_blacklist)
+        print(f"Dropped {len(dropped)} Sefaria book(s) that the next build's blacklist blocks:")
+        for title in dropped:
+            print(f"  {title}")
     return 0
 
 

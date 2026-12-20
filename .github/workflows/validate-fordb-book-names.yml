@@ -307,7 +307,11 @@ jobs:
           CANDIDATE_SHA=$(sha256sum "$ARCHIVE_NAME" | cut -d' ' -f1)
           # הכלי הוא ראש ענף otzaria (סכמה 8) וה-DB שפורסם עדיין בסכמה 7: בלי העמודות
           # החדשות הוולידטור נופל על "no such column: b.leadsShelf" והשער חוסם הכל.
-          python3 .github/scripts/upgrade_released_db_for_validation.py dbdir/seforim.db
+          # ה-DB שפורסם קודם לשורות שנוספו מאז ל-books_blacklist.txt. ספר ספריא שהבנייה הבאה
+          # חוסמת (למשל כשהטקסט המלא שלו חוזר כעותק אוצריא באיות ״) עדיין בתוכו, ושורות ForDB
+          # של הספר החדש נכשלו על "names a book by its former title". מסירים אותו מהעותק.
+          python3 .github/scripts/upgrade_released_db_for_validation.py dbdir/seforim.db \
+            --books-blacklist seforim-tool/generator/sefariasqlite/src/jvmMain/resources/books_blacklist.txt
 
           # עץ הספרייה שממנו נבנה ה-release מול העץ הנבדק: תיקייה שהתרוקנה מאז אינה
           # הופכת עוד לקטגוריה, אבל ב-DB הישן היא עדיין קיימת ולכן לא נתפסת בלעדיהם.
