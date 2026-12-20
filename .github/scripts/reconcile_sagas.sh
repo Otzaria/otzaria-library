@@ -274,6 +274,33 @@ dispatch_continuation() {
     -f saga_run_attempt="$saga_attempt" -f child_run_id="$child" "${@:6}"
 }
 
+# A run that concluded `cancelled` is an operator's decision: never rerun or relaunch it.
+# A runner shut down under the job is not. 0 = operator, 1 = not, 2 = unreadable.
+CANCELLED_AT=""
+child_cancelled_by_operator() {
+  local repo="$1" rid="$2" meta conclusion attempt jobs job notes=""
+  meta=$(gh api "repos/$repo/actions/runs/$rid" --jq '[(.conclusion//""),((.run_attempt//1)|tostring),(.updated_at//"")] | @tsv') || {
+    echo "::error::$SAGA_REF: cannot read the conclusion of run $rid" >&2; return 2; }
+  IFS=$'\t' read -r conclusion attempt CANCELLED_AT <<< "$meta"
+  [ "$conclusion" = cancelled ] || return 1
+  if jobs=$(gh api --paginate -X GET "repos/$repo/actions/runs/$rid/attempts/$attempt/jobs" -f per_page=100 \
+      --jq '.jobs[] | select(.conclusion=="cancelled") | .id' 2>/dev/null); then
+    for job in $jobs; do
+      [[ "$job" =~ ^[1-9][0-9]*$ ]] || continue
+      notes+=$(gh api --paginate -X GET "repos/$repo/check-runs/$job/annotations" -f per_page=100 \
+        --jq '.[].message' 2>/dev/null || true)
+      notes+=$'\n'
+    done
+  fi
+  ! grep -qiE 'received a shutdown signal|lost communication with the server' <<< "$notes"
+}
+
+report_cancelled() {
+  local label="$1" rid="$2"
+  report_stuck "$label $rid was cancelled, which is read as an operator's decision: it is neither rerun nor relaunched" "$CANCELLED_AT" \
+    ". To resume, dispatch saga-continue for this saga by hand; the child it starts replaces the cancelled one"
+}
+
 # Return a stage to service without creating an unbounded queue of identical
 # recovery callbacks, one per delivered tick.  Re-run one failed databaseId; keep
 # one active run; dispatch only when the fully-paginated exact-title query proves none.
@@ -300,7 +327,7 @@ dispatch_continuation() {
 # time.  2026-08-14T06:03Z re-delivered an S1 callback that had arrived normally
 # at 01:31Z the same morning, inside the same root attempt.
 ensure_continuation() {
-  local stage="$1" corr="$2" saga="$3" saga_attempt="$4" child="$5" title rows count rid run_attempt concluded
+  local stage="$1" corr="$2" saga="$3" saga_attempt="$4" child="$5" title rows count rid run_attempt concluded rc
   title="saga-continue stage=$stage correlation=$corr"
   if ! rows=$(TITLE="$title" SINCE="$SAGA_ATTEMPT_STARTED_AT" gh api --paginate -X GET \
       "repos/$REPO/actions/workflows/saga-continue.yml/runs" -f per_page=100 \
@@ -345,6 +372,11 @@ ensure_continuation() {
     fi
     return 1
   fi
+  child_cancelled_by_operator "$REPO" "$rid" && rc=0 || rc=$?
+  case "$rc" in
+    0) if report_cancelled "continuation" "$rid"; then return 2; fi; return 1 ;;
+    2) return 1 ;;
+  esac
   gh run rerun "$rid" -R "$REPO"
   echo "reran failed continuation $rid for $stage"
 }
@@ -432,7 +464,7 @@ relink_recoveries() {
 # 3 when it does not apply and the rerun policy decides.
 relaunch_seforim_child() {
   local rid="$1" ot_run="$2" corr="$3" saga="$4" saga_attempt="$5"
-  local meta failed_head failed_at ref control cmp relation touched n committed s1rows ids recovery since latest s1_attempt s1_at recovery_rows
+  local meta failed_head failed_at ref control cmp relation touched n committed s1rows ids recovery since latest s1_attempt s1_at recovery_rows cancel_rc
   local -a recovery_args=()
   meta=$(gh api "repos/Otzaria/SeforimLibrary/actions/runs/$rid" --jq '[.head_sha,(.updated_at//"")] | @tsv') || {
     echo "::error::$SAGA_REF: cannot read Seforim child $rid"; return 1; }
@@ -489,6 +521,11 @@ relaunch_seforim_child() {
     IFS=$'\t' read -r latest _ _ s1_at s1_attempt <<< "$latest"
     [[ "$s1_attempt" =~ ^[1-9][0-9]*$ ]] || {
       echo "::error::$SAGA_REF: relaunch continuation $latest has an invalid run_attempt"; return 1; }
+    child_cancelled_by_operator "$REPO" "$latest" && cancel_rc=0 || cancel_rc=$?
+    case "$cancel_rc" in
+      0) report_cancelled "relaunch continuation" "$latest"; return ;;
+      2) return 1 ;;
+    esac
     if [ "$s1_attempt" -lt "$MAX_RERUN_ATTEMPTS" ]; then
       gh run rerun "$latest" -R "$REPO" || {
         echo "::error::$SAGA_REF: cannot rerun relaunch continuation $latest"; return 1; }
@@ -532,6 +569,11 @@ handle_failed_seforim_child() {
     echo "::error::$SAGA_REF: cannot list LinkerToOtzaria relink-recovery runs; no recovery is dispatched"
     return 1
   fi
+  child_cancelled_by_operator Otzaria/SeforimLibrary "$rid" && rc=0 || rc=$?
+  case "$rc" in
+    0) report_cancelled "Seforim child" "$rid"; return ;;
+    2) return 1 ;;
+  esac
   set +e
   relaunch_seforim_child "$@"
   rc=$?
@@ -544,7 +586,12 @@ handle_failed_seforim_child() {
 # up to MAX_TRANSIENT_ATTEMPTS; a deterministic one never, since a rerun
 # replays the same head; an unclassifiable one once, up to MAX_RERUN_ATTEMPTS.
 rerun_failed_child() {
-  local repo="$1" rid="$2" label="$3" meta attempt concluded verdict kind evidence hint=""
+  local repo="$1" rid="$2" label="$3" meta attempt concluded verdict kind evidence hint="" cancel_rc
+  child_cancelled_by_operator "$repo" "$rid" && cancel_rc=0 || cancel_rc=$?
+  case "$cancel_rc" in
+    0) report_cancelled "$label" "$rid"; return ;;
+    2) return 1 ;;
+  esac
   meta=$(gh api "repos/$repo/actions/runs/$rid" --jq '[(.run_attempt|tostring),(.updated_at//"")] | @tsv') || {
     echo "::error::$SAGA_REF: cannot read the run attempt of $label $rid"; return 1; }
   IFS=$'\t' read -r attempt concluded <<< "$meta"
