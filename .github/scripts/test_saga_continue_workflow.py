@@ -23,6 +23,17 @@ class SagaContinueWorkflowContractTest(unittest.TestCase):
         self.assertIn("            .github/scripts\n", self.workflow)
         self.assertIn("            pipeline_result_contract.py\n", self.workflow)
 
+    def test_db_release_kind_comes_from_one_variable_in_s1_and_s2(self):
+        dispatch = self.step("Idempotently dispatch exact pinned Seforim build")
+        self.assertIn("SEFORIM_DB_PRERELEASE: ${{ vars.SEFORIM_DB_PRERELEASE }}", dispatch)
+        self.assertIn('prerelease="${SEFORIM_DB_PRERELEASE:-false}"', dispatch)
+        self.assertIn('-f prerelease="$prerelease"', dispatch)
+        verify = self.step("Validate Seforim result and every remote release byte")
+        self.assertIn("SEFORIM_DB_PRERELEASE: ${{ vars.SEFORIM_DB_PRERELEASE }}", verify)
+        self.assertIn('--prerelease "$prerelease"', verify)
+        for step in (dispatch, verify):
+            self.assertIn("case \"$prerelease\" in true|false) ;;", step)
+
     def test_s2_selects_the_canonical_child_then_checks_ancestry(self):
         step = self.step("Re-download authoritative Otzaria result for S2")
         self.assertIn("gh api --paginate", step)

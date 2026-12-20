@@ -21,15 +21,21 @@ REPO = "Otzaria/SeforimLibrary"
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 
 
-def release_assets(release: dict, expected_tag: str) -> dict:
-    """Validate one REST snapshot, including auxiliary assets, before classifying owners."""
+def release_assets(release: dict, expected_tag: str, prerelease: bool = False) -> dict:
+    """Validate one REST snapshot, including auxiliary assets, before classifying owners.
+
+    ``prerelease`` is what the saga asked the build to publish (SEFORIM_DB_PRERELEASE):
+    a DB whose schema the released application cannot read is held as a pre-release,
+    and the release must be exactly that, never a draft and never the other kind.
+    """
     if not isinstance(release, dict) or release.get("tag_name") != expected_tag:
         raise ownership.OwnershipError("remote release tag differs from the exact child result")
     if type(release.get("id")) is not int or release["id"] < 1:
         raise ownership.OwnershipError("remote release has no positive numeric ID")
-    if (release.get("draft") is not False or release.get("prerelease") is not False
+    if (release.get("draft") is not False or release.get("prerelease") is not prerelease
             or not isinstance(release.get("published_at"), str) or not release["published_at"]):
-        raise ownership.OwnershipError("remote DB release is not a published stable release")
+        kind = "pre-release" if prerelease else "stable release"
+        raise ownership.OwnershipError(f"remote DB release is not a published {kind}")
     assets = release.get("assets")
     if not isinstance(assets, list) or not assets:
         raise ownership.OwnershipError("remote release has no asset array")
@@ -56,9 +62,9 @@ def release_assets(release: dict, expected_tag: str) -> dict:
     return remote
 
 
-def verify(result: dict, release: dict, work: Path) -> str:
+def verify(result: dict, release: dict, work: Path, prerelease: bool = False) -> str:
     contract.validate_seforim_result(result)
-    remote = release_assets(release, result["release_tag"])
+    remote = release_assets(release, result["release_tag"], prerelease)
     signed = {asset["name"]: (asset["size"], asset["sha256"]) for asset in result["assets"]}
     for name, (size, digest) in signed.items():
         ownership.expect_remote(remote, name, size, digest, "signed DB")
@@ -84,11 +90,13 @@ def main(argv=None) -> int:
     parser.add_argument("--sha256", required=True, type=Path)
     parser.add_argument("--release", required=True, type=Path)
     parser.add_argument("--work", required=True, type=Path)
+    parser.add_argument("--prerelease", choices=("true", "false"), default="false",
+                        help="the kind of release S1 asked for (SEFORIM_DB_PRERELEASE)")
     args = parser.parse_args(argv)
     try:
         result = contract.verify_sidecar(args.result, args.sha256, contract.validate_seforim_result)
         release = contract.load_json(args.release, require_canonical=False)
-        summary = verify(result, release, args.work)
+        summary = verify(result, release, args.work, args.prerelease == "true")
     except (contract.ContractError, ownership.OwnershipError, ValueError, OSError,
             subprocess.CalledProcessError) as error:
         print(f"::error::{error}")

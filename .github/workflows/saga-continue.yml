@@ -289,11 +289,20 @@ jobs:
           PRIVATE_REPO: ${{ vars.PRIVATE_BOOKS_REPO }}
           PRIVATE_TAG: ${{ vars.PRIVATE_BOOKS_TAG }}
           PRIVATE_ASSET_SHA: ${{ vars.PRIVATE_BOOKS_ASSET_SHA256 }}
+          # "true" while the producer's DB schema is newer than the released application
+          # reads (schema 8 before its application release): publish the DB as a GitHub
+          # pre-release, out of the manifest, the announcement and the users' updates.
+          # Empty = "false". S2 holds the release to the same value.
+          SEFORIM_DB_PRERELEASE: ${{ vars.SEFORIM_DB_PRERELEASE }}
           RELINK_RECOVERY_RUN_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.relink_recovery_run_id || '' }}
         shell: bash
         run: |
           set -euo pipefail
           title="manual-generate-release correlation=$CORRELATION_ID"
+          prerelease="${SEFORIM_DB_PRERELEASE:-false}"
+          case "$prerelease" in true|false) ;; *)
+            echo "::error::SEFORIM_DB_PRERELEASE must be true, false or empty, not '$prerelease'"; exit 1 ;; esac
+          echo "Seforim DB release kind: $([ "$prerelease" = true ] && echo pre-release || echo final)"
           recovery_args=()
           if [ -n "$RELINK_RECOVERY_RUN_ID" ]; then
             [[ "$RELINK_RECOVERY_RUN_ID" =~ ^[1-9][0-9]*$ ]] || {
@@ -341,7 +350,8 @@ jobs:
             -f fordb_tag="$FORDB_TAG" -f fordb_archive_sha256="$FORDB_ARCHIVE_SHA" \
             -f expected_links_commit="$EXPECTED_COMMIT" -f otzaria_target_commit="$EXPECTED_COMMIT" \
             -f correlation_id="$CORRELATION_ID" -f saga_run_id="$SAGA_RUN_ID" \
-            -f saga_run_attempt="$SAGA_RUN_ATTEMPT" "${private_args[@]}" "${recovery_args[@]}"
+            -f saga_run_attempt="$SAGA_RUN_ATTEMPT" -f prerelease="$prerelease" \
+            "${private_args[@]}" "${recovery_args[@]}"
           echo "Seforim child submission accepted; S1 complete."
       - name: Re-download authoritative Otzaria result for S2
         id: s2_otzaria
@@ -385,8 +395,13 @@ jobs:
       - name: Validate Seforim result and every remote release byte
         if: needs.resolve.outputs.stage == 's2' && steps.stage_gate.outputs.done != 'true'
         shell: bash
+        env:
+          SEFORIM_DB_PRERELEASE: ${{ vars.SEFORIM_DB_PRERELEASE }}
         run: |
           set -euo pipefail
+          prerelease="${SEFORIM_DB_PRERELEASE:-false}"
+          case "$prerelease" in true|false) ;; *)
+            echo "::error::SEFORIM_DB_PRERELEASE must be true, false or empty, not '$prerelease'"; exit 1 ;; esac
           rm -rf build-result build-release-check && mkdir build-result build-release-check
           gh release download "pipeline-result-run-$CALLBACK_CHILD_RUN_ID-$CALLBACK_CHILD_RUN_ATTEMPT" \
             -R Otzaria/SeforimLibrary -p pipeline-result.json -p pipeline-result.sha256 -D build-result
@@ -412,7 +427,8 @@ jobs:
           gh api "repos/Otzaria/SeforimLibrary/releases/tags/$release_tag" > build-release-check/release.json
           python3 .github/scripts/verify_saga_seforim_release.py \
             --result build-result/pipeline-result.json --sha256 build-result/pipeline-result.sha256 \
-            --release build-release-check/release.json --work build-release-check/proofs
+            --release build-release-check/release.json --work build-release-check/proofs \
+            --prerelease "$prerelease"
           mkdir saga-complete
           jq -cS -n --arg correlation_id "$CORRELATION_ID" --arg correlation_sha256 "$CORRELATION_SHA" \
             --argjson saga_run_id "$SAGA_RUN_ID" --argjson seforim_run_id "$CALLBACK_CHILD_RUN_ID" \

@@ -147,11 +147,11 @@ class Release:
         stdout.write(self.blobs[int(endpoint[len(prefix):])])
 
 class VerifySagaSeforimReleaseTest(unittest.TestCase):
-    def verify(self, fixture):
+    def verify(self, fixture, prerelease=False):
         with tempfile.TemporaryDirectory() as directory, patch.object(
             check.ownership.subprocess, "run", side_effect=fixture.download
         ):
-            return check.verify(fixture.result, fixture.release, Path(directory))
+            return check.verify(fixture.result, fixture.release, Path(directory), prerelease)
 
     def refused(self, fixture, message):
         with self.assertRaisesRegex((ValueError, check.ownership.OwnershipError), message):
@@ -278,6 +278,17 @@ class VerifySagaSeforimReleaseTest(unittest.TestCase):
                 fixture = Release()
                 fixture.release.update(change)
                 self.refused(fixture, "release")
+
+    def test_requested_prerelease_must_be_exactly_a_prerelease(self):
+        fixture = Release()
+        fixture.release["prerelease"] = True
+        self.assertEqual(self.verify(fixture, prerelease=True), "17 DB, 0 index, 0 announcement")
+        with self.assertRaisesRegex(check.ownership.OwnershipError, "not a published pre-release"):
+            self.verify(Release(), prerelease=True)
+        fixture = Release()
+        fixture.release.update({"prerelease": True, "draft": True})
+        with self.assertRaisesRegex(check.ownership.OwnershipError, "not a published pre-release"):
+            self.verify(fixture, prerelease=True)
 
     def test_cli_verifies_sidecar_before_any_download(self):
         fixture = Release()
