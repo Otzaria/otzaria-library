@@ -440,7 +440,7 @@ class ReconcileSagasContractTest(unittest.TestCase):
         helper = source.split("report_stuck() {", 1)[1].split("\n}\n", 1)[0]
         self.assertIn('echo "::error::$SAGA_REF: $message; awaiting operator recovery$hint"', helper)
         self.assertIn("return 1", helper)
-        rerun = source.split("rerun_failed_child() {", 1)[1].split("\n}\n", 1)[0]
+        rerun = source.split("rerun_inspected_child() {", 1)[1].split("\n}\n", 1)[0]
         self.assertIn('report_stuck "$label $rid exhausted the bounded', rerun)
         self.assertIn('report_stuck "continuation $rid exhausted', source)
         self.assertNotIn('echo "::warning::$label $rid exhausted', source)
@@ -450,7 +450,7 @@ class ReconcileSagasContractTest(unittest.TestCase):
             "gh() {\n"
             "  case \"$*\" in\n"
             "    *sync-manual-links.yml/runs*) printf '' ;;\n"
-            "    *actions/runs/33282121922*) printf '2\\n' ;;\n"
+            "    *actions/runs/33282121922*) printf 'failure\\t2\\t2026-09-17T10:00:00Z\\t-\\n' ;;\n"
             "    *) printf 'RERAN\\n' ;;\n"
             "  esac\n"
             "}\n"
@@ -475,7 +475,7 @@ class ReconcileSagasContractTest(unittest.TestCase):
             "gh() {\n"
             "  case \"$*\" in\n"
             "    *sync-manual-links.yml/runs*) printf '' ;;\n"
-            "    *actions/runs/35284011355*) printf '2\\t" + concluded + "\\n' ;;\n"
+            "    *actions/runs/35284011355*) printf 'failure\\t2\\t" + concluded + "\\t-\\n' ;;\n"
             "    *) printf 'RERAN\\n' ;;\n"
             "  esac\n"
             "}\n"
@@ -1206,6 +1206,7 @@ class SmarterRecoveryTest(unittest.TestCase):
                                       "printf 'STATUS=%s\\n' \"$?\"\n")
         self.assertIn("STATUS=1", result.stdout, out)
         self.assertIn("Otzaria child 31 was cancelled", out)
+        self.assertIn("gh run rerun 31 -R Otzaria/otzaria-library (all jobs, without --failed)", out)
         self.assertNotIn("RERAN", out)
 
     def test_a_cancelled_continuation_is_not_rerun(self):
@@ -1220,6 +1221,7 @@ class SmarterRecoveryTest(unittest.TestCase):
             "printf 'STATUS=%s\\n' \"$?\"\n")
         self.assertIn("STATUS=1", result.stdout, out)
         self.assertIn("continuation 5 was cancelled", out)
+        self.assertIn("gh run rerun 5 -R Otzaria/otzaria-library (all jobs, without --failed)", out)
         self.assertNotIn("RERAN", out)
         self.assertNotIn("DISPATCHED", out)
 
@@ -1238,8 +1240,120 @@ class SmarterRecoveryTest(unittest.TestCase):
         self.recoveries()
         result, out = self.run_snippet(setup + "relaunch_seforim_child 47 77 corr 47197456927 2\n")
         self.assertIn("relaunch continuation 5 was cancelled", out)
+        self.assertIn("gh run rerun 5 -R Otzaria/otzaria-library (all jobs, without --failed)", out)
         self.assertNotIn("RERAN", out)
         self.assertNotIn("DISPATCHED", out)
+
+    def test_cancelled_continuation_at_its_retry_limit_still_explains_how_to_resume(self):
+        self.cancelled_run()
+        self.fixture("run", {"conclusion": "cancelled", "run_attempt": 2,
+                             "updated_at": "2026-09-17T10:00:00Z"})
+        self.fixture("s1", {"workflow_runs": [{
+            "id": 5, "display_title": "saga-continue stage=seforim-published correlation=corr",
+            "created_at": "2026-09-17T09:00:00Z", "updated_at": "2026-09-17T10:00:00Z",
+            "status": "completed", "conclusion": "cancelled", "run_attempt": 2}]})
+        command = ("SAGA_ATTEMPT_STARTED_AT=2026-09-17T08:00:00Z\n"
+                   "ensure_continuation seforim-published corr 47197456927 2 31\n"
+                   "printf 'STATUS=%s\\n' \"$?\"\n")
+        first, out = self.run_snippet(command)
+        self.assertIn("STATUS=1", first.stdout, out)
+        self.assertIn("gh run rerun 5 -R Otzaria/otzaria-library", out)
+        self.assertNotIn("exhausted", out)
+        second, out = self.run_snippet(command)
+        self.assertIn("STATUS=2", second.stdout, out)
+        self.assertNotIn("RERAN", out)
+        self.assertNotIn("DISPATCHED", out)
+
+    def test_operator_can_resume_the_same_seforim_run_at_the_same_head(self):
+        """A manual S1 dispatch cannot replace a cancelled child at this head.
+        The offered recovery must rerun that child, then allow S2 to proceed."""
+        self.cancelled_run()
+        setup = self.children(("47", "completed", "cancelled", FAILED_HEAD))
+        self.recoveries()
+        result, out = self.run_snippet(setup + "handle_failed_seforim_child 47 77 corr 47197456927 2\n")
+        self.assertIn("gh run rerun 47 -R Otzaria/SeforimLibrary (all jobs, without --failed)", out)
+        self.assertNotIn("dispatch saga-continue", out)
+        self.assertNotIn("RERAN", out)
+        self.assertNotIn("DISPATCHED", out)
+
+        # GitHub's state after the operator executes that full rerun successfully:
+        # the databaseId and control head stay the same; only the attempt changes.
+        self.fixture("sef", {"workflow_runs": [{
+            "id": 47, "display_title": "manual-generate-release correlation=corr",
+            "status": "completed", "conclusion": "success", "head_sha": FAILED_HEAD}]})
+        self.fixture("cmp", {"status": "identical"})
+        self.fixture("run", {"conclusion": "success", "run_attempt": 2,
+                             "head_sha": FAILED_HEAD, "updated_at": "2026-09-17T12:00:00Z"})
+        self.fixture("s1", {"workflow_runs": []})
+        result, out = self.run_snippet(
+            "child=$(find_seforim_child 'manual-generate-release correlation=corr' '" + FAILED_HEAD + "')\n"
+            "printf 'CHILD=%s\\n' \"$child\"\n"
+            "ensure_continuation seforim-published corr 47197456927 2 \"$child\"\n")
+        self.assertEqual(result.returncode, 0, out)
+        self.assertIn("CHILD=47", out)
+        self.assertIn("-f stage=seforim-published", out)
+        self.assertIn("-f child_run_id=47", out)
+        self.assertNotIn("manual-generate-release.yml -R", out)
+
+    def test_new_operator_attempt_is_inspected_again_on_the_next_tick(self):
+        self.cancelled_run()
+        setup = self.children(("47", "completed", "cancelled", FAILED_HEAD))
+        self.recoveries()
+        _, out = self.run_snippet(setup + "handle_failed_seforim_child 47 77 corr 47197456927 2\n")
+        self.assertIn("was cancelled", out)
+        self.fixture("run", {"conclusion": "failure", "run_attempt": 2,
+                             "head_sha": FAILED_HEAD, "updated_at": "2026-09-17T12:00:00Z"})
+        self.fixture("ref", {"object": {"sha": FAILED_HEAD}})
+        self.fixture("log", TLS_LOG)
+        self.fixture("jobs", {"jobs": []})
+        _, out = self.run_snippet(setup + "handle_failed_seforim_child 47 77 corr 47197456927 2\n")
+        self.assertIn("RERAN run rerun 47 -R Otzaria/SeforimLibrary", out)
+        self.assertIn("next attempt 3", out)
+        self.assertNotIn("operator's decision", out)
+
+    def test_failed_child_metadata_and_cancellation_annotations_are_read_once_per_handler(self):
+        for conclusion, annotations in (("failure", []), ("cancelled", self.SHUTDOWN_NOTE)):
+            with self.subTest(conclusion=conclusion):
+                self.cancelled_run(conclusion=conclusion, annotations=annotations)
+                setup = self.children(("47", "completed", conclusion, FAILED_HEAD))
+                self.recoveries()
+                self.fixture("ref", {"object": {"sha": FAILED_HEAD}})
+                self.fixture("log", "")
+                calls = Path(self.fixture("calls", ""))
+                _, out = self.run_snippet(setup + "handle_failed_seforim_child 47 77 corr 47197456927 2\n")
+                self.assertIn("RERAN run rerun 47", out)
+                reads = calls.read_text().splitlines()
+                self.assertEqual(sum("api repos/Otzaria/SeforimLibrary/actions/runs/47 --jq " in line
+                                     for line in reads), 1, reads)
+                self.assertEqual(sum("/check-runs/5/annotations" in line for line in reads),
+                                 int(conclusion == "cancelled"), reads)
+
+    def test_shutdown_detection_stops_reading_unneeded_job_annotations(self):
+        self.cancelled_run(annotations=self.SHUTDOWN_NOTE)
+        self.fixture("jobs", {"jobs": [{"id": 5, "conclusion": "cancelled"},
+                                       {"id": 6, "conclusion": "cancelled"}]})
+        calls = Path(self.fixture("calls", ""))
+        result, out = self.run_snippet("child_cancelled_by_operator Otzaria/SeforimLibrary 47; printf 'RC=%s\\n' \"$?\"\n")
+        self.assertIn("RC=1", result.stdout, out)
+        self.assertNotIn("/check-runs/6/annotations", calls.read_text())
+
+    def test_missing_annotations_do_not_authorize_recovery(self):
+        self.cancelled_run()
+        Path(self.env["FX_ANN"]).unlink()
+        result, out = self.run_snippet("rerun_failed_child Otzaria/otzaria-library 31 'Otzaria child'\n")
+        self.assertEqual(result.returncode, 1, out)
+        self.assertIn("was cancelled", out)
+        self.assertNotIn("RERAN", out)
+
+    def test_invalid_cancelled_run_metadata_fails_closed(self):
+        for attempt, updated in ((0, "2026-09-17T10:00:00Z"), (1, "")):
+            with self.subTest(attempt=attempt, updated=updated):
+                self.fixture("run", {"conclusion": "cancelled", "run_attempt": attempt,
+                                     "updated_at": updated})
+                result, out = self.run_snippet("rerun_failed_child Otzaria/otzaria-library 31 'Otzaria child'\n")
+                self.assertEqual(result.returncode, 1, out)
+                self.assertIn("invalid attempt/time metadata", out)
+                self.assertNotIn("RERAN", out)
 
 
 class ObservationStateTest(unittest.TestCase):
