@@ -326,11 +326,33 @@ jobs:
             previous_candidates="$current_candidates"
           done
           [[ "$stable" == true ]] || { echo "Release listing kept changing; retry the run" >&2; exit 1; }
+          # A cancelled job or a dead runner never reaches the cleanup after the uploads,
+          # and the draft it leaves without all four assets would fail every retry of
+          # this commit.  Attempts of one run never overlap, so an earlier attempt's
+          # incomplete draft has no writer.  Any other draft goes to the gates below.
+          abandoned_draft() {
+            jq -e --arg run "$GITHUB_RUN_ID" --argjson attempt "$GITHUB_RUN_ATTEMPT" --arg commit "$EXPECTED_COMMIT" '
+              . as $release
+              | .draft == true and .target_commitish == $commit
+                and any(range(1; $attempt); "library-links-\($run)-\(.)-\($commit[:12])" == $release.tag_name)
+                and ["otzaria_latest.zip", "otzaria_dicta_latest.zip", "talmud_bavli_latest.tar.zst",
+                     "otzaria_release_provenance.json"] - [.assets[] | select(.state == "uploaded") | .name] != []
+            ' > /dev/null
+          }
           while IFS= read -r release_json; do
             IFS=$'\t' read -r release_id tag is_draft target_commitish < <(
               jq -r '[.id, .tag_name, .draft, .target_commitish] | @tsv' <<< "$release_json")
             [[ -n "$release_id" ]] || continue
             [[ "$release_id" =~ ^[1-9][0-9]*$ ]]
+            if abandoned_draft <<< "$release_json"; then
+              # The listing is a snapshot: delete only what is still abandoned now.
+              gh api "repos/${GITHUB_REPOSITORY}/releases/$release_id" > recovery/abandoned-draft.json
+              if abandoned_draft < recovery/abandoned-draft.json; then
+                echo "::warning::deleting incomplete draft $tag ($release_id), left by an earlier attempt of this run"
+                gh api --method DELETE "repos/${GITHUB_REPOSITORY}/releases/$release_id" > /dev/null
+                continue
+              fi
+            fi
             encoded_tag="$(jq -rn --arg value "$tag" '$value|@uri')"
             tag_target="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${encoded_tag}" --jq '.object.sha' 2>/dev/null)" \
               || tag_target=""  # gh prints a 404 body on stdout
