@@ -200,7 +200,7 @@ class SagaWorkflowContractTest(unittest.TestCase):
         workflow = self.workflow("update-library.yml")
         self.assertIn(
             'tag_target="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${encoded_tag}" '
-            "--jq '.object.sha' 2>/dev/null || true)\"",
+            "--jq '.object.sha' 2>/dev/null)\"",
             workflow,
         )
         self.assertIn('if [[ "$is_draft" != true && -z "$tag_target" ]]; then', workflow)
