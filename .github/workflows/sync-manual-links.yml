@@ -146,11 +146,18 @@ jobs:
         # therefore cannot be removed here without giving up full
         # history - an operator decision, not a logging one.  Every *explicit*
         # fetch below carries --no-tags instead.
+        # A refresh reads the links roots and the root files, not the 5 GB of books.  The
+        # next step adds the roots; migrate also reads books and stays a full checkout.
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
           lfs: true
+          sparse-checkout: ${{ inputs.mode == 'refresh' && '.github' || '' }}
           persist-credentials: false
+
+      - name: Check out the links roots of a refresh
+        if: inputs.mode == 'refresh'
+        run: bash .github/scripts/checkout_links_roots.sh .
 
       - uses: actions/setup-python@v6
         with:
@@ -302,7 +309,12 @@ jobs:
             worktree="$RUNNER_TEMP/otzaria-attempt-$attempt"
             output="$RUNNER_TEMP/manual-links-output-$attempt"
             rm -rf "$worktree" "$output"
-            git worktree add --detach "$worktree" origin/main
+            if [[ "$MODE" == refresh ]]; then
+              git worktree add --no-checkout --detach "$worktree" origin/main
+              bash .github/scripts/checkout_links_roots.sh "$worktree"
+            else
+              git worktree add --detach "$worktree" origin/main
+            fi
             mkdir "$output"
 
             ./seforim-tool/gradlew -p seforim-tool :sefariasqlite:refreshManualLinks \
