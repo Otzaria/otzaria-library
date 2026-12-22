@@ -231,6 +231,33 @@ jobs:
           git fetch --no-tags origin "$branch"
           git merge-base --is-ancestor "$TOOL_SHA" "origin/$branch"
 
+      # The compile of the refresh tool from nothing took 141 and 173 s.  update-fordb.yml
+      # and validate-fordb-book-names.yml already save a Gradle cache of the same tool, so
+      # read it here, with the same JVM: another one would not match its entries.  Restore
+      # only.  A miss is a compile from nothing, as before.
+      - name: Set up Java 25 for the updater tool
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Restore Gradle cache
+        id: gradle-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-seforim-${{ runner.os }}-${{ steps.tool.outputs.sha }}
+          restore-keys: |
+            gradle-seforim-${{ runner.os }}-
+
+      # A download or an extraction that breaks is only a warning in actions/cache, and
+      # it can leave half of the files behind.  The matched key is set only at the end.
+      - name: Discard a Gradle cache that was not fully restored
+        if: steps.gradle-cache.outputs.cache-matched-key == ''
+        run: rm -rf ~/.gradle/caches ~/.gradle/wrapper
+
       - name: Preflight resources before downloading the export
         shell: bash
         run: |
