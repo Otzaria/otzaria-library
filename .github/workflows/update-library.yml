@@ -268,8 +268,22 @@ jobs:
         run: |
           python3 -m unittest -v test_manual_links_packaging.py test_verify_packaging_toolchain.py
           python3 verify_packaging_toolchain.py
-          bash create_release_archives.sh
-          bash create_auxiliary_archives.sh
+          # Neither script reads anything the other writes.  The auxiliary one (about a
+          # third of the main one's time) goes to a log so that the outputs do not mix,
+          # and it is waited for even when the main one fails.
+          auxiliary_log="$RUNNER_TEMP/otzaria-auxiliary-archives.log"
+          bash create_auxiliary_archives.sh > "$auxiliary_log" 2>&1 &
+          auxiliary_pid=$!
+          archives_ok=true
+          bash create_release_archives.sh || archives_ok=false
+          wait "$auxiliary_pid" || archives_ok=false
+          echo "::group::Auxiliary archives (Dicta, Talmud Bavli)"
+          cat "$auxiliary_log"
+          echo "::endgroup::"
+          if [[ "$archives_ok" != true ]]; then
+            echo "::error::building the release archives failed; see the output above"
+            exit 1
+          fi
       # This verifier belongs to the running workflow, not to the historical
       # target being replayed (which may predate the helper entirely).
       - name: Load release verifier from the exact workflow commit
