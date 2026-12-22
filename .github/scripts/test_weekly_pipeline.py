@@ -447,7 +447,7 @@ class WorkflowContractTest(unittest.TestCase):
         document = yaml.safe_load(workflow_text())
         job = document["jobs"]["orchestrate"]
         self.assertEqual(job["timeout-minutes"], 240)
-        self.assertEqual(job["steps"][1]["name"], STEP)
+        self.assertEqual(job["steps"][-1]["name"], STEP)
 
     def test_the_dead_fifth_argument_is_gone_from_the_only_caller(self):
         """find_exact_workflow_run.sh reads $1-$4; the head threaded a computed

@@ -1203,6 +1203,20 @@ class SmarterRecoveryTest(unittest.TestCase):
         self.assertNotIn("DISPATCHED", out)
         self.assertNotIn("RERAN", out)
 
+    def test_a_stuck_saga_is_listed_for_a_person_on_every_tick_but_a_cancel_is_not(self):
+        listed = Path(self.tmp.name) / "stuck.md"
+        self.env["SAGA_ALERT_FILE"] = str(listed)
+        bodies = []
+        for _ in range(2):  # announced, then quiet: still waiting for a person
+            self.run_snippet("report_stuck 'child 7 failed' 2026-09-17T10:00:00Z '. Fix it'\n")
+            bodies.append(listed.read_text(encoding="utf-8"))
+            listed.unlink()
+        self.assertEqual(bodies[0], bodies[1])
+        self.assertIn("saga=47197456927", bodies[0])
+        self.assertIn("child 7 failed. Fix it", bodies[0])
+        self.run_snippet("CANCELLED_AT=2026-09-17T10:00:00Z\nreport_cancelled 'Seforim child' 7 Otzaria/SeforimLibrary\n")
+        self.assertFalse(listed.exists())
+
     def test_a_shutdown_cancelled_child_still_goes_to_the_rerun_policy(self):
         self.cancelled_run(annotations=self.SHUTDOWN_NOTE)
         setup = self.children(("47", "completed", "cancelled", FAILED_HEAD))

@@ -12,6 +12,7 @@ on:
 permissions:
   contents: read
   actions: write
+  issues: write
 
 concurrency:
   group: reconcile-sagas
@@ -52,10 +53,27 @@ jobs:
         continue-on-error: true
         run: python3 .github/scripts/test_reconcile_sagas.py
       - name: Reconcile every open retained saga
+        id: reconcile
         env:
           GH_TOKEN: ${{ secrets.PIPELINE_TOKEN }}
           SAGA_RECONCILE_STATE_FILE: ${{ runner.temp }}/saga-reconciler/observations.json
+          SAGA_ALERT_FILE: ${{ runner.temp }}/stuck-sagas.md
         run: bash .github/scripts/reconcile_sagas.sh
+      # A red scheduled run notifies one account at most; an issue reaches everyone who
+      # watches the repository, and stays open for as long as somebody is needed.
+      - name: Keep one issue open while a saga needs a person
+        if: always() && steps.reconcile.outcome != 'skipped'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.reconcile.outcome }}
+          ALERT_FILE: ${{ runner.temp }}/stuck-sagas.md
+        run: |
+          # This tick is running, so the guard is on: close weekly-pipeline's alert.
+          bash .github/scripts/pipeline_alert.sh "מנגנון ההתאוששות של הבנייה השבועית כבוי" /dev/null
+          # A tick that failed before it found anything proves nothing about an open issue.
+          if [ "$OUTCOME" != success ] && [ ! -s "$ALERT_FILE" ]; then exit 0; fi
+          bash .github/scripts/pipeline_alert.sh "הבנייה השבועית תקועה ומחכה לטיפול" "$ALERT_FILE"
       # The first observation intentionally fails the job. Save it on that path
       # too, or every cold hosted runner would announce the same state again.
       - name: Save reconciler observations even after a failed tick

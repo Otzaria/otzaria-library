@@ -151,6 +151,7 @@ jobs:
             test_manual_links_observability \
             test_sync_sparse_checkout \
             test_reconcile_sagas \
+            test_pipeline_alert \
             test_release_consumers \
             test_release_asset_checks \
             test_saga_continue_workflow \

@@ -307,7 +307,7 @@ child_cancelled_by_operator() {
 
 report_cancelled() {
   local label="$1" rid="$2" repo="$3"
-  report_stuck "$label $rid was cancelled, which is read as an operator's decision: it is neither rerun nor relaunched" "$CANCELLED_AT" \
+  SAGA_ALERT_FILE='' report_stuck "$label $rid was cancelled, which is read as an operator's decision: it is neither rerun nor relaunched" "$CANCELLED_AT" \
     ". To resume, manually re-run this cancelled run: gh run rerun $rid -R $repo (all jobs, without --failed). The reconciler will follow its new attempt"
 }
 
@@ -362,6 +362,7 @@ ensure_continuation() {
     # scheduled failure forever; a deliberately dispatched recovery will be
     # discovered normally on the next tick.
     echo "::warning::$SAGA_REF: exact continuation succeeded but its downstream stage product is missing; saga is paused for operator recovery"
+    alert "$SAGA_REF: the $stage continuation succeeded but its product is missing, so the saga is paused"
     return 2
   fi
   if printf '%s\n' "$rows" | awk -F'\t' '$2!="completed" {bad=1} END{exit bad}'; then :; else
@@ -400,11 +401,18 @@ summary() {
   [ -z "${GITHUB_STEP_SUMMARY:-}" ] || printf -- '- %s\n' "$*" >> "$GITHUB_STEP_SUMMARY"
 }
 
+# The states still waiting for a person after this tick; the workflow keeps one issue
+# in step with this file. An operator's own cancel is not listed: they already know.
+alert() {
+  [ -z "${SAGA_ALERT_FILE:-}" ] || printf -- '- %s\n' "$*" >> "$SAGA_ALERT_FILE"
+}
+
 # A state no tick can clear is announced, then left alone: red on the first tick
 # that sees it, a warning naming it on every tick after.  0 = quieted, 1 = red.
 report_stuck() {
   local message="$1" concluded="$2" hint="${3:-}"
   summary "$SAGA_REF: $message$hint"
+  alert "$SAGA_REF: $message$hint"
   if observation seen-alert "$REPO" "$SAGA_REF" "$SAGA_ATTEMPT_STARTED_AT" "${SAGA_RECOVERY_CONTEXT:-}" "$message" "$concluded" "$hint"; then
     echo "::warning::$SAGA_REF: $message at $concluded; still awaiting operator recovery (this exact state was announced)$hint"
     QUIETED=$((QUIETED+1))
