@@ -15,6 +15,7 @@ workflow, which cannot be executed here.
 import copy
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -30,6 +31,7 @@ CHAIN_SUMMARY = HERE / "sefaria_chain_summary.sh"
 SAMPLE = HERE / "manual_links_refresh_report.sample.json"
 SYNC_WORKFLOW = WORKFLOWS / "sync-manual-links.yml"
 FORDB_WORKFLOW = WORKFLOWS / "validate-fordb-book-names.yml"
+FORDB_RELEASE_WORKFLOW = WORKFLOWS / "update-fordb.yml"
 
 # `.manual-links-refresh-complete` of run 33990185407 attempt 1 pins the report it
 # describes; the fixture is that exact asset, so the schema under test is the real one.
@@ -464,6 +466,70 @@ class PackagingSummaryLineTest(ScriptTestCase):
         tool stopped emitting, they do not swallow an unreadable gate result."""
         result = self.render("this is not json")
         self.assertNotEqual(result.returncode, 0, result.stdout)
+
+
+class GradleCacheTest(unittest.TestCase):
+    """The refresh may start from the Gradle cache that update-fordb.yml saves.
+
+    A cache entry is found by its key AND its literal path list, and a compiled
+    class is reused only by the same JVM, so all of these must stay equal."""
+
+    RESTORE = "Restore Gradle cache"
+    DISCARD = "Discard a Gradle cache that was not fully restored"
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import yaml
+        except ImportError:  # pragma: no cover - PyYAML is not a repo dependency
+            raise unittest.SkipTest("PyYAML is not installed")
+        cls.sync = yaml.safe_load(sync_text())["jobs"]["sync-and-commit"]["steps"]
+        fordb = yaml.safe_load(FORDB_RELEASE_WORKFLOW.read_text(encoding="utf-8"))
+        cls.fordb = fordb["jobs"]["publish-fordb"]["steps"]
+
+    def only(self, steps, action):
+        found = [step for step in steps if step.get("uses", "").startswith(action + "@")]
+        self.assertEqual(len(found), 1, action)
+        return found[0]
+
+    def position(self, name):
+        names = [step.get("name") for step in self.sync]
+        self.assertEqual(names.count(name), 1, name)
+        return names.index(name)
+
+    def test_the_cache_is_the_one_update_fordb_saves(self):
+        mine, theirs = (self.only(steps, "actions/cache/restore") for steps in (self.sync, self.fordb))
+        saved = self.only(self.fordb, "actions/cache/save")
+        self.assertEqual((mine["uses"], mine["with"]), (theirs["uses"], theirs["with"]))
+        self.assertEqual({key: mine["with"][key] for key in ("path", "key")}, saved["with"])
+
+    def test_the_jvm_is_the_one_update_fordb_uses(self):
+        mine, theirs = (self.only(steps, "actions/setup-java") for steps in (self.sync, self.fordb))
+        self.assertEqual((mine["uses"], mine["with"]), (theirs["uses"], theirs["with"]))
+
+    def test_everything_is_in_place_before_the_refresh(self):
+        java = self.sync.index(self.only(self.sync, "actions/setup-java"))
+        self.assertLess(self.position("Resolve one authorized Seforim tool commit"), self.position(self.RESTORE))
+        self.assertEqual(self.position(self.RESTORE) + 1, self.position(self.DISCARD))
+        self.assertLess(max(java, self.position(self.DISCARD)), self.position(REFRESH_STEP))
+
+    def test_the_sync_never_saves_a_cache(self):
+        self.assertEqual(re.findall(r"uses: (actions/cache\S*)@", sync_text()), ["actions/cache/restore"])
+
+    def test_a_miss_or_a_broken_restore_is_the_build_from_nothing(self):
+        """The restore step only warns when the archive breaks in the middle, and
+        reports a matched key only after a complete restore."""
+        restore, discard = (self.sync[self.position(name)] for name in (self.RESTORE, self.DISCARD))
+        self.assertNotIn("fail-on-cache-miss", restore["with"])
+        self.assertEqual(
+            discard["if"], "steps.%s.outputs.cache-matched-key == ''" % restore["id"])
+        with tempfile.TemporaryDirectory(prefix="gradle-home-") as home:
+            for name in ("caches/partial", "wrapper/partial", "gradle.properties"):
+                path = Path(home) / ".gradle" / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("x", encoding="utf-8")
+            subprocess.run(["bash", "-e", "-c", discard["run"]], env=dict(os.environ, HOME=home), check=True)
+            self.assertEqual([path.name for path in (Path(home) / ".gradle").iterdir()], ["gradle.properties"])
 
 
 class SyncWorkflowContractTest(unittest.TestCase):
