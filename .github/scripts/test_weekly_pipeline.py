@@ -400,10 +400,11 @@ class WholeStepTest(unittest.TestCase):
 
     CLAIM = "SefariaExport succeeded and dispatched exact manual-link synchronization"
 
-    def orchestrate(self, dispatch_step_conclusion):
+    def orchestrate(self, dispatch_step_conclusion, prepare="success"):
         stub = (
             "bash() {\n"
             '  case "$*" in\n'
+            "    *find_exact_workflow_run.sh*update-library.yml*) echo 111 ;;\n"
             "    *find_exact_workflow_run.sh*) echo 33987363603 ;;\n"
             '    *) command bash "$@" ;;\n'
             "  esac\n"
@@ -412,13 +413,29 @@ class WholeStepTest(unittest.TestCase):
             '  case "$*" in\n'
             "    *commits/main*|*commits/master*) echo deadbeefdeadbeefdeadbeefdeadbeefdeadbeef ;;\n"
             '    *"workflow run"*) echo "DISPATCHED" ;;\n'
+            '    *"run cancel"*) echo "CANCELLED $*" ;;\n'
             f"    *\"/jobs?per_page=100\"*) printf '{dispatch_step_conclusion}\\n' ;;\n"
+            f"    *\"actions/runs/111\"*) printf 'completed:{prepare}\\n' ;;\n"
             "    *\"actions/runs/\"*) printf 'completed:success\\n' ;;\n"
             "    *) return 99 ;;\n"
             "  esac\n"
             "}\n"
         )
         return run_whole_step(stub)
+
+    def test_the_export_does_not_wait_for_the_preparation(self):
+        """Six minutes of every cycle: the export reads nothing from this repository."""
+        result = self.orchestrate("success")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertLess(result.stdout.rindex("DISPATCHED"), result.stdout.index("update-library succeeded"))
+        self.assertNotIn("CANCELLED", result.stdout)
+
+    def test_a_failed_preparation_cancels_the_export(self):
+        """Otherwise the export would go on to build a library from stale sources."""
+        result = self.orchestrate("success", prepare="failure")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("CANCELLED run cancel 33987363603 -R Otzaria/SefariaExport", result.stdout)
+        self.assertNotIn(self.CLAIM, result.stdout)
 
     def test_a_dispatched_chain_is_claimed_only_after_it_is_verified(self):
         result = self.orchestrate("success")
@@ -448,6 +465,15 @@ class WorkflowContractTest(unittest.TestCase):
         job = document["jobs"]["orchestrate"]
         self.assertEqual(job["timeout-minutes"], 240)
         self.assertEqual(job["steps"][-1]["name"], STEP)
+
+    def test_the_link_sync_still_waits_for_the_preparation(self):
+        """The export dispatches the sync; only this shared queue keeps it behind the preparation."""
+        queue = "    concurrency:\n      group: otzaria-main-writer\n      cancel-in-progress: false\n"
+        for name, job in (("update-library.yml", "prepare"), ("sync-manual-links.yml", "sync-and-commit")):
+            text = (WORKFLOW.parent / name).read_text(encoding="utf-8").replace("\r\n", "\n")
+            body = text.split(f"\n  {job}:\n", 1)[1].split("\n    steps:\n", 1)[0]
+            self.assertIn(queue, body, name)
+            self.assertIn("\n      queue: max", body, name)
 
     def test_the_dead_fifth_argument_is_gone_from_the_only_caller(self):
         """find_exact_workflow_run.sh reads $1-$4; the head threaded a computed
