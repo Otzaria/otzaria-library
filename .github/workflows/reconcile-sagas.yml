@@ -73,7 +73,7 @@ jobs:
           bash .github/scripts/pipeline_alert.sh "מנגנון ההתאוששות של הבנייה השבועית כבוי" /dev/null
           # A tick that failed before it found anything proves nothing about an open issue.
           if [ "$OUTCOME" != success ] && [ ! -s "$ALERT_FILE" ]; then exit 0; fi
-          bash .github/scripts/pipeline_alert.sh "הבנייה השבועית תקועה ומחכה לטיפול" "$ALERT_FILE"
+          bash .github/scripts/pipeline_alert.sh "הבנייה השבועית תקועה ומחכה לטיפול" "$ALERT_FILE" "$OUTCOME"
       # The first observation intentionally fails the job. Save it on that path
       # too, or every cold hosted runner would announce the same state again.
       - name: Save reconciler observations even after a failed tick
