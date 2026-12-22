@@ -276,5 +276,67 @@ class PrepareDispatchTest(unittest.TestCase):
         self.assertIn("          ref: main\n", checkout)
 
 
+@unittest.skipUnless(shutil.which("bash"), "needs bash")
+class ArchiveBuildTest(unittest.TestCase):
+    """The step that builds the archives, with both build scripts stubbed out."""
+
+    STEP = "Validate and build reproducible archives"
+    MEET = """
+touch "$0.started"
+for _ in $(seq 50); do [ -e {other}.started ] && exit 0; sleep 0.1; done
+echo "{other} did not start in the meantime" >&2; exit 7
+"""
+
+    def build(self, main="exit 0", auxiliary="exit 0", python="exit 0"):
+        with tempfile.TemporaryDirectory(prefix="archives-test-") as directory:
+            root = Path(directory)
+            (root / "bin").mkdir()
+            for name, body in (("create_release_archives.sh", main),
+                               ("create_auxiliary_archives.sh", auxiliary),
+                               ("bin/python3", python)):
+                (root / name).write_text("#!/bin/bash\n" + body + "\n", encoding="utf-8")
+                (root / name).chmod(0o755)
+            step = root / "step.sh"
+            step.write_text(step_body(self.STEP), encoding="utf-8")
+            env = dict(os.environ, RUNNER_TEMP=str(root),
+                       PATH=str(root / "bin") + os.pathsep + os.environ["PATH"])
+            # The step names no shell, so the runner starts it as `bash -e`.
+            result = subprocess.run(["bash", "-e", str(step)], cwd=root, env=env,
+                                    capture_output=True, text=True, timeout=60)
+            result.files = {path.name for path in root.iterdir()}
+            return result
+
+    def test_the_two_archive_scripts_overlap(self):
+        result = self.build(main=self.MEET.format(other="create_auxiliary_archives.sh"),
+                            auxiliary=self.MEET.format(other="create_release_archives.sh"))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_the_auxiliary_log_is_one_group_after_the_main_output(self):
+        result = self.build(main="sleep 0.3; echo main line",
+                            auxiliary="echo auxiliary line; echo auxiliary error >&2")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        lines = result.stdout.splitlines()
+        self.assertEqual(lines[0], "main line")
+        self.assertTrue(lines[1].startswith("::group::"), lines)
+        self.assertEqual(lines[2:], ["auxiliary line", "auxiliary error", "::endgroup::"])
+
+    def test_a_failed_main_archive_still_waits_for_the_auxiliary_one(self):
+        result = self.build(main="exit 3", auxiliary="sleep 0.5; echo auxiliary line; touch finished")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("finished", result.files)
+        self.assertIn("auxiliary line", result.stdout)
+
+    def test_a_failed_auxiliary_archive_fails_the_step_and_shows_why(self):
+        result = self.build(main="touch finished", auxiliary="echo duplicate basename >&2; exit 1")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("finished", result.files)
+        self.assertIn("duplicate basename", result.stdout)
+
+    def test_a_failed_validation_builds_nothing(self):
+        result = self.build(main="touch main-ran", auxiliary="touch auxiliary-ran", python="exit 1")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse({"main-ran", "auxiliary-ran"} & result.files)
+
+
 if __name__ == "__main__":
     unittest.main()
