@@ -280,13 +280,16 @@ jobs:
             echo "::warning::prepare dispatch returned non-zero; checking exact identity before any retry"
           fi
           prepare_run="$(resolve_child update-library Otzaria/otzaria-library update-library.yml "$prepare_title" "$prepare_head")"
-          watch_run Otzaria/otzaria-library "$prepare_run" update-library
 
+          # The export reads nothing from this repository, so it runs beside the
+          # preparation instead of after it (5-11 minutes against at least 20).  What does
+          # read it is the link sync the export dispatches, and that one queues behind the
+          # preparation in the `otzaria-main-writer` group.
           # SefariaExport publishes an immutable release and dispatches the link
           # sync itself.  The weekly orchestrator neither races a publisher nor
           # chooses downstream release inputs.
           export_head="$(gh api repos/Otzaria/SefariaExport/commits/master --jq .sha)" || {
-            echo "::error::cannot read Otzaria/SefariaExport master HEAD, so the export child has no exact identity to be adopted by; not dispatching — the prepare child already ran and pushed"
+            echo "::error::cannot read Otzaria/SefariaExport master HEAD, so the export child has no exact identity to be adopted by; not dispatching — the prepare child is already running"
             exit 1
           }
           export_correlation="weekly:${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}"
@@ -296,6 +299,12 @@ jobs:
             echo "::warning::SefariaExport dispatch returned non-zero; adopting only an exact run"
           fi
           export_run="$(resolve_child sefaria-export Otzaria/SefariaExport release.yml "$export_title" "$export_head")"
+          if ! watch_run Otzaria/otzaria-library "$prepare_run" update-library; then
+            # Before it publishes: a release would start a build from last week's sources.
+            gh run cancel "$export_run" -R Otzaria/SefariaExport \
+              || echo "::error::could not cancel the export; cancel it by hand: $(run_url Otzaria/SefariaExport "$export_run")"
+            exit 1
+          fi
           watch_run Otzaria/SefariaExport "$export_run" sefaria-export
           require_child_step_success Otzaria/SefariaExport "$export_run" 'Dispatch exact manual-link synchronization'
           echo "SefariaExport succeeded and dispatched exact manual-link synchronization: $(run_url Otzaria/SefariaExport "$export_run")"
