@@ -149,6 +149,7 @@ jobs:
           python3 -m pip install --quiet pyyaml
           python3 -m unittest -v \
             test_manual_links_observability \
+            test_sync_sparse_checkout \
             test_reconcile_sagas \
             test_release_consumers \
             test_release_asset_checks \
