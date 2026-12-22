@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  issues: write
 
 concurrency:
   group: weekly-otzaria-pipeline
@@ -38,6 +40,22 @@ jobs:
           # merely to dispatch and observe children.
           sparse-checkout: .github/scripts
           persist-credentials: false
+      # Nothing else notices when the recovery guard itself is off: it was disabled by
+      # hand on 2026-12-21 and stayed off.
+      - name: Check that the recovery guard is on
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          state=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/reconcile-sagas.yml" --jq .state)
+          body="$RUNNER_TEMP/guard-off.md"
+          : > "$body"
+          if [ "$state" != active ]; then
+            echo "::warning::reconcile-sagas is $state; a failed stage of this build will not be retried"
+            printf 'הבנייה השבועית התחילה, אבל `reconcile-sagas` במצב `%s`. שלב שייפול לא יופעל שוב, ולא תישלח התראה.\n\n```\ngh workflow enable reconcile-sagas.yml -R %s\n```\n' "$state" "$GITHUB_REPOSITORY" > "$body"
+          fi
+          bash .github/scripts/pipeline_alert.sh "מנגנון ההתאוששות של הבנייה השבועית כבוי" "$body"
       - name: Prepare Otzaria sources, then export Sefaria
         shell: bash
         run: |
