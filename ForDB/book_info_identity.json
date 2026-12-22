@@ -92963,6 +92963,331 @@
         "authorName": "רבי משה סוקולובסקי"
       },
       "commit": "3fd4aab5bef95a522c2f8baaee8aeff824226963"
+    },
+    {
+      "id": 6873,
+      "kind": "rename",
+      "old": {
+        "bookName": "אגרת סוד הגאולה",
+        "authorName": "רבי אברהם הלוי"
+      },
+      "new": {
+        "bookName": "אגרת סוד הגאולה",
+        "authorName": "רבי אברהם ב\"ר אליעזר הלוי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6874,
+      "kind": "rename",
+      "old": {
+        "bookName": "באר חיים מרדכי חלק א",
+        "authorName": "רבי חיים מרדכי רולר"
+      },
+      "new": {
+        "bookName": "באר חיים מרדכי חלק א",
+        "authorName": "הרב חיים מרדכי רולר"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6875,
+      "kind": "rename",
+      "old": {
+        "bookName": "באר חיים מרדכי חלק ב",
+        "authorName": "רבי חיים מרדכי רולר"
+      },
+      "new": {
+        "bookName": "באר חיים מרדכי חלק ב",
+        "authorName": "הרב חיים מרדכי רולר"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6876,
+      "kind": "rename",
+      "old": {
+        "bookName": "באר חיים מרדכי חלק ג",
+        "authorName": "רבי חיים מרדכי רולר"
+      },
+      "new": {
+        "bookName": "באר חיים מרדכי חלק ג",
+        "authorName": "הרב חיים מרדכי רולר"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6877,
+      "kind": "rename",
+      "old": {
+        "bookName": "ברכת משה (שפירא)",
+        "authorName": "רבי משה שפירא"
+      },
+      "new": {
+        "bookName": "ברכת משה (שפירא)",
+        "authorName": "הרב משה שפירא"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6878,
+      "kind": "rename",
+      "old": {
+        "bookName": "גידולי שמואל על מסכת נדרים",
+        "authorName": "רבי שמואל גדליה ניימן"
+      },
+      "new": {
+        "bookName": "גידולי שמואל על מסכת נדרים",
+        "authorName": "הרב שמואל גדליה ניימן"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6879,
+      "kind": "rename",
+      "old": {
+        "bookName": "הוראה על שאלת המלאכים",
+        "authorName": "רבי אברהם הלוי"
+      },
+      "new": {
+        "bookName": "הוראה על שאלת המלאכים",
+        "authorName": "רבי אברהם ב\"ר אליעזר הלוי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6880,
+      "kind": "rename",
+      "old": {
+        "bookName": "חידושי בן יאיר",
+        "authorName": "רבי חיים מרדכי רולר"
+      },
+      "new": {
+        "bookName": "חידושי בן יאיר",
+        "authorName": "הרב חיים מרדכי רולר"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6881,
+      "kind": "rename",
+      "old": {
+        "bookName": "מאמר היחוד",
+        "authorName": "רבי אברהם הלוי"
+      },
+      "new": {
+        "bookName": "מאמר היחוד",
+        "authorName": "רבי אברהם ב\"ר אליעזר הלוי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6882,
+      "kind": "rename",
+      "old": {
+        "bookName": "מגלת אמרפל",
+        "authorName": "רבי אברהם הלוי"
+      },
+      "new": {
+        "bookName": "מגלת אמרפל",
+        "authorName": "רבי אברהם ב\"ר אליעזר הלוי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6883,
+      "kind": "rename",
+      "old": {
+        "bookName": "מי טהרה",
+        "authorName": "רבי יצחק הלפרין"
+      },
+      "new": {
+        "bookName": "מי טהרה",
+        "authorName": "הרב יצחק הלפרין"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6884,
+      "kind": "rename",
+      "old": {
+        "bookName": "מסורת החכמה",
+        "authorName": "רבי אברהם הלוי"
+      },
+      "new": {
+        "bookName": "מסורת החכמה",
+        "authorName": "רבי אברהם ב\"ר אליעזר הלוי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6885,
+      "kind": "rename",
+      "old": {
+        "bookName": "משרא קטרין",
+        "authorName": "רבי אברהם הלוי"
+      },
+      "new": {
+        "bookName": "משרא קטרין",
+        "authorName": "רבי אברהם ב\"ר אליעזר הלוי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6886,
+      "kind": "rename",
+      "old": {
+        "bookName": "נבואת הילד (עם פירוש אברהם הלוי)",
+        "authorName": "רבי אברהם הלוי"
+      },
+      "new": {
+        "bookName": "נבואת הילד (עם פירוש אברהם הלוי)",
+        "authorName": "רבי אברהם ב\"ר אליעזר הלוי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6887,
+      "kind": "rename",
+      "old": {
+        "bookName": "שיעורי רבי דוד פוברסקי על בבא בתרא",
+        "authorName": "רבי דוד פוברסקי"
+      },
+      "new": {
+        "bookName": "שיעורי רבי דוד פוברסקי על בבא בתרא",
+        "authorName": "הרב דוד פוברסקי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6888,
+      "kind": "rename",
+      "old": {
+        "bookName": "שיעורי רבי דוד פוברסקי על בבא מציעא",
+        "authorName": "רבי דוד פוברסקי"
+      },
+      "new": {
+        "bookName": "שיעורי רבי דוד פוברסקי על בבא מציעא",
+        "authorName": "הרב דוד פוברסקי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6889,
+      "kind": "rename",
+      "old": {
+        "bookName": "שיעורי רבי דוד פוברסקי על בבא קמא",
+        "authorName": "רבי דוד פוברסקי"
+      },
+      "new": {
+        "bookName": "שיעורי רבי דוד פוברסקי על בבא קמא",
+        "authorName": "הרב דוד פוברסקי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6890,
+      "kind": "rename",
+      "old": {
+        "bookName": "שיעורי רבי דוד פוברסקי על גיטין",
+        "authorName": "רבי דוד פוברסקי"
+      },
+      "new": {
+        "bookName": "שיעורי רבי דוד פוברסקי על גיטין",
+        "authorName": "הרב דוד פוברסקי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6891,
+      "kind": "rename",
+      "old": {
+        "bookName": "שיעורי רבי דוד פוברסקי על יבמות",
+        "authorName": "רבי דוד פוברסקי"
+      },
+      "new": {
+        "bookName": "שיעורי רבי דוד פוברסקי על יבמות",
+        "authorName": "הרב דוד פוברסקי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6892,
+      "kind": "rename",
+      "old": {
+        "bookName": "שיעורי רבי דוד פוברסקי על כתובות",
+        "authorName": "רבי דוד פוברסקי"
+      },
+      "new": {
+        "bookName": "שיעורי רבי דוד פוברסקי על כתובות",
+        "authorName": "הרב דוד פוברסקי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6893,
+      "kind": "rename",
+      "old": {
+        "bookName": "שיעורי רבי דוד פוברסקי על מכות",
+        "authorName": "רבי דוד פוברסקי"
+      },
+      "new": {
+        "bookName": "שיעורי רבי דוד פוברסקי על מכות",
+        "authorName": "הרב דוד פוברסקי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6894,
+      "kind": "rename",
+      "old": {
+        "bookName": "שיעורי רבי דוד פוברסקי על נדרים",
+        "authorName": "רבי דוד פוברסקי"
+      },
+      "new": {
+        "bookName": "שיעורי רבי דוד פוברסקי על נדרים",
+        "authorName": "הרב דוד פוברסקי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6895,
+      "kind": "rename",
+      "old": {
+        "bookName": "שיעורי רבי דוד פוברסקי על סנהדרין",
+        "authorName": "רבי דוד פוברסקי"
+      },
+      "new": {
+        "bookName": "שיעורי רבי דוד פוברסקי על סנהדרין",
+        "authorName": "הרב דוד פוברסקי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6896,
+      "kind": "rename",
+      "old": {
+        "bookName": "שיעורי רבי דוד פוברסקי על פסחים",
+        "authorName": "רבי דוד פוברסקי"
+      },
+      "new": {
+        "bookName": "שיעורי רבי דוד פוברסקי על פסחים",
+        "authorName": "הרב דוד פוברסקי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6897,
+      "kind": "rename",
+      "old": {
+        "bookName": "שיעורי רבי דוד פוברסקי על קידושין",
+        "authorName": "רבי דוד פוברסקי"
+      },
+      "new": {
+        "bookName": "שיעורי רבי דוד פוברסקי על קידושין",
+        "authorName": "הרב דוד פוברסקי"
+      },
+      "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
     }
   ]
 }
