@@ -420,7 +420,7 @@ report_stuck() {
 # filters CLI output, but may download the whole run archive on a cold runner.
 # Missing logs/annotations are unknown and retried on a later observation.
 classify_failure() {
-  local repo="$1" rid="$2" attempt="$3" log jobs job notes="" context hit cached kind evidence
+  local repo="$1" rid="$2" attempt="$3" log jobs job page notes="" context hit cached kind evidence
   cached=$(observation get-failure "$repo" "$rid" "$attempt") || cached=""
   if [ -n "$cached" ]; then printf '%s\n' "$cached"; return 0; fi
   log=$(gh run view "$rid" -R "$repo" --attempt "$attempt" --log-failed 2>/dev/null) || log=""
@@ -428,9 +428,10 @@ classify_failure() {
       --jq '.jobs[] | select(.conclusion=="failure") | .id' 2>/dev/null); then
     for job in $jobs; do
       [[ "$job" =~ ^[1-9][0-9]*$ ]] || continue
-      notes+=$(gh api --paginate -X GET "repos/$repo/check-runs/$job/annotations" -f per_page=100 \
-        --jq '.[] | select(.annotation_level=="failure") | .message' 2>/dev/null || true)
-      notes+=$'\n'
+      # A failed read prints the API's own error body on stdout: not evidence.
+      page=$(gh api --paginate -X GET "repos/$repo/check-runs/$job/annotations" -f per_page=100 \
+        --jq '.[] | select(.annotation_level=="failure") | .message' 2>/dev/null) || continue
+      notes+=$page$'\n'
     done
   fi
   context=$(awk -v n=15 '
