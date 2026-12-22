@@ -332,7 +332,8 @@ jobs:
             [[ -n "$release_id" ]] || continue
             [[ "$release_id" =~ ^[1-9][0-9]*$ ]]
             encoded_tag="$(jq -rn --arg value "$tag" '$value|@uri')"
-            tag_target="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${encoded_tag}" --jq '.object.sha' 2>/dev/null || true)"
+            tag_target="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${encoded_tag}" --jq '.object.sha' 2>/dev/null)" \
+              || tag_target=""  # gh prints a 404 body on stdout
             if [[ "$is_draft" != true && -z "$tag_target" ]]; then
               echo "Published release $tag has no resolvable Git tag ref" >&2
               exit 1

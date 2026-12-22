@@ -71,7 +71,10 @@ jobs:
           # match — the filters below and in require_child_step_success do — and the pages
           # then collect by plain line concatenation.
           child_jobs() {
-            gh api --paginate "repos/$1/actions/runs/$2/jobs?per_page=100" --jq "$3" 2>/dev/null || true
+            local rows
+            # `gh api` prints an HTTP error body on stdout, so only a success is printed.
+            rows="$(gh api --paginate "repos/$1/actions/runs/$2/jobs?per_page=100" --jq "$3" 2>/dev/null)" || return 0
+            printf '%s\n' "$rows"
           }
 
           child_where() {
@@ -115,7 +118,10 @@ jobs:
             while :; do
               waited=$(( SECONDS - started ))
               nap=60
-              state="$(gh api "repos/$repo/actions/runs/$rid" --jq '.status + ":" + (.conclusion // "")' 2>"$WATCH_ERR" || classify_watch_error)"
+              # Classify outside the capture: `gh api` prints an HTTP error body on stdout,
+              # which would otherwise be glued to the class and match no case below.
+              state="$(gh api "repos/$repo/actions/runs/$rid" --jq '.status + ":" + (.conclusion // "")' 2>"$WATCH_ERR")" \
+                || state="$(classify_watch_error)"
               case "$state" in
                 completed:success)
                   echo "$label succeeded after $(hhmm "$waited") — $url"
@@ -227,7 +233,7 @@ jobs:
                 ids="$(TITLE="$title" gh api --paginate -X GET \
                   "repos/$repo/actions/workflows/$workflow/runs" -f event=workflow_dispatch -f per_page=100 \
                   --jq '.workflow_runs[] | select(.display_title == env.TITLE) | (.id|tostring)' 2>/dev/null \
-                  | awk 'NF && !seen[$0]++' || true)"
+                  | awk 'NF && !seen[$0]++')" || ids=""
                 urls=""
                 while read -r id; do
                   [ -n "$id" ] || continue
