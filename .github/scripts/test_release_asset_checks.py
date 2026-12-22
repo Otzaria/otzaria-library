@@ -152,6 +152,8 @@ elif any('/releases/987/assets?' in arg for arg in args):
     print('55')  # the partial asset a failed upload left behind (after --jq)
 elif any('/releases/assets/' in arg for arg in args):
     print(pathlib.Path('candidate-provenance.json').read_text(), end='')
+elif any(arg.endswith('/releases/500') for arg in args):
+    print(pathlib.Path('leftover.json').read_text())
 elif 'POST' in args:
     print('{"id":987}')
 elif any('/git/ref/tags/' in arg for arg in args):
@@ -284,6 +286,64 @@ class RecoveryWorkflowTest(unittest.TestCase):
         self.assertEqual('repos/Otzaria/otzaria-library/releases/987', deletes[-1])
         self.assertEqual(4, len(deletes))  # three stale partial assets, then the draft
         self.assertFalse((self.root / 'output').exists())
+
+    def leftover_draft(self, *uploaded, **changes):
+        """The draft that attempt 1 of this run left behind when its runner died."""
+        self.env["GITHUB_RUN_ATTEMPT"] = "2"
+        draft = {"id": 500, "tag_name": "library-links-123-1-" + "b" * 12, "draft": True,
+                 "target_commitish": self.env["EXPECTED_COMMIT"],
+                 "assets": [{"id": i + 10, "name": name, "size": 1, "state": "uploaded"}
+                            for i, name in enumerate(uploaded)]}
+        draft.update(changes)
+        (self.root / "leftover.json").write_text(json.dumps(draft))
+        return draft
+
+    def test_incomplete_draft_of_a_dead_earlier_attempt_is_replaced(self):
+        # The provenance attempt 1 really uploaded, so the recovery gates see a genuine one.
+        self.prepare_remote()
+        shutil.copyfile(self.root / checks.ASSET_NAMES[-1], self.root / "candidate-provenance.json")
+        zip_name, *others = checks.ASSET_NAMES
+        partial_zip = [{"id": 9, "name": zip_name, "size": 0, "state": "starter"}]
+        for label, draft in {
+            "nothing uploaded": self.leftover_draft(),
+            "no provenance": self.leftover_draft(zip_name),
+            "provenance but no ZIP": self.leftover_draft(*others),
+            "ZIP cut off": (lambda d: dict(d, assets=d["assets"] + partial_zip))(self.leftover_draft(*others)),
+        }.items():
+            with self.subTest(label):
+                for name in ("api.jsonl", "listings", "output"):
+                    (self.root / name).unlink(missing_ok=True)
+                (self.root / "leftover.json").write_text(json.dumps(draft))
+                result = self.run_step([[draft]])
+                self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+                calls = [json.loads(line) for line in (self.root / "api.jsonl").read_text().splitlines()]
+                deletes = [i for i, call in enumerate(calls) if "DELETE" in call]
+                self.assertEqual(["repos/Otzaria/otzaria-library/releases/500"], [calls[i][-1] for i in deletes])
+                self.assertLess(deletes[0], next(i for i, call in enumerate(calls) if "POST" in call))
+                self.assertIn("tag=library-links-123-2-" + "b" * 12, (self.root / "output").read_text())
+
+    def test_only_a_provably_abandoned_draft_is_deleted(self):
+        complete = [{"id": i, "name": name, "state": "uploaded"} for i, name in enumerate(checks.ASSET_NAMES)]
+        listed = self.leftover_draft()
+        for label, listing, current in (
+            ("another run", dict(listed, tag_name="library-links-122-1-" + "b" * 12), {}),
+            ("this attempt", dict(listed, tag_name="library-links-123-2-" + "b" * 12), {}),
+            ("a hand-made tag", dict(listed, tag_name="library-links-manual"), {}),
+            ("published", dict(listed, draft=False), {}),
+            ("published since the listing", listed, {"draft": False}),
+            ("completed since the listing", listed, {"assets": complete}),
+            ("retargeted since the listing", listed, {"target_commitish": "c" * 40}),
+        ):
+            with self.subTest(label):
+                for name in ("api.jsonl", "listings"):
+                    (self.root / name).unlink(missing_ok=True)
+                (self.root / "leftover.json").write_text(json.dumps(dict(listing, **current)))
+                result = self.run_step([[listing]])
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("lacks mandatory provenance", result.stderr)
+                calls = (self.root / "api.jsonl").read_text()
+                self.assertNotIn('"DELETE"', calls)
+                self.assertNotIn('"POST"', calls)
 
     def prepare_remote(self):
         self.assertEqual(0, self.run_step([]).returncode)
