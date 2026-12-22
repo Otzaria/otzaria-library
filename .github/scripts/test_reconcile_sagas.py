@@ -772,6 +772,12 @@ gh() {
     */check-runs/*) f="${FX_ANN:-}" ;;
     */actions/runs/*) f="${FX_RUN:-}" ;;
   esac
+  # Like the real `gh api`: a failed read prints the error body on stdout.
+  if [[ "$path" = */check-runs/* ]] && [ -n "${FX_ANN_ERROR:-}" ]; then
+    printf '{"message":"%s","status":"403"}' "$FX_ANN_ERROR"
+    echo "gh: $FX_ANN_ERROR (HTTP 403)" >&2
+    return 1
+  fi
   [ -n "$f" ] && [ -f "$f" ] || { echo "unexpected gh call: $*" >&2; return 99; }
   jq -r "$filter" "$f"
   if [[ "$path" = *relink.yml/runs* ]] && [[ " $* " = *" --paginate "* ]] && [ -n "${FX_RELINK_NEXT:-}" ]; then
@@ -899,6 +905,13 @@ class SmarterRecoveryTest(unittest.TestCase):
                           "message": "The runner has received a shutdown signal."}],
         )
         self.assertTrue(out.startswith("transient\t"), out)
+
+    def test_unreadable_annotations_are_unknown_not_the_childs_own_failure(self):
+        """The API's error body is not evidence about the child: a 403 on the
+        annotations used to classify (and cache) the child as deterministic."""
+        self.env["FX_ANN_ERROR"] = "Resource not accessible by integration"
+        out = self.classify("", jobs=[{"id": 145811927227, "conclusion": "failure"}])
+        self.assertEqual(out, "unknown\t\n")
 
     # rerun_failed_child -----------------------------------------------------
 

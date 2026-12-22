@@ -36,6 +36,14 @@ SETTINGS = (
     # counter has to live in a file to survive back to the assertions.
     ': >"$RUNNER_TEMP/polls"\n'
     "polls() { wc -l <\"$RUNNER_TEMP/polls\" | tr -d ' '; }\n"
+    # The real `gh api` prints the error body on STDOUT, even with --jq, and only the
+    # one-line reason on stderr.  A stub that writes to stderr alone hides every
+    # capture that mixes the body with its own fallback.
+    "gh_http_error() {\n"
+    "  printf '{\"message\":\"%s\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"%s\"}' \"$1\" \"$2\"\n"
+    "  echo \"gh: $1 (HTTP $2)\" >&2\n"
+    "  return 1\n"
+    "}\n"
 )
 
 
@@ -124,7 +132,7 @@ class WatchRunTest(unittest.TestCase):
         """`wait-err.txt` was grepped for HTTP 401 and never printed."""
         result = run_functions(
             poll_stub(
-                "        1|2|3|4|5) echo 'gh: Server Error (HTTP 502)' >&2; return 1 ;;\n"
+                "        1|2|3|4|5) gh_http_error 'Server Error' 502 ;;\n"
                 "        6) printf 'in_progress:\\n' ;;\n"
                 "        *) printf 'completed:success\\n' ;;"
             ),
@@ -140,7 +148,7 @@ class WatchRunTest(unittest.TestCase):
 
     def test_a_sustained_transient_outage_is_bounded(self):
         result = run_functions(
-            poll_stub("        *) echo 'gh: Server Error (HTTP 502)' >&2; return 1 ;;"),
+            poll_stub("        *) gh_http_error 'Server Error' 502 ;;"),
             "watch_run Otzaria/otzaria-library 33987363603 update-library; "
             'echo "STATUS=$?"; echo "POLLS=$(polls)"',
         )
@@ -152,7 +160,7 @@ class WatchRunTest(unittest.TestCase):
     def test_a_deleted_run_is_fatal_and_never_polls_for_four_hours(self):
         """404 used to fall through to `*) sleep 60`, i.e. a silent 4-hour burn."""
         result = run_functions(
-            poll_stub("        *) echo 'gh: Not Found (HTTP 404)' >&2; return 1 ;;"),
+            poll_stub("        *) gh_http_error 'Not Found' 404 ;;"),
             "watch_run Otzaria/otzaria-library 33987363603 update-library; "
             'echo "STATUS=$?"; echo "POLLS=$(polls)"',
         )
@@ -166,8 +174,8 @@ class WatchRunTest(unittest.TestCase):
         secondary rate limit answers 403 too and heals on its own."""
         forbidden = run_functions(
             poll_stub(
-                "        *) echo 'gh: Resource not accessible by personal access "
-                "token (HTTP 403)' >&2; return 1 ;;"
+                "        *) gh_http_error 'Resource not accessible by personal "
+                "access token' 403 ;;"
             ),
             "watch_run Otzaria/otzaria-library 33987363603 update-library; "
             'echo "STATUS=$?"; echo "POLLS=$(polls)"',
@@ -179,8 +187,8 @@ class WatchRunTest(unittest.TestCase):
 
         throttled = run_functions(
             poll_stub(
-                "        1|2|3|4|5|6|7) echo 'gh: You have exceeded a secondary rate "
-                "limit (HTTP 403)' >&2; return 1 ;;\n"
+                "        1|2|3|4|5|6|7) gh_http_error 'You have exceeded a secondary "
+                "rate limit' 403 ;;\n"
                 "        *) printf 'completed:success\\n' ;;"
             ),
             "watch_run Otzaria/otzaria-library 33987363603 update-library; "
@@ -193,7 +201,7 @@ class WatchRunTest(unittest.TestCase):
 
     def test_a_rate_limit_backoff_is_capped_and_still_bounded(self):
         result = run_functions(
-            poll_stub("        *) echo 'gh: API rate limit exceeded (HTTP 403)' >&2; return 1 ;;"),
+            poll_stub("        *) gh_http_error 'API rate limit exceeded' 403 ;;"),
             "watch_run Otzaria/otzaria-library 33987363603 update-library; "
             'echo "STATUS=$?"; echo "POLLS=$(polls)"',
         )
@@ -205,7 +213,7 @@ class WatchRunTest(unittest.TestCase):
 
     def test_401_still_fails_on_the_first_poll_and_prints_the_reason(self):
         result = run_functions(
-            poll_stub("        *) echo 'gh: Bad credentials (HTTP 401)' >&2; return 1 ;;"),
+            poll_stub("        *) gh_http_error 'Bad credentials' 401 ;;"),
             "watch_run Otzaria/otzaria-library 33987363603 update-library; "
             'echo "STATUS=$?"; echo "POLLS=$(polls)"',
         )
@@ -234,6 +242,23 @@ class WatchRunTest(unittest.TestCase):
                 "https://github.com/Otzaria/SefariaExport/actions/runs/33986948151", beat
             )
         self.assertIn("sefaria-export succeeded after 00:29", result.stdout)
+
+    def test_a_failed_jobs_listing_never_reaches_the_log_as_a_job_name(self):
+        stub = (
+            "gh() {\n"
+            '  case "$*" in\n'
+            "    *\"/jobs?per_page=100\"*) gh_http_error 'Server Error' 502 ;;\n"
+            '    *) echo x >>"$RUNNER_TEMP/polls"\n'
+            '       if [ "$(polls)" -le 11 ]; then echo in_progress:; else echo completed:failure; fi ;;\n'
+            "  esac\n"
+            "}\n"
+        )
+        result = run_functions(
+            stub, 'watch_run Otzaria/SefariaExport 33986948151 sefaria-export; echo "STATUS=$?"'
+        )
+        self.assertIn("STATUS=1", result.stdout, result.stderr)
+        self.assertIn("00:10 elapsed · in_progress · no running job reported", result.stdout)
+        self.assertNotIn("documentation_url", result.stdout)
 
 
 class DispatchStepVerificationTest(unittest.TestCase):
@@ -286,7 +311,7 @@ class DispatchStepVerificationTest(unittest.TestCase):
         self.assertIn(f'its "{DISPATCH_STEP}" step concluded skipped', result.stdout)
 
     def test_an_unreadable_jobs_listing_is_not_a_pass(self):
-        result = self.verify("echo 'gh: Not Found (HTTP 404)' >&2; return 1")
+        result = self.verify("gh_http_error 'Not Found' 404")
         self.assertIn("STATUS=1", result.stdout, result.stderr)
         self.assertIn("cannot list the jobs of", result.stdout)
         self.assertIn("gh: Not Found (HTTP 404)", result.stdout)
@@ -313,7 +338,8 @@ class ResolveChildTest(unittest.TestCase):
 
     TITLE = "Sefaria immutable export orchestration=weekly:33987355439:1"
 
-    def resolve(self, rc, ids="33986948151\n33986948152\n"):
+    def resolve(self, rc, ids="33986948151\n33986948152\n",
+                listing="printf '%s' \"$FINDER_IDS\""):
         stub = (
             f"FINDER_RC={rc}\n"
             f"FINDER_IDS='{ids}'\n"
@@ -323,7 +349,7 @@ class ResolveChildTest(unittest.TestCase):
             '    *) command bash "$@" ;;\n'
             "  esac\n"
             "}\n"
-            "gh() { printf '%s' \"$FINDER_IDS\"; }\n"
+            f"gh() {{ {listing}; }}\n"
         )
         return run_functions(
             stub,
@@ -350,6 +376,12 @@ class ResolveChildTest(unittest.TestCase):
         result = self.resolve(3, ids="")
         self.assertIn("STATUS=1", result.stdout, result.stderr)
         self.assertIn("none could be listed", result.stderr)
+
+    def test_a_failed_collision_listing_is_not_turned_into_run_urls(self):
+        result = self.resolve(3, listing="gh_http_error 'Server Error' 502")
+        self.assertIn("STATUS=1", result.stdout, result.stderr)
+        self.assertIn("none could be listed", result.stderr)
+        self.assertNotIn("documentation_url", result.stderr)
 
     def test_a_missing_child_and_a_broken_listing_are_distinct_messages(self):
         missing = self.resolve(1)

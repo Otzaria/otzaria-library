@@ -155,6 +155,10 @@ elif any('/releases/assets/' in arg for arg in args):
 elif 'POST' in args:
     print('{"id":987}')
 elif any('/git/ref/tags/' in arg for arg in args):
+    if os.environ.get('MISSING_TAG'):
+        # Like the real gh api: the error body goes to stdout, even with --jq.
+        print('{"message":"Not Found","status":"404"}', end='')
+        sys.exit('gh: Not Found (HTTP 404)')
     print(os.environ['EXPECTED_COMMIT'])
 elif any('/releases/987' in arg for arg in args):
     if os.environ.get('GET_ERROR'):
@@ -257,6 +261,15 @@ class RecoveryWorkflowTest(unittest.TestCase):
         self.assertIn('lacks mandatory provenance', result.stderr)
         calls = (self.root / "api.jsonl").read_text()
         self.assertNotIn('"POST"', calls)
+
+    def test_published_release_without_a_git_tag_is_fatal(self):
+        release = {"id": 2, "tag_name": "library-links-untagged", "draft": False,
+                   "target_commitish": "c" * 40, "assets": []}
+        self.env["MISSING_TAG"] = "1"
+        result = self.run_step([[release]])
+        self.assertNotEqual(0, result.returncode, result.stdout)
+        self.assertIn('has no resolvable Git tag ref', result.stderr)
+        self.assertNotIn('"POST"', (self.root / "api.jsonl").read_text())
 
     def upload_calls(self):
         calls = [json.loads(line) for line in (self.root / 'api.jsonl').read_text().splitlines()]
