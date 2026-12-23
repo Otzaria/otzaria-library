@@ -13406,15 +13406,6 @@
     ],
     "kind": "שם"
    },
-   "relations": [
-    {
-     "relation": "רבו",
-     "name": "הגאון מווילנה",
-     "sources": [
-      4
-     ]
-    }
-   ],
    "bookTitles": [
     "חיים וחסד"
    ]
@@ -40534,25 +40525,39 @@
      "link": "https://www.hamichlol.org.il/הגאון_מווילנה"
     },
     {
-     "id": 4,
+     "id": 7,
      "symbol": "מ",
      "source": "המכלול",
-     "ref": "רבי אברהם הכהן מקליסק",
-     "link": "https://www.hamichlol.org.il/רבי_אברהם_הכהן_מקליסק"
+     "ref": "רבי בנימין ריבלין",
+     "link": "https://www.hamichlol.org.il/רבי_בנימין_ריבלין"
     },
     {
-     "id": 5,
+     "id": 8,
      "symbol": "מ",
      "source": "המכלול",
-     "ref": "רבי חיים חייקא מאמדור",
-     "link": "https://www.hamichlol.org.il/רבי_חיים_חייקא_מאמדור"
+     "ref": "רבי חיים מוולוז'ין",
+     "link": "https://www.hamichlol.org.il/רבי_חיים_מוולוז'ין"
     },
     {
-     "id": 6,
+     "id": 9,
      "symbol": "מ",
      "source": "המכלול",
-     "ref": "רבי פנחס הורוביץ",
-     "link": "https://www.hamichlol.org.il/רבי_פנחס_הורוביץ"
+     "ref": "רבי ישראל משקלוב",
+     "link": "https://www.hamichlol.org.il/רבי_ישראל_משקלוב"
+    },
+    {
+     "id": 10,
+     "symbol": "מ",
+     "source": "המכלול",
+     "ref": "רבי מנחם מנדל משקלוב",
+     "link": "https://www.hamichlol.org.il/רבי_מנחם_מנדל_משקלוב"
+    },
+    {
+     "id": 11,
+     "symbol": "מ",
+     "source": "המכלול",
+     "ref": "רבי סעדיה תלמיד הגר\"א",
+     "link": "https://www.hamichlol.org.il/רבי_סעדיה_תלמיד_הגר\"א"
     }
    ],
    "authorId": 1963,
@@ -40567,24 +40572,49 @@
    "relations": [
     {
      "relation": "תלמידו",
-     "name": "רבי אברהם הכהן מקליסק",
+     "name": "רבי בנימין ריבלין",
      "sources": [
-      4
+      3,
+      7
      ]
     },
     {
      "relation": "תלמידו",
-     "name": "רבי חיים חייקא מאמדור",
+     "name": "רבי חיים מוולוז'ין",
      "sources": [
-      5
+      3,
+      8
      ],
-     "author": "רבי חיים חייקא מאמדור"
+     "author": "רבי חיים מוולוז'ין"
     },
     {
      "relation": "תלמידו",
-     "name": "רבי פנחס הורוביץ",
+     "name": "רבי ישראל משקלוב",
      "sources": [
-      6
+      3,
+      9
+     ]
+    },
+    {
+     "relation": "תלמידו",
+     "name": "רבי מנחם מנדל משקלוב",
+     "sources": [
+      3,
+      10
+     ]
+    },
+    {
+     "relation": "תלמידו",
+     "name": "רבי מנשה מאיליה",
+     "sources": [
+      3
+     ]
+    },
+    {
+     "relation": "תלמידו",
+     "name": "רבי סעדיה תלמיד הגר\"א",
+     "sources": [
+      11
      ]
     }
    ],
