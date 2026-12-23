@@ -93288,6 +93288,253 @@
         "authorName": "הרב דוד פוברסקי"
       },
       "commit": "386f60fca23120591f0a566d3a393f1e24c56cd1"
+    },
+    {
+      "id": 6898,
+      "kind": "rename",
+      "old": {
+        "bookName": "אלפי מנשה",
+        "authorName": "רבי מנשה איכנשטין"
+      },
+      "new": {
+        "bookName": "אלפי מנשה",
+        "authorName": "רבי מנשה אייכנשטיין"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6899,
+      "kind": "rename",
+      "old": {
+        "bookName": "באר שבע",
+        "authorName": "רבי יששכר בער איילינברג"
+      },
+      "new": {
+        "bookName": "באר שבע",
+        "authorName": "רבי יששכר בר איילנבורג"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6900,
+      "kind": "rename",
+      "old": {
+        "bookName": "באר שבע על הוריות",
+        "authorName": "רבי יששכר בער איילינברג"
+      },
+      "new": {
+        "bookName": "באר שבע על הוריות",
+        "authorName": "רבי יששכר בר איילנבורג"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6901,
+      "kind": "rename",
+      "old": {
+        "bookName": "באר שבע על חולין",
+        "authorName": "רבי יששכר בער איילינברג"
+      },
+      "new": {
+        "bookName": "באר שבע על חולין",
+        "authorName": "רבי יששכר בר איילנבורג"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6902,
+      "kind": "rename",
+      "old": {
+        "bookName": "באר שבע על כריתות",
+        "authorName": "רבי יששכר בער איילינברג"
+      },
+      "new": {
+        "bookName": "באר שבע על כריתות",
+        "authorName": "רבי יששכר בר איילנבורג"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6903,
+      "kind": "rename",
+      "old": {
+        "bookName": "באר שבע על סוטה",
+        "authorName": "רבי יששכר בער איילינברג"
+      },
+      "new": {
+        "bookName": "באר שבע על סוטה",
+        "authorName": "רבי יששכר בר איילנבורג"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6904,
+      "kind": "rename",
+      "old": {
+        "bookName": "באר שבע על סנהדרין",
+        "authorName": "רבי יששכר בער איילינברג"
+      },
+      "new": {
+        "bookName": "באר שבע על סנהדרין",
+        "authorName": "רבי יששכר בר איילנבורג"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6905,
+      "kind": "rename",
+      "old": {
+        "bookName": "באר שבע על תמיד",
+        "authorName": "רבי יששכר בער איילינברג"
+      },
+      "new": {
+        "bookName": "באר שבע על תמיד",
+        "authorName": "רבי יששכר בר איילנבורג"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6906,
+      "kind": "rename",
+      "old": {
+        "bookName": "הערות בובר על מדרש משלי",
+        "authorName": "רבי שלמה בובר"
+      },
+      "new": {
+        "bookName": "הערות בובר על מדרש משלי",
+        "authorName": "הרב שלמה בובר"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6907,
+      "kind": "rename",
+      "old": {
+        "bookName": "הערות ותיקונים על מדרש אגדה",
+        "authorName": "רבי שלמה בובר"
+      },
+      "new": {
+        "bookName": "הערות ותיקונים על מדרש אגדה",
+        "authorName": "הרב שלמה בובר"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6908,
+      "kind": "rename",
+      "old": {
+        "bookName": "הערות ותיקונים על מדרש לקח טוב",
+        "authorName": "רבי שלמה בובר"
+      },
+      "new": {
+        "bookName": "הערות ותיקונים על מדרש לקח טוב",
+        "authorName": "הרב שלמה בובר"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6909,
+      "kind": "rename",
+      "old": {
+        "bookName": "הערות ותיקונים על מדרש לקח טוב על אסתר",
+        "authorName": "רבי שלמה בובר"
+      },
+      "new": {
+        "bookName": "הערות ותיקונים על מדרש לקח טוב על אסתר",
+        "authorName": "הרב שלמה בובר"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6910,
+      "kind": "rename",
+      "old": {
+        "bookName": "כרם שלמה (קוטלר) אורח חיים חלק א",
+        "authorName": "רבי שלמה נתן קוטלר"
+      },
+      "new": {
+        "bookName": "כרם שלמה (קוטלר) אורח חיים חלק א",
+        "authorName": "הרב שלמה נתן קוטלר"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6911,
+      "kind": "rename",
+      "old": {
+        "bookName": "כרם שלמה (קוטלר) אורח חיים חלק ב",
+        "authorName": "רבי שלמה נתן קוטלר"
+      },
+      "new": {
+        "bookName": "כרם שלמה (קוטלר) אורח חיים חלק ב",
+        "authorName": "הרב שלמה נתן קוטלר"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6912,
+      "kind": "rename",
+      "old": {
+        "bookName": "ספרי דאגדתא על מגילת אסתר",
+        "authorName": "רבי שלמה בובר"
+      },
+      "new": {
+        "bookName": "ספרי דאגדתא על מגילת אסתר",
+        "authorName": "הרב שלמה בובר"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6913,
+      "kind": "rename",
+      "old": {
+        "bookName": "צידה לדרך",
+        "authorName": "רבי יששכר בער איילינבורג"
+      },
+      "new": {
+        "bookName": "צידה לדרך",
+        "authorName": "רבי יששכר בר איילנבורג"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6914,
+      "kind": "rename",
+      "old": {
+        "bookName": "קרית חנה דוד חלק א",
+        "authorName": "רבי דוד כהן־סקלי"
+      },
+      "new": {
+        "bookName": "קרית חנה דוד חלק א",
+        "authorName": "הרב דוד כהן־סקלי"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6915,
+      "kind": "rename",
+      "old": {
+        "bookName": "קרית חנה דוד חלק ב",
+        "authorName": "רבי דוד כהן־סקלי"
+      },
+      "new": {
+        "bookName": "קרית חנה דוד חלק ב",
+        "authorName": "הרב דוד כהן־סקלי"
+      },
+      "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6916,
+      "kind": "rename",
+      "old": {
+        "bookName": "אלפי מנשה על התורה",
+        "authorName": "רבי מנשה איכנשטין"
+      },
+      "new": {
+        "bookName": "אלפי מנשה על התורה",
+        "authorName": "רבי מנשה אייכנשטיין"
+      },
+      "commit": "440180d00effd56729dba1a23b095a784d3941e9"
     }
   ]
 }
