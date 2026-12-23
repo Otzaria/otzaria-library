@@ -93522,6 +93522,19 @@
         "authorName": "הרב דוד כהן־סקלי"
       },
       "commit": "43eae3ca7fd1e92e03c71c4ae006289153a6f8c3"
+    },
+    {
+      "id": 6916,
+      "kind": "rename",
+      "old": {
+        "bookName": "אלפי מנשה על התורה",
+        "authorName": "רבי מנשה איכנשטין"
+      },
+      "new": {
+        "bookName": "אלפי מנשה על התורה",
+        "authorName": "רבי מנשה אייכנשטיין"
+      },
+      "commit": "440180d00effd56729dba1a23b095a784d3941e9"
     }
   ]
 }
