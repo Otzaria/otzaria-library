@@ -93600,6 +93600,20 @@
         "authorName": "רבי שלמה בובר"
       },
       "commit": "4456895338e903b221abfec43705e3b63b35e432"
+    },
+    {
+      "id": 6922,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבנו חיים הלוי",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "חידושי רבנו חיים הלוי",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "8337f2fee512b194971731c7"
     }
   ]
 }
