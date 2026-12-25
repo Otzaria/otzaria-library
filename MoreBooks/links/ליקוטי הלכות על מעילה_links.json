@@ -1,0 +1,738 @@
+[
+  {
+    "line_index_1": 4,
+    "line_index_2": 3,
+    "heRef_2": "מעילה ב., א",
+    "ref_2": "Meilah 2a:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 6,
+    "line_index_2": 4,
+    "heRef_2": "מעילה ב., ב",
+    "ref_2": "Meilah 2a:2",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 7,
+    "line_index_2": 8,
+    "heRef_2": "מעילה ב., ו",
+    "ref_2": "Meilah 2a:6",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 9,
+    "line_index_2": 37,
+    "heRef_2": "מעילה ג., ח",
+    "ref_2": "Meilah 3a:8",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 11,
+    "line_index_2": 67,
+    "heRef_2": "מעילה ד:, א",
+    "ref_2": "Meilah 4b:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 12,
+    "line_index_2": 77,
+    "heRef_2": "מעילה ד:, יא",
+    "ref_2": "Meilah 4b:11",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 14,
+    "line_index_2": 82,
+    "heRef_2": "מעילה ה., א",
+    "ref_2": "Meilah 5a:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 15,
+    "line_index_2": 102,
+    "heRef_2": "מעילה ה:, ה",
+    "ref_2": "Meilah 5b:5",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 18,
+    "line_index_2": 134,
+    "heRef_2": "מעילה ו:, ב",
+    "ref_2": "Meilah 6b:2",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 21,
+    "line_index_2": 155,
+    "heRef_2": "מעילה ז., ז",
+    "ref_2": "Meilah 7a:7",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 22,
+    "line_index_2": 170,
+    "heRef_2": "מעילה ז:, ט",
+    "ref_2": "Meilah 7b:9",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 23,
+    "line_index_2": 175,
+    "heRef_2": "מעילה ז:, יד",
+    "ref_2": "Meilah 7b:14",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 25,
+    "line_index_2": 182,
+    "heRef_2": "מעילה ח., א",
+    "ref_2": "Meilah 8a:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 28,
+    "line_index_2": 184,
+    "heRef_2": "מעילה ח., ג",
+    "ref_2": "Meilah 8a:3",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 29,
+    "line_index_2": 187,
+    "heRef_2": "מעילה ח., ו",
+    "ref_2": "Meilah 8a:6",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 30,
+    "line_index_2": 193,
+    "heRef_2": "מעילה ח:, ה",
+    "ref_2": "Meilah 8b:5",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 32,
+    "line_index_2": 203,
+    "heRef_2": "מעילה ט., ג",
+    "ref_2": "Meilah 9a:3",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 33,
+    "line_index_2": 207,
+    "heRef_2": "מעילה ט., ז",
+    "ref_2": "Meilah 9a:7",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 34,
+    "line_index_2": 216,
+    "heRef_2": "מעילה ט., טז",
+    "ref_2": "Meilah 9a:16",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 36,
+    "line_index_2": 225,
+    "heRef_2": "מעילה ט:, ה",
+    "ref_2": "Meilah 9b:5",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 39,
+    "line_index_2": 233,
+    "heRef_2": "מעילה י., ב",
+    "ref_2": "Meilah 10a:2",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 40,
+    "line_index_2": 237,
+    "heRef_2": "מעילה י., ו",
+    "ref_2": "Meilah 10a:6",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 41,
+    "line_index_2": 242,
+    "heRef_2": "מעילה י:, א",
+    "ref_2": "Meilah 10b:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 42,
+    "line_index_2": 239,
+    "heRef_2": "מעילה י., ח",
+    "ref_2": "Meilah 10a:8",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 46,
+    "line_index_2": 249,
+    "heRef_2": "מעילה י:, ח",
+    "ref_2": "Meilah 10b:8",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 48,
+    "line_index_2": 251,
+    "heRef_2": "מעילה יא., א",
+    "ref_2": "Meilah 11a:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 50,
+    "line_index_2": 253,
+    "heRef_2": "מעילה יא., ג",
+    "ref_2": "Meilah 11a:3",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 51,
+    "line_index_2": 255,
+    "heRef_2": "מעילה יא., ה",
+    "ref_2": "Meilah 11a:5",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 52,
+    "line_index_2": 256,
+    "heRef_2": "מעילה יא., ו",
+    "ref_2": "Meilah 11a:6",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 54,
+    "line_index_2": 261,
+    "heRef_2": "מעילה יא., יא",
+    "ref_2": "Meilah 11a:11",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 55,
+    "line_index_2": 263,
+    "heRef_2": "מעילה יא., יג",
+    "ref_2": "Meilah 11a:13",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 57,
+    "line_index_2": 286,
+    "heRef_2": "מעילה יא:, יח",
+    "ref_2": "Meilah 11b:18",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 60,
+    "line_index_2": 290,
+    "heRef_2": "מעילה יב., ב",
+    "ref_2": "Meilah 12a:2",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 61,
+    "line_index_2": 297,
+    "heRef_2": "מעילה יב., ט",
+    "ref_2": "Meilah 12a:9",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 64,
+    "line_index_2": 312,
+    "heRef_2": "מעילה יב:, ח",
+    "ref_2": "Meilah 12b:8",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 65,
+    "line_index_2": 313,
+    "heRef_2": "מעילה יב:, ט",
+    "ref_2": "Meilah 12b:9",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 66,
+    "line_index_2": 308,
+    "heRef_2": "מעילה יב:, ד",
+    "ref_2": "Meilah 12b:4",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 69,
+    "line_index_2": 317,
+    "heRef_2": "מעילה יג., א",
+    "ref_2": "Meilah 13a:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 72,
+    "line_index_2": 326,
+    "heRef_2": "מעילה יג., י",
+    "ref_2": "Meilah 13a:10",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 73,
+    "line_index_2": 328,
+    "heRef_2": "מעילה יג., יב",
+    "ref_2": "Meilah 13a:12",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 74,
+    "line_index_2": 331,
+    "heRef_2": "מעילה יג:, א",
+    "ref_2": "Meilah 13b:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 75,
+    "line_index_2": 331,
+    "heRef_2": "מעילה יג:, א",
+    "ref_2": "Meilah 13b:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 76,
+    "line_index_2": 336,
+    "heRef_2": "מעילה יג:, ו",
+    "ref_2": "Meilah 13b:6",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 77,
+    "line_index_2": 340,
+    "heRef_2": "מעילה יג:, י",
+    "ref_2": "Meilah 13b:10",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 80,
+    "line_index_2": 342,
+    "heRef_2": "מעילה יד., א",
+    "ref_2": "Meilah 14a:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 81,
+    "line_index_2": 340,
+    "heRef_2": "מעילה יג:, י",
+    "ref_2": "Meilah 13b:10",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 82,
+    "line_index_2": 351,
+    "heRef_2": "מעילה יד., י",
+    "ref_2": "Meilah 14a:10",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 90,
+    "line_index_2": 367,
+    "heRef_2": "מעילה טו., א",
+    "ref_2": "Meilah 15a:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 91,
+    "line_index_2": 377,
+    "heRef_2": "מעילה טו., יא",
+    "ref_2": "Meilah 15a:11",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 92,
+    "line_index_2": 381,
+    "heRef_2": "מעילה טו:, א",
+    "ref_2": "Meilah 15b:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 93,
+    "line_index_2": 383,
+    "heRef_2": "מעילה טו:, ג",
+    "ref_2": "Meilah 15b:3",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 94,
+    "line_index_2": 391,
+    "heRef_2": "מעילה טו:, יא",
+    "ref_2": "Meilah 15b:11",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 95,
+    "line_index_2": 392,
+    "heRef_2": "מעילה טו:, יב",
+    "ref_2": "Meilah 15b:12",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 96,
+    "line_index_2": 394,
+    "heRef_2": "מעילה טו:, יד",
+    "ref_2": "Meilah 15b:14",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 99,
+    "line_index_2": 397,
+    "heRef_2": "מעילה טז., א",
+    "ref_2": "Meilah 16a:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 100,
+    "line_index_2": 399,
+    "heRef_2": "מעילה טז., ג",
+    "ref_2": "Meilah 16a:3",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 101,
+    "line_index_2": 405,
+    "heRef_2": "מעילה טז:, א",
+    "ref_2": "Meilah 16b:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 105,
+    "line_index_2": 415,
+    "heRef_2": "מעילה יז., ב",
+    "ref_2": "Meilah 17a:2",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 106,
+    "line_index_2": 416,
+    "heRef_2": "מעילה יז., ג",
+    "ref_2": "Meilah 17a:3",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 107,
+    "line_index_2": 417,
+    "heRef_2": "מעילה יז., ד",
+    "ref_2": "Meilah 17a:4",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 109,
+    "line_index_2": 423,
+    "heRef_2": "מעילה יז., י",
+    "ref_2": "Meilah 17a:10",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 110,
+    "line_index_2": 437,
+    "heRef_2": "מעילה יז:, ח",
+    "ref_2": "Meilah 17b:8",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 111,
+    "line_index_2": 438,
+    "heRef_2": "מעילה יז:, ט",
+    "ref_2": "Meilah 17b:9",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 112,
+    "line_index_2": 439,
+    "heRef_2": "מעילה יז:, י",
+    "ref_2": "Meilah 17b:10",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 114,
+    "line_index_2": 446,
+    "heRef_2": "מעילה יח., ג",
+    "ref_2": "Meilah 18a:3",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 115,
+    "line_index_2": 448,
+    "heRef_2": "מעילה יח., ה",
+    "ref_2": "Meilah 18a:5",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 118,
+    "line_index_2": 451,
+    "heRef_2": "מעילה יח., ח",
+    "ref_2": "Meilah 18a:8",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 119,
+    "line_index_2": 454,
+    "heRef_2": "מעילה יח., יא",
+    "ref_2": "Meilah 18a:11",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 120,
+    "line_index_2": 456,
+    "heRef_2": "מעילה יח., יג",
+    "ref_2": "Meilah 18a:13",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 122,
+    "line_index_2": 473,
+    "heRef_2": "מעילה יט., ב",
+    "ref_2": "Meilah 19a:2",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 127,
+    "line_index_2": 482,
+    "heRef_2": "מעילה יט., יא",
+    "ref_2": "Meilah 19a:11",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 128,
+    "line_index_2": 453,
+    "heRef_2": "מעילה יח., י",
+    "ref_2": "Meilah 18a:10",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 129,
+    "line_index_2": 484,
+    "heRef_2": "מעילה יט:, א",
+    "ref_2": "Meilah 19b:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 130,
+    "line_index_2": 486,
+    "heRef_2": "מעילה יט:, ג",
+    "ref_2": "Meilah 19b:3",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 131,
+    "line_index_2": 489,
+    "heRef_2": "מעילה יט:, ו",
+    "ref_2": "Meilah 19b:6",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 132,
+    "line_index_2": 495,
+    "heRef_2": "מעילה יט:, יב",
+    "ref_2": "Meilah 19b:12",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 134,
+    "line_index_2": 497,
+    "heRef_2": "מעילה כ., א",
+    "ref_2": "Meilah 20a:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 135,
+    "line_index_2": 500,
+    "heRef_2": "מעילה כ., ד",
+    "ref_2": "Meilah 20a:4",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 136,
+    "line_index_2": 501,
+    "heRef_2": "מעילה כ., ה",
+    "ref_2": "Meilah 20a:5",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 137,
+    "line_index_2": 504,
+    "heRef_2": "מעילה כ., ח",
+    "ref_2": "Meilah 20a:8",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 140,
+    "line_index_2": 508,
+    "heRef_2": "מעילה כ., יב",
+    "ref_2": "Meilah 20a:12",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 142,
+    "line_index_2": 520,
+    "heRef_2": "מעילה כ:, י",
+    "ref_2": "Meilah 20b:10",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 144,
+    "line_index_2": 523,
+    "heRef_2": "מעילה כא., א",
+    "ref_2": "Meilah 21a:1",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 145,
+    "line_index_2": 524,
+    "heRef_2": "מעילה כא., ב",
+    "ref_2": "Meilah 21a:2",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 147,
+    "line_index_2": 529,
+    "heRef_2": "מעילה כא., ז",
+    "ref_2": "Meilah 21a:7",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 148,
+    "line_index_2": 533,
+    "heRef_2": "מעילה כא., יא",
+    "ref_2": "Meilah 21a:11",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 149,
+    "line_index_2": 535,
+    "heRef_2": "מעילה כא., יג",
+    "ref_2": "Meilah 21a:13",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 150,
+    "line_index_2": 541,
+    "heRef_2": "מעילה כא:, ב",
+    "ref_2": "Meilah 21b:2",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 151,
+    "line_index_2": 547,
+    "heRef_2": "מעילה כא:, ח",
+    "ref_2": "Meilah 21b:8",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 153,
+    "line_index_2": 547,
+    "heRef_2": "מעילה כא:, ח",
+    "ref_2": "Meilah 21b:8",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 155,
+    "line_index_2": 548,
+    "heRef_2": "מעילה כא:, ט",
+    "ref_2": "Meilah 21b:9",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 157,
+    "line_index_2": 550,
+    "heRef_2": "מעילה כא:, יא",
+    "ref_2": "Meilah 21b:11",
+    "path_2": "מעילה.txt",
+    "Conection Type": "source"
+  }
+]
