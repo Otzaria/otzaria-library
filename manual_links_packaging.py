@@ -44,9 +44,7 @@ BOOK_ROOTS = (
     "ToratEmetToOtzaria/ספרים/אוצריא",
     "pninimToOtzaria/ספרים/אוצריא",
     "National-LibraryToOtzaria/ספרים/אוצריא",
-    "yam-HaHachmaToOtzaria/ספרים/אוצריא",
     "BeitAharonVeYisraelToOtzaria/ספרים/אוצריא",
-    "hameshivToOtzaria/ספרים/אוצריא",
 )
 BOOKS_DIR = "אוצריא"
 ROOT_FILES = ("metadata.json", CONFIG_NAME, LINEAGE_NAME, TOOLCHAIN_NAME)

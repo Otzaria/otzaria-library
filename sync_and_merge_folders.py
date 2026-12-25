@@ -22,10 +22,8 @@ mapping = {
     "ToratEmetToOtzaria": "ToratEmet",
     "wikisourceToOtzaria": "wikiSource",
     "pninimToOtzaria": "Pninim",
-    "yam-HaHachmaToOtzaria": "yam-HaHachma",
     "National-LibraryToOtzaria": "National-Library",
     "BeitAharonVeYisraelToOtzaria": "Beit-Aharon-VeYisrael",
-    "hameshivToOtzaria": "Hameshiv",
 }
 
 folders = (
@@ -42,10 +40,8 @@ folders = (
     "ToratEmetToOtzaria/ספרים/אוצריא",
     "wikisourceToOtzaria/ספרים/אוצריא",
     "pninimToOtzaria/ספרים/אוצריא",
-    "yam-HaHachmaToOtzaria/ספרים/אוצריא",
     "National-LibraryToOtzaria/ספרים/אוצריא",
     "BeitAharonVeYisraelToOtzaria/ספרים/אוצריא",
-    "hameshivToOtzaria/ספרים/אוצריא",
 )
 
 target_folder = Path("אוצריא")

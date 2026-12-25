@@ -42,7 +42,8 @@ jobs:
       # blobless + sparse: החבילות קוראות את ה-workflows, את .github/scripts
       # ואת מודולי השורש שהן מייבאות בלבד —
       # תוכן הספרים המלא (~10GiB) אינו נדרש. בדיקת סמני ההערות של
-      # מאמר דבר תורה קוראת רק את שני קובצי הספר ואת קובץ הקישורים שלו.
+      # מאמר דבר תורה קוראת רק את שני קובצי הספר ואת קובץ הקישורים שלו,
+      # ובדיקת הקישורים שבתוך הטקסט (inline-link) רק את המפתחות של שמירת שבת כהלכתה ואת הספר.
       - name: Checkout the tested sources (sparse, blobless)
         uses: actions/checkout@v6
         with:
@@ -72,6 +73,9 @@ jobs:
             /MoreBooks/ספרים/אוצריא/ספרי מוסר/אחרונים/מאמר דבר תורה.txt
             /MoreBooks/ספרים/אוצריא/ספרי מוסר/אחרונים/הערות על מאמר דבר תורה.txt
             /MoreBooks/links/מאמר דבר תורה_links.json
+            /test_inline_book_links.py
+            /MoreBooks/ספרים/אוצריא/הלכה/מחברי זמננו/שמירת שבת כהלכתה - א.txt
+            /MoreBooks/ספרים/אוצריא/הלכה/מחברי זמננו/שמירת שבת כהלכתה - מפתחות.txt
             /test_prepare_outputs.py
             /test_pipeline_result_contract.py
             /test_post_convert_fixes.py

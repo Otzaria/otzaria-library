@@ -93600,6 +93600,960 @@
         "authorName": "רבי שלמה בובר"
       },
       "commit": "4456895338e903b221abfec43705e3b63b35e432"
+    },
+    {
+      "id": 6922,
+      "kind": "rename",
+      "old": {
+        "bookName": "רבנו חיים הלוי",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "חידושי רבנו חיים הלוי",
+        "authorName": ""
+      },
+      "commit": null,
+      "changeSetId": "8337f2fee512b194971731c7"
+    },
+    {
+      "id": 6923,
+      "kind": "remove",
+      "old": {
+        "bookName": "דברי אמת (דרשות)",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6924,
+      "kind": "remove",
+      "old": {
+        "bookName": "הגהות רבי העשיל על הסמ״ג",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6925,
+      "kind": "remove",
+      "old": {
+        "bookName": "הליכות עולם - כללי הגמרא",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6926,
+      "kind": "remove",
+      "old": {
+        "bookName": "זכרון לאברהם",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6927,
+      "kind": "remove",
+      "old": {
+        "bookName": "חזון איש, חושן משפט נזיקין",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6928,
+      "kind": "remove",
+      "old": {
+        "bookName": "חידושי רבי אריה ליב מאלין",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6929,
+      "kind": "remove",
+      "old": {
+        "bookName": "חידושי רבי שמעון - קונטרסים מכתבים ותשובות",
+        "authorName": "רבי שמעון יהודה הכהן שקופ [הגרש\"ש]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6930,
+      "kind": "remove",
+      "old": {
+        "bookName": "חידושי רבי שמעון על יבמות",
+        "authorName": "רבי שמעון יהודה הכהן שקופ [הגרש\"ש]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6931,
+      "kind": "remove",
+      "old": {
+        "bookName": "חידושי רבי שמעון על כתובות",
+        "authorName": "רבי שמעון יהודה הכהן שקופ [הגרש\"ש]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6932,
+      "kind": "remove",
+      "old": {
+        "bookName": "ילקוט מעם לועז - במדבר",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6933,
+      "kind": "remove",
+      "old": {
+        "bookName": "ילקוט מעם לועז - בראשית",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6934,
+      "kind": "remove",
+      "old": {
+        "bookName": "ילקוט מעם לועז - ויקרא",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6935,
+      "kind": "remove",
+      "old": {
+        "bookName": "ילקוט מעם לועז - שמות",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6936,
+      "kind": "remove",
+      "old": {
+        "bookName": "ים של שלמה על בבא קמא",
+        "authorName": "רבי שלמה לוריא [המהרש\"ל]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6937,
+      "kind": "remove",
+      "old": {
+        "bookName": "לבוש הבוץ וארגמן אבן העזר",
+        "authorName": "הרב מרדכי יפה"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6938,
+      "kind": "remove",
+      "old": {
+        "bookName": "לבוש החור אורח חיים",
+        "authorName": "הרב מרדכי יפה"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6939,
+      "kind": "remove",
+      "old": {
+        "bookName": "לבוש התכלת אורח חיים",
+        "authorName": "הרב מרדכי יפה"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6940,
+      "kind": "remove",
+      "old": {
+        "bookName": "לבוש עטרת זהב יורה דעה",
+        "authorName": "הרב מרדכי יפה"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6941,
+      "kind": "remove",
+      "old": {
+        "bookName": "מנחת ברוך אורח חיים",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6942,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על בבא קמא",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6943,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על ביצה",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6944,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על ברכות",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6945,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על גיטין",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6946,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על חולין",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6947,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על יבמות",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6948,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על יומא",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6949,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על כתובות",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6950,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על מגילה",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6951,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על מועד קטן",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6952,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על מנחות",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6953,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על נדה",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6954,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על סוכה",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6955,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על סנהדרין",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6956,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על עבודה זרה",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6957,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על עירובין",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6958,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על פסחים",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6959,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על קידושין",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6960,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על ראש השנה",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6961,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על שבועות",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6962,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על שבת",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6963,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרדכי על תענית",
+        "authorName": "רבנו מרדכי ב\"ר הלל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6964,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת אהלות",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6965,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת בבא בתרא",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6966,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת בבא מציעא",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6967,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת בבא קמא",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6968,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת ביצה",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6969,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת בכורות",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6970,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת גיטין",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6971,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת הוריות",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6972,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת זבחים",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6973,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת זבים",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6974,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת חגיגה",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6975,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת חולין",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6976,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת טבול יום",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6977,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת טהרות",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6978,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת יבמות",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6979,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת ידים",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6980,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת יומא",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6981,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת כלים",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6982,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת כריתות",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6983,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת כתובות",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6984,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת מגילה",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6985,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת מכות",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6986,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת מכשירין",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6987,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת מנחות",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6988,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת מעילה",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6989,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת מקואות",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6990,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת נגעים",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6991,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת נדה",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6992,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת נדרים",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6993,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת נזיר",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6994,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת סוטה",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6995,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת סוכה",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6996,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת סנהדרין",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6997,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת עבודה זרה",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6998,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת עדיות",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 6999,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת עוקצין",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7000,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת פסחים",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7001,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת פרה",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7002,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת קידושין",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7003,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת ראש השנה",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7004,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת שבועות",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7005,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת תמורה",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7006,
+      "kind": "remove",
+      "old": {
+        "bookName": "מרומי שדה על מסכת תענית",
+        "authorName": "רבי נפתלי צבי יהודה ברלין [הנצי\"ב]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7007,
+      "kind": "remove",
+      "old": {
+        "bookName": "ספר המנהיג",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7008,
+      "kind": "remove",
+      "old": {
+        "bookName": "פחד יצחק חלק ט",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7009,
+      "kind": "remove",
+      "old": {
+        "bookName": "פחד יצחק חלק י",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7010,
+      "kind": "remove",
+      "old": {
+        "bookName": "קונטרס זכר למקדש",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7011,
+      "kind": "remove",
+      "old": {
+        "bookName": "קונטרס מחול הכרם על מסכת סוטה",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7012,
+      "kind": "remove",
+      "old": {
+        "bookName": "שו״ת הרשב״א חלק ב",
+        "authorName": "רבנו שלמה אבן אדרת [הרשב\"א]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7013,
+      "kind": "remove",
+      "old": {
+        "bookName": "שו״ת הרשב״א חלק ג",
+        "authorName": "רבנו שלמה אבן אדרת [הרשב\"א]"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7014,
+      "kind": "remove",
+      "old": {
+        "bookName": "שו״ת ושב הכהן",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7015,
+      "kind": "remove",
+      "old": {
+        "bookName": "תוספות הרא״ש על סוכה",
+        "authorName": "רבנו אשר ב\"ר יחיאל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7016,
+      "kind": "remove",
+      "old": {
+        "bookName": "תוספות רבנו פרץ על בבא קמא",
+        "authorName": "רבנו פרץ [הר\"פ] מקורביל"
+      },
+      "reason": "orphan",
+      "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
     }
   ]
 }
