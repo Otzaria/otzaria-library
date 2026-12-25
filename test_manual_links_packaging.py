@@ -182,16 +182,16 @@ class ManualLinksPackagingTest(unittest.TestCase):
                 packaging.scan_alt_toc(root, book_roots)
 
     def test_alt_toc_of_a_source_without_links_root_is_packaged(self):
-        # yam-HaHachma ships books but has no entry in links_roots.
+        # A source may ship books without an entry in links_roots.
         config = packaging.validate_config(packaging.load_json(Path(__file__).resolve().parent / packaging.CONFIG_NAME))
         sources = {str(Path(entry["path"]).parent) for entry in config["links_roots"]}
-        self.assertNotIn("yam-HaHachmaToOtzaria", sources)
+        self.assertNotIn("NoLinksToOtzaria", sources)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "yam-HaHachmaToOtzaria" / "alt_toc").mkdir(parents=True)
-            (root / "yam-HaHachmaToOtzaria" / "alt_toc" / "ספר_alt_toc.json").write_text("[]", encoding="utf-8")
+            (root / "NoLinksToOtzaria" / "alt_toc").mkdir(parents=True)
+            (root / "NoLinksToOtzaria" / "alt_toc" / "ספר_alt_toc.json").write_text("[]", encoding="utf-8")
             self.assertEqual(
-                [path for path, _ in packaging.scan_alt_toc(root)],
+                [path for path, _ in packaging.scan_alt_toc(root, ("NoLinksToOtzaria/ספרים/אוצריא",))],
                 ["alt_toc/ספר_alt_toc.json"],
             )
 

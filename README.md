@@ -178,6 +178,8 @@ the library for [otzaria](https://github.com/Otzaria/otzaria) app, with the scri
 
 #### ים החכמה (yam-HaHachma) - תיקיית `yam-HaHachmaToOtzaria`
 
+> **לא נארז:** מ־2026-12-25 הספרים שבתיקייה זו נשמרים במאגר אך אינם נכללים בספרייה שמגיעה למשתמשים, משום שהטקסט משובש.
+
 <img src="yam-HaHachmaToOtzaria/logo.png" alt="ים החכמה" width="120" />
 
 **טקסטים:** כפופים לרישיון מאגר "ים החכמה" — שימוש אישי בלבד; העתקה למאגרים תורניים
@@ -222,6 +224,8 @@ the library for [otzaria](https://github.com/Otzaria/otzaria) app, with the scri
 ---
 
 #### המשיב (hameshiv) - תיקיית `hameshivToOtzaria`
+
+> **לא נארז:** מ־2026-12-25 הספרים שבתיקייה זו נשמרים במאגר אך אינם נכללים בספרייה שמגיעה למשתמשים, משום שהטקסט משובש.
 
 <img src="hameshivToOtzaria/logo.png" alt="המשיב" width="120" />
 
