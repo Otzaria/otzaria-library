@@ -1,0 +1,1634 @@
+[
+  {
+    "line_index_1": 6,
+    "line_index_2": 3,
+    "heRef_2": "ערכין ב., א",
+    "ref_2": "Arakhin 2a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 7,
+    "line_index_2": 6,
+    "heRef_2": "ערכין ב., ד",
+    "ref_2": "Arakhin 2a:4",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 9,
+    "line_index_2": 90,
+    "heRef_2": "ערכין ד., טו",
+    "ref_2": "Arakhin 4a:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 10,
+    "line_index_2": 117,
+    "heRef_2": "ערכין ד:, כא",
+    "ref_2": "Arakhin 4b:21",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 11,
+    "line_index_2": 121,
+    "heRef_2": "ערכין ד:, כה",
+    "ref_2": "Arakhin 4b:25",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 13,
+    "line_index_2": 126,
+    "heRef_2": "ערכין ה., א",
+    "ref_2": "Arakhin 5a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 14,
+    "line_index_2": 141,
+    "heRef_2": "ערכין ה., טז",
+    "ref_2": "Arakhin 5a:16",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 15,
+    "line_index_2": 142,
+    "heRef_2": "ערכין ה., יז",
+    "ref_2": "Arakhin 5a:17",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 16,
+    "line_index_2": 154,
+    "heRef_2": "ערכין ה:, ז",
+    "ref_2": "Arakhin 5b:7",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 17,
+    "line_index_2": 155,
+    "heRef_2": "ערכין ה:, ח",
+    "ref_2": "Arakhin 5b:8",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 20,
+    "line_index_2": 169,
+    "heRef_2": "ערכין ו., א",
+    "ref_2": "Arakhin 6a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 21,
+    "line_index_2": 193,
+    "heRef_2": "ערכין ו:, ח",
+    "ref_2": "Arakhin 6b:8",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 22,
+    "line_index_2": 194,
+    "heRef_2": "ערכין ו:, ט",
+    "ref_2": "Arakhin 6b:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 23,
+    "line_index_2": 200,
+    "heRef_2": "ערכין ו:, טו",
+    "ref_2": "Arakhin 6b:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 26,
+    "line_index_2": 211,
+    "heRef_2": "ערכין ז., ז",
+    "ref_2": "Arakhin 7a:7",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 27,
+    "line_index_2": 215,
+    "heRef_2": "ערכין ז., יא",
+    "ref_2": "Arakhin 7a:11",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 28,
+    "line_index_2": 216,
+    "heRef_2": "ערכין ז., יב",
+    "ref_2": "Arakhin 7a:12",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 29,
+    "line_index_2": 219,
+    "heRef_2": "ערכין ז., טו",
+    "ref_2": "Arakhin 7a:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 30,
+    "line_index_2": 220,
+    "heRef_2": "ערכין ז., טז",
+    "ref_2": "Arakhin 7a:16",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 31,
+    "line_index_2": 230,
+    "heRef_2": "ערכין ז:, ד",
+    "ref_2": "Arakhin 7b:4",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 34,
+    "line_index_2": 241,
+    "heRef_2": "ערכין ז:, טו",
+    "ref_2": "Arakhin 7b:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 35,
+    "line_index_2": 243,
+    "heRef_2": "ערכין ז:, יז",
+    "ref_2": "Arakhin 7b:17",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 36,
+    "line_index_2": 244,
+    "heRef_2": "ערכין ז:, יח",
+    "ref_2": "Arakhin 7b:18",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 37,
+    "line_index_2": 245,
+    "heRef_2": "ערכין ז:, יט",
+    "ref_2": "Arakhin 7b:19",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 38,
+    "line_index_2": 245,
+    "heRef_2": "ערכין ז:, יט",
+    "ref_2": "Arakhin 7b:19",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 40,
+    "line_index_2": 252,
+    "heRef_2": "ערכין ח., א",
+    "ref_2": "Arakhin 8a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 41,
+    "line_index_2": 254,
+    "heRef_2": "ערכין ח., ג",
+    "ref_2": "Arakhin 8a:3",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 42,
+    "line_index_2": 255,
+    "heRef_2": "ערכין ח., ד",
+    "ref_2": "Arakhin 8a:4",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 43,
+    "line_index_2": 256,
+    "heRef_2": "ערכין ח., ה",
+    "ref_2": "Arakhin 8a:5",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 44,
+    "line_index_2": 257,
+    "heRef_2": "ערכין ח., ו",
+    "ref_2": "Arakhin 8a:6",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 45,
+    "line_index_2": 274,
+    "heRef_2": "ערכין ח:, ח",
+    "ref_2": "Arakhin 8b:8",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 46,
+    "line_index_2": 275,
+    "heRef_2": "ערכין ח:, ט",
+    "ref_2": "Arakhin 8b:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 47,
+    "line_index_2": 276,
+    "heRef_2": "ערכין ח:, י",
+    "ref_2": "Arakhin 8b:10",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 48,
+    "line_index_2": 281,
+    "heRef_2": "ערכין ח:, טו",
+    "ref_2": "Arakhin 8b:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 49,
+    "line_index_2": 283,
+    "heRef_2": "ערכין ח:, יז",
+    "ref_2": "Arakhin 8b:17",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 51,
+    "line_index_2": 285,
+    "heRef_2": "ערכין ט., א",
+    "ref_2": "Arakhin 9a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 52,
+    "line_index_2": 303,
+    "heRef_2": "ערכין ט:, יב",
+    "ref_2": "Arakhin 9b:12",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 55,
+    "line_index_2": 310,
+    "heRef_2": "ערכין י., ב",
+    "ref_2": "Arakhin 10a:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 56,
+    "line_index_2": 320,
+    "heRef_2": "ערכין י., יב",
+    "ref_2": "Arakhin 10a:12",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 57,
+    "line_index_2": 333,
+    "heRef_2": "ערכין י:, י",
+    "ref_2": "Arakhin 10b:10",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 58,
+    "line_index_2": 339,
+    "heRef_2": "ערכין י:, טז",
+    "ref_2": "Arakhin 10b:16",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 60,
+    "line_index_2": 343,
+    "heRef_2": "ערכין יא., א",
+    "ref_2": "Arakhin 11a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 61,
+    "line_index_2": 344,
+    "heRef_2": "ערכין יא., ב",
+    "ref_2": "Arakhin 11a:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 62,
+    "line_index_2": 348,
+    "heRef_2": "ערכין יא., ו",
+    "ref_2": "Arakhin 11a:6",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 63,
+    "line_index_2": 351,
+    "heRef_2": "ערכין יא., ט",
+    "ref_2": "Arakhin 11a:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 66,
+    "line_index_2": 388,
+    "heRef_2": "ערכין יב., א",
+    "ref_2": "Arakhin 12a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 69,
+    "line_index_2": 425,
+    "heRef_2": "ערכין יג., ט",
+    "ref_2": "Arakhin 13a:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 70,
+    "line_index_2": 427,
+    "heRef_2": "ערכין יג., יא",
+    "ref_2": "Arakhin 13a:11",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 71,
+    "line_index_2": 432,
+    "heRef_2": "ערכין יג:, ד",
+    "ref_2": "Arakhin 13b:4",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 72,
+    "line_index_2": 432,
+    "heRef_2": "ערכין יג:, ד",
+    "ref_2": "Arakhin 13b:4",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 73,
+    "line_index_2": 433,
+    "heRef_2": "ערכין יג:, ה",
+    "ref_2": "Arakhin 13b:5",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 74,
+    "line_index_2": 433,
+    "heRef_2": "ערכין יג:, ה",
+    "ref_2": "Arakhin 13b:5",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 75,
+    "line_index_2": 434,
+    "heRef_2": "ערכין יג:, ו",
+    "ref_2": "Arakhin 13b:6",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 76,
+    "line_index_2": 436,
+    "heRef_2": "ערכין יג:, ח",
+    "ref_2": "Arakhin 13b:8",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 77,
+    "line_index_2": 437,
+    "heRef_2": "ערכין יג:, ט",
+    "ref_2": "Arakhin 13b:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 78,
+    "line_index_2": 437,
+    "heRef_2": "ערכין יג:, ט",
+    "ref_2": "Arakhin 13b:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 80,
+    "line_index_2": 443,
+    "heRef_2": "ערכין יג:, טו",
+    "ref_2": "Arakhin 13b:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 83,
+    "line_index_2": 445,
+    "heRef_2": "ערכין יג:, יז",
+    "ref_2": "Arakhin 13b:17",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 85,
+    "line_index_2": 455,
+    "heRef_2": "ערכין יד., ה",
+    "ref_2": "Arakhin 14a:5",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 86,
+    "line_index_2": 457,
+    "heRef_2": "ערכין יד., ז",
+    "ref_2": "Arakhin 14a:7",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 87,
+    "line_index_2": 484,
+    "heRef_2": "ערכין יד:, יג",
+    "ref_2": "Arakhin 14b:13",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 88,
+    "line_index_2": 484,
+    "heRef_2": "ערכין יד:, יג",
+    "ref_2": "Arakhin 14b:13",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 89,
+    "line_index_2": 490,
+    "heRef_2": "ערכין יד:, יט",
+    "ref_2": "Arakhin 14b:19",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 90,
+    "line_index_2": 494,
+    "heRef_2": "ערכין יד:, כג",
+    "ref_2": "Arakhin 14b:23",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 92,
+    "line_index_2": 500,
+    "heRef_2": "ערכין טו., ג",
+    "ref_2": "Arakhin 15a:3",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 93,
+    "line_index_2": 502,
+    "heRef_2": "ערכין טו., ה",
+    "ref_2": "Arakhin 15a:5",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 94,
+    "line_index_2": 504,
+    "heRef_2": "ערכין טו., ז",
+    "ref_2": "Arakhin 15a:7",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 95,
+    "line_index_2": 506,
+    "heRef_2": "ערכין טו., ט",
+    "ref_2": "Arakhin 15a:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 96,
+    "line_index_2": 506,
+    "heRef_2": "ערכין טו., ט",
+    "ref_2": "Arakhin 15a:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 98,
+    "line_index_2": 575,
+    "heRef_2": "ערכין טז:, ד",
+    "ref_2": "Arakhin 16b:4",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 103,
+    "line_index_2": 605,
+    "heRef_2": "ערכין יז., ט",
+    "ref_2": "Arakhin 17a:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 104,
+    "line_index_2": 609,
+    "heRef_2": "ערכין יז., יג",
+    "ref_2": "Arakhin 17a:13",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 105,
+    "line_index_2": 611,
+    "heRef_2": "ערכין יז., טו",
+    "ref_2": "Arakhin 17a:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 106,
+    "line_index_2": 607,
+    "heRef_2": "ערכין יז., יא",
+    "ref_2": "Arakhin 17a:11",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 107,
+    "line_index_2": 612,
+    "heRef_2": "ערכין יז., טז",
+    "ref_2": "Arakhin 17a:16",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 108,
+    "line_index_2": 608,
+    "heRef_2": "ערכין יז., יב",
+    "ref_2": "Arakhin 17a:12",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 109,
+    "line_index_2": 623,
+    "heRef_2": "ערכין יז:, ו",
+    "ref_2": "Arakhin 17b:6",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 110,
+    "line_index_2": 625,
+    "heRef_2": "ערכין יז:, ח",
+    "ref_2": "Arakhin 17b:8",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 111,
+    "line_index_2": 626,
+    "heRef_2": "ערכין יז:, ט",
+    "ref_2": "Arakhin 17b:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 114,
+    "line_index_2": 640,
+    "heRef_2": "ערכין יח., ה",
+    "ref_2": "Arakhin 18a:5",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 115,
+    "line_index_2": 644,
+    "heRef_2": "ערכין יח., ט",
+    "ref_2": "Arakhin 18a:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 116,
+    "line_index_2": 646,
+    "heRef_2": "ערכין יח., יא",
+    "ref_2": "Arakhin 18a:11",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 117,
+    "line_index_2": 648,
+    "heRef_2": "ערכין יח., יג",
+    "ref_2": "Arakhin 18a:13",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 119,
+    "line_index_2": 661,
+    "heRef_2": "ערכין יח:, ז",
+    "ref_2": "Arakhin 18b:7",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 124,
+    "line_index_2": 674,
+    "heRef_2": "ערכין יט., ד",
+    "ref_2": "Arakhin 19a:4",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 125,
+    "line_index_2": 676,
+    "heRef_2": "ערכין יט., ו",
+    "ref_2": "Arakhin 19a:6",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 126,
+    "line_index_2": 679,
+    "heRef_2": "ערכין יט., ט",
+    "ref_2": "Arakhin 19a:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 127,
+    "line_index_2": 680,
+    "heRef_2": "ערכין יט., י",
+    "ref_2": "Arakhin 19a:10",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 128,
+    "line_index_2": 687,
+    "heRef_2": "ערכין יט:, ב",
+    "ref_2": "Arakhin 19b:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 129,
+    "line_index_2": 687,
+    "heRef_2": "ערכין יט:, ב",
+    "ref_2": "Arakhin 19b:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 130,
+    "line_index_2": 698,
+    "heRef_2": "ערכין יט:, יג",
+    "ref_2": "Arakhin 19b:13",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 131,
+    "line_index_2": 701,
+    "heRef_2": "ערכין יט:, טז",
+    "ref_2": "Arakhin 19b:16",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 132,
+    "line_index_2": 702,
+    "heRef_2": "ערכין יט:, יז",
+    "ref_2": "Arakhin 19b:17",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 134,
+    "line_index_2": 706,
+    "heRef_2": "ערכין כ., א",
+    "ref_2": "Arakhin 20a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 135,
+    "line_index_2": 712,
+    "heRef_2": "ערכין כ., ז",
+    "ref_2": "Arakhin 20a:7",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 136,
+    "line_index_2": 716,
+    "heRef_2": "ערכין כ., יא",
+    "ref_2": "Arakhin 20a:11",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 138,
+    "line_index_2": 725,
+    "heRef_2": "ערכין כ., כ",
+    "ref_2": "Arakhin 20a:20",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 139,
+    "line_index_2": 726,
+    "heRef_2": "ערכין כ., כא",
+    "ref_2": "Arakhin 20a:21",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 141,
+    "line_index_2": 730,
+    "heRef_2": "ערכין כ., כה",
+    "ref_2": "Arakhin 20a:25",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 142,
+    "line_index_2": 731,
+    "heRef_2": "ערכין כ., כו",
+    "ref_2": "Arakhin 20a:26",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 143,
+    "line_index_2": 736,
+    "heRef_2": "ערכין כ., לא",
+    "ref_2": "Arakhin 20a:31",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 144,
+    "line_index_2": 740,
+    "heRef_2": "ערכין כ:, ב",
+    "ref_2": "Arakhin 20b:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 146,
+    "line_index_2": 740,
+    "heRef_2": "ערכין כ:, ב",
+    "ref_2": "Arakhin 20b:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 147,
+    "line_index_2": 741,
+    "heRef_2": "ערכין כ:, ג",
+    "ref_2": "Arakhin 20b:3",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 149,
+    "line_index_2": 750,
+    "heRef_2": "ערכין כא., א",
+    "ref_2": "Arakhin 21a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 150,
+    "line_index_2": 754,
+    "heRef_2": "ערכין כא., ה",
+    "ref_2": "Arakhin 21a:5",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 151,
+    "line_index_2": 756,
+    "heRef_2": "ערכין כא., ז",
+    "ref_2": "Arakhin 21a:7",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 152,
+    "line_index_2": 761,
+    "heRef_2": "ערכין כא., יב",
+    "ref_2": "Arakhin 21a:12",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 157,
+    "line_index_2": 779,
+    "heRef_2": "ערכין כא:, יד",
+    "ref_2": "Arakhin 21b:14",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 159,
+    "line_index_2": 784,
+    "heRef_2": "ערכין כב., א",
+    "ref_2": "Arakhin 22a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 162,
+    "line_index_2": 826,
+    "heRef_2": "ערכין כג., א",
+    "ref_2": "Arakhin 23a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 163,
+    "line_index_2": 827,
+    "heRef_2": "ערכין כג., ב",
+    "ref_2": "Arakhin 23a:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 164,
+    "line_index_2": 849,
+    "heRef_2": "ערכין כג:, ח",
+    "ref_2": "Arakhin 23b:8",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 165,
+    "line_index_2": 850,
+    "heRef_2": "ערכין כג:, ט",
+    "ref_2": "Arakhin 23b:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 166,
+    "line_index_2": 853,
+    "heRef_2": "ערכין כג:, יב",
+    "ref_2": "Arakhin 23b:12",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 167,
+    "line_index_2": 856,
+    "heRef_2": "ערכין כג:, טו",
+    "ref_2": "Arakhin 23b:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 169,
+    "line_index_2": 858,
+    "heRef_2": "ערכין כד., א",
+    "ref_2": "Arakhin 24a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 170,
+    "line_index_2": 859,
+    "heRef_2": "ערכין כד., ב",
+    "ref_2": "Arakhin 24a:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 171,
+    "line_index_2": 860,
+    "heRef_2": "ערכין כד., ג",
+    "ref_2": "Arakhin 24a:3",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 172,
+    "line_index_2": 865,
+    "heRef_2": "ערכין כד., ח",
+    "ref_2": "Arakhin 24a:8",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 173,
+    "line_index_2": 867,
+    "heRef_2": "ערכין כד., י",
+    "ref_2": "Arakhin 24a:10",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 176,
+    "line_index_2": 869,
+    "heRef_2": "ערכין כד., יב",
+    "ref_2": "Arakhin 24a:12",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 178,
+    "line_index_2": 870,
+    "heRef_2": "ערכין כד., יג",
+    "ref_2": "Arakhin 24a:13",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 181,
+    "line_index_2": 890,
+    "heRef_2": "ערכין כה., א",
+    "ref_2": "Arakhin 25a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 182,
+    "line_index_2": 892,
+    "heRef_2": "ערכין כה., ג",
+    "ref_2": "Arakhin 25a:3",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 184,
+    "line_index_2": 895,
+    "heRef_2": "ערכין כה., ו",
+    "ref_2": "Arakhin 25a:6",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 185,
+    "line_index_2": 897,
+    "heRef_2": "ערכין כה., ח",
+    "ref_2": "Arakhin 25a:8",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 186,
+    "line_index_2": 899,
+    "heRef_2": "ערכין כה., י",
+    "ref_2": "Arakhin 25a:10",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 187,
+    "line_index_2": 903,
+    "heRef_2": "ערכין כה., יד",
+    "ref_2": "Arakhin 25a:14",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 188,
+    "line_index_2": 904,
+    "heRef_2": "ערכין כה., טו",
+    "ref_2": "Arakhin 25a:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 189,
+    "line_index_2": 905,
+    "heRef_2": "ערכין כה., טז",
+    "ref_2": "Arakhin 25a:16",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 190,
+    "line_index_2": 909,
+    "heRef_2": "ערכין כה:, ב",
+    "ref_2": "Arakhin 25b:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 191,
+    "line_index_2": 912,
+    "heRef_2": "ערכין כה:, ה",
+    "ref_2": "Arakhin 25b:5",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 192,
+    "line_index_2": 922,
+    "heRef_2": "ערכין כה:, טו",
+    "ref_2": "Arakhin 25b:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 193,
+    "line_index_2": 924,
+    "heRef_2": "ערכין כה:, יז",
+    "ref_2": "Arakhin 25b:17",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 194,
+    "line_index_2": 926,
+    "heRef_2": "ערכין כה:, יט",
+    "ref_2": "Arakhin 25b:19",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 196,
+    "line_index_2": 931,
+    "heRef_2": "ערכין כו., א",
+    "ref_2": "Arakhin 26a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 197,
+    "line_index_2": 946,
+    "heRef_2": "ערכין כו., טז",
+    "ref_2": "Arakhin 26a:16",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 198,
+    "line_index_2": 935,
+    "heRef_2": "ערכין כו., ה",
+    "ref_2": "Arakhin 26a:5",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 199,
+    "line_index_2": 961,
+    "heRef_2": "ערכין כו:, יד",
+    "ref_2": "Arakhin 26b:14",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 202,
+    "line_index_2": 971,
+    "heRef_2": "ערכין כז., ב",
+    "ref_2": "Arakhin 27a:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 205,
+    "line_index_2": 976,
+    "heRef_2": "ערכין כז., ז",
+    "ref_2": "Arakhin 27a:7",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 206,
+    "line_index_2": 978,
+    "heRef_2": "ערכין כז., ט",
+    "ref_2": "Arakhin 27a:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 207,
+    "line_index_2": 979,
+    "heRef_2": "ערכין כז., י",
+    "ref_2": "Arakhin 27a:10",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 208,
+    "line_index_2": 981,
+    "heRef_2": "ערכין כז., יב",
+    "ref_2": "Arakhin 27a:12",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 209,
+    "line_index_2": 983,
+    "heRef_2": "ערכין כז., יד",
+    "ref_2": "Arakhin 27a:14",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 210,
+    "line_index_2": 984,
+    "heRef_2": "ערכין כז., טו",
+    "ref_2": "Arakhin 27a:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 211,
+    "line_index_2": 991,
+    "heRef_2": "ערכין כז:, ד",
+    "ref_2": "Arakhin 27b:4",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 212,
+    "line_index_2": 1000,
+    "heRef_2": "ערכין כז:, יג",
+    "ref_2": "Arakhin 27b:13",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 213,
+    "line_index_2": 1002,
+    "heRef_2": "ערכין כז:, טו",
+    "ref_2": "Arakhin 27b:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 214,
+    "line_index_2": 1006,
+    "heRef_2": "ערכין כז:, יט",
+    "ref_2": "Arakhin 27b:19",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 216,
+    "line_index_2": 1010,
+    "heRef_2": "ערכין כח., א",
+    "ref_2": "Arakhin 28a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 217,
+    "line_index_2": 1011,
+    "heRef_2": "ערכין כח., ב",
+    "ref_2": "Arakhin 28a:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 218,
+    "line_index_2": 1012,
+    "heRef_2": "ערכין כח., ג",
+    "ref_2": "Arakhin 28a:3",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 219,
+    "line_index_2": 1011,
+    "heRef_2": "ערכין כח., ב",
+    "ref_2": "Arakhin 28a:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 220,
+    "line_index_2": 1019,
+    "heRef_2": "ערכין כח., י",
+    "ref_2": "Arakhin 28a:10",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 221,
+    "line_index_2": 1021,
+    "heRef_2": "ערכין כח., יב",
+    "ref_2": "Arakhin 28a:12",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 222,
+    "line_index_2": 1023,
+    "heRef_2": "ערכין כח., יד",
+    "ref_2": "Arakhin 28a:14",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 223,
+    "line_index_2": 1026,
+    "heRef_2": "ערכין כח., יז",
+    "ref_2": "Arakhin 28a:17",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 224,
+    "line_index_2": 1037,
+    "heRef_2": "ערכין כח:, י",
+    "ref_2": "Arakhin 28b:10",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 227,
+    "line_index_2": 1043,
+    "heRef_2": "ערכין כט., א",
+    "ref_2": "Arakhin 29a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 228,
+    "line_index_2": 1051,
+    "heRef_2": "ערכין כט., ט",
+    "ref_2": "Arakhin 29a:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 229,
+    "line_index_2": 1056,
+    "heRef_2": "ערכין כט., יד",
+    "ref_2": "Arakhin 29a:14",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 230,
+    "line_index_2": 1062,
+    "heRef_2": "ערכין כט., כ",
+    "ref_2": "Arakhin 29a:20",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 231,
+    "line_index_2": 1064,
+    "heRef_2": "ערכין כט., כב",
+    "ref_2": "Arakhin 29a:22",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 234,
+    "line_index_2": 1068,
+    "heRef_2": "ערכין כט:, א",
+    "ref_2": "Arakhin 29b:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 235,
+    "line_index_2": 1070,
+    "heRef_2": "ערכין כט:, ג",
+    "ref_2": "Arakhin 29b:3",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 238,
+    "line_index_2": 1069,
+    "heRef_2": "ערכין כט:, ב",
+    "ref_2": "Arakhin 29b:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 239,
+    "line_index_2": 1087,
+    "heRef_2": "ערכין ל., ו",
+    "ref_2": "Arakhin 30a:6",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 240,
+    "line_index_2": 1088,
+    "heRef_2": "ערכין ל., ז",
+    "ref_2": "Arakhin 30a:7",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 241,
+    "line_index_2": 1091,
+    "heRef_2": "ערכין ל., י",
+    "ref_2": "Arakhin 30a:10",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 242,
+    "line_index_2": 1119,
+    "heRef_2": "ערכין ל:, יז",
+    "ref_2": "Arakhin 30b:17",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 243,
+    "line_index_2": 1123,
+    "heRef_2": "ערכין ל:, כא",
+    "ref_2": "Arakhin 30b:21",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 245,
+    "line_index_2": 1127,
+    "heRef_2": "ערכין לא., א",
+    "ref_2": "Arakhin 31a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 246,
+    "line_index_2": 1128,
+    "heRef_2": "ערכין לא., ב",
+    "ref_2": "Arakhin 31a:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 247,
+    "line_index_2": 1131,
+    "heRef_2": "ערכין לא., ה",
+    "ref_2": "Arakhin 31a:5",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 248,
+    "line_index_2": 1142,
+    "heRef_2": "ערכין לא:, ב",
+    "ref_2": "Arakhin 31b:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 249,
+    "line_index_2": 1143,
+    "heRef_2": "ערכין לא:, ג",
+    "ref_2": "Arakhin 31b:3",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 250,
+    "line_index_2": 1144,
+    "heRef_2": "ערכין לא:, ד",
+    "ref_2": "Arakhin 31b:4",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 251,
+    "line_index_2": 1148,
+    "heRef_2": "ערכין לא:, ח",
+    "ref_2": "Arakhin 31b:8",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 252,
+    "line_index_2": 1151,
+    "heRef_2": "ערכין לא:, יא",
+    "ref_2": "Arakhin 31b:11",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 253,
+    "line_index_2": 1152,
+    "heRef_2": "ערכין לא:, יב",
+    "ref_2": "Arakhin 31b:12",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 254,
+    "line_index_2": 1155,
+    "heRef_2": "ערכין לא:, טו",
+    "ref_2": "Arakhin 31b:15",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 255,
+    "line_index_2": 1158,
+    "heRef_2": "ערכין לא:, יח",
+    "ref_2": "Arakhin 31b:18",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 257,
+    "line_index_2": 1165,
+    "heRef_2": "ערכין לב., ה",
+    "ref_2": "Arakhin 32a:5",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 258,
+    "line_index_2": 1167,
+    "heRef_2": "ערכין לב., ז",
+    "ref_2": "Arakhin 32a:7",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 259,
+    "line_index_2": 1169,
+    "heRef_2": "ערכין לב., ט",
+    "ref_2": "Arakhin 32a:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 260,
+    "line_index_2": 1170,
+    "heRef_2": "ערכין לב., י",
+    "ref_2": "Arakhin 32a:10",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 261,
+    "line_index_2": 1171,
+    "heRef_2": "ערכין לב., יא",
+    "ref_2": "Arakhin 32a:11",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 262,
+    "line_index_2": 1173,
+    "heRef_2": "ערכין לב., יג",
+    "ref_2": "Arakhin 32a:13",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 264,
+    "line_index_2": 1198,
+    "heRef_2": "ערכין לג., ה",
+    "ref_2": "Arakhin 33a:5",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 265,
+    "line_index_2": 1201,
+    "heRef_2": "ערכין לג., ח",
+    "ref_2": "Arakhin 33a:8",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 266,
+    "line_index_2": 1202,
+    "heRef_2": "ערכין לג., ט",
+    "ref_2": "Arakhin 33a:9",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 267,
+    "line_index_2": 1216,
+    "heRef_2": "ערכין לג:, א",
+    "ref_2": "Arakhin 33b:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 268,
+    "line_index_2": 1217,
+    "heRef_2": "ערכין לג:, ב",
+    "ref_2": "Arakhin 33b:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 269,
+    "line_index_2": 1219,
+    "heRef_2": "ערכין לג:, ד",
+    "ref_2": "Arakhin 33b:4",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 270,
+    "line_index_2": 1221,
+    "heRef_2": "ערכין לג:, ו",
+    "ref_2": "Arakhin 33b:6",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 271,
+    "line_index_2": 1223,
+    "heRef_2": "ערכין לג:, ח",
+    "ref_2": "Arakhin 33b:8",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 272,
+    "line_index_2": 1226,
+    "heRef_2": "ערכין לג:, יא",
+    "ref_2": "Arakhin 33b:11",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 273,
+    "line_index_2": 1227,
+    "heRef_2": "ערכין לג:, יב",
+    "ref_2": "Arakhin 33b:12",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 274,
+    "line_index_2": 1229,
+    "heRef_2": "ערכין לג:, יד",
+    "ref_2": "Arakhin 33b:14",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 275,
+    "line_index_2": 1231,
+    "heRef_2": "ערכין לג:, טז",
+    "ref_2": "Arakhin 33b:16",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 277,
+    "line_index_2": 1241,
+    "heRef_2": "ערכין לד., א",
+    "ref_2": "Arakhin 34a:1",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 278,
+    "line_index_2": 1242,
+    "heRef_2": "ערכין לד., ב",
+    "ref_2": "Arakhin 34a:2",
+    "path_2": "ערכין.txt",
+    "Conection Type": "source"
+  }
+]
