@@ -1,0 +1,2018 @@
+[
+  {
+    "line_index_1": 6,
+    "line_index_2": 3,
+    "heRef_2": "חולין ב., א",
+    "ref_2": "Chullin 2a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 9,
+    "line_index_2": 108,
+    "heRef_2": "חולין ה., ו",
+    "ref_2": "Chullin 5a:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 10,
+    "line_index_2": 112,
+    "heRef_2": "חולין ה., י",
+    "ref_2": "Chullin 5a:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 12,
+    "line_index_2": 303,
+    "heRef_2": "חולין יב., א",
+    "ref_2": "Chullin 12a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 14,
+    "line_index_2": 338,
+    "heRef_2": "חולין יג., יא",
+    "ref_2": "Chullin 13a:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 17,
+    "line_index_2": 264,
+    "heRef_2": "חולין י:, ח",
+    "ref_2": "Chullin 10b:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 20,
+    "line_index_2": 274,
+    "heRef_2": "חולין יא., ב",
+    "ref_2": "Chullin 11a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 22,
+    "line_index_2": 300,
+    "heRef_2": "חולין יא:, י",
+    "ref_2": "Chullin 11b:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 25,
+    "line_index_2": 328,
+    "heRef_2": "חולין יג., א",
+    "ref_2": "Chullin 13a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 26,
+    "line_index_2": 340,
+    "heRef_2": "חולין יג., יג",
+    "ref_2": "Chullin 13a:13",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 27,
+    "line_index_2": 350,
+    "heRef_2": "חולין יג:, ח",
+    "ref_2": "Chullin 13b:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 29,
+    "line_index_2": 421,
+    "heRef_2": "חולין טז., ו",
+    "ref_2": "Chullin 16a:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 32,
+    "line_index_2": 606,
+    "heRef_2": "חולין כב., יג",
+    "ref_2": "Chullin 22a:13",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 33,
+    "line_index_2": 610,
+    "heRef_2": "חולין כב:, א",
+    "ref_2": "Chullin 22b:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 35,
+    "line_index_2": 620,
+    "heRef_2": "חולין כג., ב",
+    "ref_2": "Chullin 23a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 36,
+    "line_index_2": 622,
+    "heRef_2": "חולין כג., ד",
+    "ref_2": "Chullin 23a:4",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 37,
+    "line_index_2": 637,
+    "heRef_2": "חולין כג:, יא",
+    "ref_2": "Chullin 23b:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 38,
+    "line_index_2": 638,
+    "heRef_2": "חולין כג:, יב",
+    "ref_2": "Chullin 23b:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 40,
+    "line_index_2": 646,
+    "heRef_2": "חולין כד., ו",
+    "ref_2": "Chullin 24a:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 41,
+    "line_index_2": 647,
+    "heRef_2": "חולין כד., ז",
+    "ref_2": "Chullin 24a:7",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 42,
+    "line_index_2": 648,
+    "heRef_2": "חולין כד., ח",
+    "ref_2": "Chullin 24a:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 44,
+    "line_index_2": 659,
+    "heRef_2": "חולין כד:, ג",
+    "ref_2": "Chullin 24b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 45,
+    "line_index_2": 666,
+    "heRef_2": "חולין כד:, י",
+    "ref_2": "Chullin 24b:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 46,
+    "line_index_2": 667,
+    "heRef_2": "חולין כד:, יא",
+    "ref_2": "Chullin 24b:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 48,
+    "line_index_2": 673,
+    "heRef_2": "חולין כה., ב",
+    "ref_2": "Chullin 25a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 49,
+    "line_index_2": 682,
+    "heRef_2": "חולין כה., יא",
+    "ref_2": "Chullin 25a:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 50,
+    "line_index_2": 683,
+    "heRef_2": "חולין כה., יב",
+    "ref_2": "Chullin 25a:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 51,
+    "line_index_2": 690,
+    "heRef_2": "חולין כה:, ג",
+    "ref_2": "Chullin 25b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 52,
+    "line_index_2": 692,
+    "heRef_2": "חולין כה:, ה",
+    "ref_2": "Chullin 25b:5",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 53,
+    "line_index_2": 693,
+    "heRef_2": "חולין כה:, ו",
+    "ref_2": "Chullin 25b:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 54,
+    "line_index_2": 696,
+    "heRef_2": "חולין כה:, ט",
+    "ref_2": "Chullin 25b:9",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 55,
+    "line_index_2": 698,
+    "heRef_2": "חולין כה:, יא",
+    "ref_2": "Chullin 25b:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 57,
+    "line_index_2": 701,
+    "heRef_2": "חולין כו., א",
+    "ref_2": "Chullin 26a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 58,
+    "line_index_2": 712,
+    "heRef_2": "חולין כו:, א",
+    "ref_2": "Chullin 26b:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 59,
+    "line_index_2": 721,
+    "heRef_2": "חולין כו:, י",
+    "ref_2": "Chullin 26b:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 60,
+    "line_index_2": 724,
+    "heRef_2": "חולין כו:, יג",
+    "ref_2": "Chullin 26b:13",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 61,
+    "line_index_2": 726,
+    "heRef_2": "חולין כו:, טו",
+    "ref_2": "Chullin 26b:15",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 62,
+    "line_index_2": 729,
+    "heRef_2": "חולין כו:, יח",
+    "ref_2": "Chullin 26b:18",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 65,
+    "line_index_2": 732,
+    "heRef_2": "חולין כז., א",
+    "ref_2": "Chullin 27a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 67,
+    "line_index_2": 732,
+    "heRef_2": "חולין כז., א",
+    "ref_2": "Chullin 27a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 68,
+    "line_index_2": 815,
+    "heRef_2": "חולין כט., ט",
+    "ref_2": "Chullin 29a:9",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 70,
+    "line_index_2": 817,
+    "heRef_2": "חולין כט., יא",
+    "ref_2": "Chullin 29a:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 71,
+    "line_index_2": 834,
+    "heRef_2": "חולין כט:, ג",
+    "ref_2": "Chullin 29b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 73,
+    "line_index_2": 930,
+    "heRef_2": "חולין לב., ב",
+    "ref_2": "Chullin 32a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 74,
+    "line_index_2": 931,
+    "heRef_2": "חולין לב., ג",
+    "ref_2": "Chullin 32a:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 77,
+    "line_index_2": 900,
+    "heRef_2": "חולין לא., יח",
+    "ref_2": "Chullin 31a:18",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 80,
+    "line_index_2": 973,
+    "heRef_2": "חולין לג., ט",
+    "ref_2": "Chullin 33a:9",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 81,
+    "line_index_2": 974,
+    "heRef_2": "חולין לג., י",
+    "ref_2": "Chullin 33a:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 82,
+    "line_index_2": 993,
+    "heRef_2": "חולין לג:, יד",
+    "ref_2": "Chullin 33b:14",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 84,
+    "line_index_2": 1003,
+    "heRef_2": "חולין לד., ה",
+    "ref_2": "Chullin 34a:5",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 85,
+    "line_index_2": 1017,
+    "heRef_2": "חולין לד:, ו",
+    "ref_2": "Chullin 34b:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 87,
+    "line_index_2": 1023,
+    "heRef_2": "חולין לה., א",
+    "ref_2": "Chullin 35a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 88,
+    "line_index_2": 1024,
+    "heRef_2": "חולין לה., ב",
+    "ref_2": "Chullin 35a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 91,
+    "line_index_2": 1050,
+    "heRef_2": "חולין לו., ג",
+    "ref_2": "Chullin 36a:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 93,
+    "line_index_2": 1078,
+    "heRef_2": "חולין לז., א",
+    "ref_2": "Chullin 37a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 96,
+    "line_index_2": 1125,
+    "heRef_2": "חולין לח:, ז",
+    "ref_2": "Chullin 38b:7",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 97,
+    "line_index_2": 1127,
+    "heRef_2": "חולין לח:, ט",
+    "ref_2": "Chullin 38b:9",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 99,
+    "line_index_2": 1140,
+    "heRef_2": "חולין לט., י",
+    "ref_2": "Chullin 39a:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 104,
+    "line_index_2": 2080,
+    "heRef_2": "חולין ע:, א",
+    "ref_2": "Chullin 70b:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 105,
+    "line_index_2": 2081,
+    "heRef_2": "חולין ע:, ב",
+    "ref_2": "Chullin 70b:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 107,
+    "line_index_2": 2097,
+    "heRef_2": "חולין עא., א",
+    "ref_2": "Chullin 71a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 109,
+    "line_index_2": 2112,
+    "heRef_2": "חולין עא., טז",
+    "ref_2": "Chullin 71a:16",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 110,
+    "line_index_2": 2113,
+    "heRef_2": "חולין עא., יז",
+    "ref_2": "Chullin 71a:17",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 111,
+    "line_index_2": 2137,
+    "heRef_2": "חולין עב., א",
+    "ref_2": "Chullin 72a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 112,
+    "line_index_2": 2142,
+    "heRef_2": "חולין עב., ו",
+    "ref_2": "Chullin 72a:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 113,
+    "line_index_2": 2147,
+    "heRef_2": "חולין עב., יא",
+    "ref_2": "Chullin 72a:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 114,
+    "line_index_2": 2157,
+    "heRef_2": "חולין עב:, ח",
+    "ref_2": "Chullin 72b:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 115,
+    "line_index_2": 2170,
+    "heRef_2": "חולין עג., ו",
+    "ref_2": "Chullin 73a:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 116,
+    "line_index_2": 2186,
+    "heRef_2": "חולין עג:, ג",
+    "ref_2": "Chullin 73b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 117,
+    "line_index_2": 2188,
+    "heRef_2": "חולין עג:, ה",
+    "ref_2": "Chullin 73b:5",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 119,
+    "line_index_2": 2198,
+    "heRef_2": "חולין עד., ב",
+    "ref_2": "Chullin 74a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 120,
+    "line_index_2": 2203,
+    "heRef_2": "חולין עד., ז",
+    "ref_2": "Chullin 74a:7",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 123,
+    "line_index_2": 2324,
+    "heRef_2": "חולין עז., יא",
+    "ref_2": "Chullin 77a:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 124,
+    "line_index_2": 2327,
+    "heRef_2": "חולין עז., יד",
+    "ref_2": "Chullin 77a:14",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 126,
+    "line_index_2": 2329,
+    "heRef_2": "חולין עז., טז",
+    "ref_2": "Chullin 77a:16",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 127,
+    "line_index_2": 2338,
+    "heRef_2": "חולין עז:, ח",
+    "ref_2": "Chullin 77b:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 129,
+    "line_index_2": 2342,
+    "heRef_2": "חולין עז:, יב",
+    "ref_2": "Chullin 77b:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 130,
+    "line_index_2": 2344,
+    "heRef_2": "חולין עז:, יד",
+    "ref_2": "Chullin 77b:14",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 131,
+    "line_index_2": 2345,
+    "heRef_2": "חולין עז:, טו",
+    "ref_2": "Chullin 77b:15",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 136,
+    "line_index_2": 2352,
+    "heRef_2": "חולין עח., ה",
+    "ref_2": "Chullin 78a:5",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 137,
+    "line_index_2": 2362,
+    "heRef_2": "חולין עח., טו",
+    "ref_2": "Chullin 78a:15",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 139,
+    "line_index_2": 2381,
+    "heRef_2": "חולין עט., א",
+    "ref_2": "Chullin 79a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 143,
+    "line_index_2": 2441,
+    "heRef_2": "חולין פ:, ו",
+    "ref_2": "Chullin 80b:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 145,
+    "line_index_2": 2449,
+    "heRef_2": "חולין פא., א",
+    "ref_2": "Chullin 81a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 146,
+    "line_index_2": 2468,
+    "heRef_2": "חולין פא:, ד",
+    "ref_2": "Chullin 81b:4",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 147,
+    "line_index_2": 2470,
+    "heRef_2": "חולין פא:, ו",
+    "ref_2": "Chullin 81b:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 148,
+    "line_index_2": 2468,
+    "heRef_2": "חולין פא:, ד",
+    "ref_2": "Chullin 81b:4",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 150,
+    "line_index_2": 2479,
+    "heRef_2": "חולין פב., א",
+    "ref_2": "Chullin 82a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 151,
+    "line_index_2": 2487,
+    "heRef_2": "חולין פב., ט",
+    "ref_2": "Chullin 82a:9",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 152,
+    "line_index_2": 2491,
+    "heRef_2": "חולין פב., יג",
+    "ref_2": "Chullin 82a:13",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 156,
+    "line_index_2": 2528,
+    "heRef_2": "חולין פג., טו",
+    "ref_2": "Chullin 83a:15",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 157,
+    "line_index_2": 2529,
+    "heRef_2": "חולין פג., טז",
+    "ref_2": "Chullin 83a:16",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 160,
+    "line_index_2": 2533,
+    "heRef_2": "חולין פג:, ג",
+    "ref_2": "Chullin 83b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 161,
+    "line_index_2": 2535,
+    "heRef_2": "חולין פג:, ה",
+    "ref_2": "Chullin 83b:5",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 163,
+    "line_index_2": 2548,
+    "heRef_2": "חולין פד., ה",
+    "ref_2": "Chullin 84a:5",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 164,
+    "line_index_2": 2560,
+    "heRef_2": "חולין פד., יז",
+    "ref_2": "Chullin 84a:17",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 165,
+    "line_index_2": 2591,
+    "heRef_2": "חולין פה., ז",
+    "ref_2": "Chullin 85a:7",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 167,
+    "line_index_2": 2585,
+    "heRef_2": "חולין פה., א",
+    "ref_2": "Chullin 85a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 171,
+    "line_index_2": 2629,
+    "heRef_2": "חולין פו., ו",
+    "ref_2": "Chullin 86a:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 172,
+    "line_index_2": 2631,
+    "heRef_2": "חולין פו., ח",
+    "ref_2": "Chullin 86a:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 173,
+    "line_index_2": 2649,
+    "heRef_2": "חולין פו:, ז",
+    "ref_2": "Chullin 86b:7",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 174,
+    "line_index_2": 2650,
+    "heRef_2": "חולין פו:, ח",
+    "ref_2": "Chullin 86b:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 177,
+    "line_index_2": 2658,
+    "heRef_2": "חולין פז., ב",
+    "ref_2": "Chullin 87a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 178,
+    "line_index_2": 2659,
+    "heRef_2": "חולין פז., ג",
+    "ref_2": "Chullin 87a:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 179,
+    "line_index_2": 2666,
+    "heRef_2": "חולין פז., י",
+    "ref_2": "Chullin 87a:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 180,
+    "line_index_2": 2668,
+    "heRef_2": "חולין פז., יב",
+    "ref_2": "Chullin 87a:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 181,
+    "line_index_2": 2670,
+    "heRef_2": "חולין פז., יד",
+    "ref_2": "Chullin 87a:14",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 182,
+    "line_index_2": 2674,
+    "heRef_2": "חולין פז:, ג",
+    "ref_2": "Chullin 87b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 184,
+    "line_index_2": 2685,
+    "heRef_2": "חולין פח., ג",
+    "ref_2": "Chullin 88a:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 186,
+    "line_index_2": 2686,
+    "heRef_2": "חולין פח., ד",
+    "ref_2": "Chullin 88a:4",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 187,
+    "line_index_2": 2689,
+    "heRef_2": "חולין פח., ז",
+    "ref_2": "Chullin 88a:7",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 188,
+    "line_index_2": 2690,
+    "heRef_2": "חולין פח., ח",
+    "ref_2": "Chullin 88a:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 189,
+    "line_index_2": 2692,
+    "heRef_2": "חולין פח., י",
+    "ref_2": "Chullin 88a:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 190,
+    "line_index_2": 2717,
+    "heRef_2": "חולין פט., יא",
+    "ref_2": "Chullin 89a:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 192,
+    "line_index_2": 2718,
+    "heRef_2": "חולין פט., יב",
+    "ref_2": "Chullin 89a:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 195,
+    "line_index_2": 2726,
+    "heRef_2": "חולין פט:, ג",
+    "ref_2": "Chullin 89b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 196,
+    "line_index_2": 2729,
+    "heRef_2": "חולין פט:, ו",
+    "ref_2": "Chullin 89b:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 198,
+    "line_index_2": 2737,
+    "heRef_2": "חולין צ., א",
+    "ref_2": "Chullin 90a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 199,
+    "line_index_2": 2744,
+    "heRef_2": "חולין צ., ח",
+    "ref_2": "Chullin 90a:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 201,
+    "line_index_2": 2759,
+    "heRef_2": "חולין צ:, ד",
+    "ref_2": "Chullin 90b:4",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 205,
+    "line_index_2": 2894,
+    "heRef_2": "חולין צג:, כ",
+    "ref_2": "Chullin 93b:20",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 206,
+    "line_index_2": 2883,
+    "heRef_2": "חולין צג:, ט",
+    "ref_2": "Chullin 93b:9",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 208,
+    "line_index_2": 2790,
+    "heRef_2": "חולין צא., יג",
+    "ref_2": "Chullin 91a:13",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 212,
+    "line_index_2": 2974,
+    "heRef_2": "חולין צו., ה",
+    "ref_2": "Chullin 96a:5",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 213,
+    "line_index_2": 2975,
+    "heRef_2": "חולין צו., ו",
+    "ref_2": "Chullin 96a:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 216,
+    "line_index_2": 3086,
+    "heRef_2": "חולין ק:, ג",
+    "ref_2": "Chullin 100b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 217,
+    "line_index_2": 3102,
+    "heRef_2": "חולין קא., ג",
+    "ref_2": "Chullin 101a:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 218,
+    "line_index_2": 3103,
+    "heRef_2": "חולין קא., ד",
+    "ref_2": "Chullin 101a:4",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 219,
+    "line_index_2": 3116,
+    "heRef_2": "חולין קא:, ב",
+    "ref_2": "Chullin 101b:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 220,
+    "line_index_2": 3126,
+    "heRef_2": "חולין קא:, יב",
+    "ref_2": "Chullin 101b:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 222,
+    "line_index_2": 3129,
+    "heRef_2": "חולין קב., א",
+    "ref_2": "Chullin 102a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 225,
+    "line_index_2": 3166,
+    "heRef_2": "חולין קג., א",
+    "ref_2": "Chullin 103a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 227,
+    "line_index_2": 3185,
+    "heRef_2": "חולין קג:, ב",
+    "ref_2": "Chullin 103b:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 228,
+    "line_index_2": 3191,
+    "heRef_2": "חולין קג:, ח",
+    "ref_2": "Chullin 103b:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 232,
+    "line_index_2": 3468,
+    "heRef_2": "חולין קיג., יח",
+    "ref_2": "Chullin 113a:18",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 233,
+    "line_index_2": 3470,
+    "heRef_2": "חולין קיג., כ",
+    "ref_2": "Chullin 113a:20",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 235,
+    "line_index_2": 3472,
+    "heRef_2": "חולין קיג:, א",
+    "ref_2": "Chullin 113b:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 237,
+    "line_index_2": 3487,
+    "heRef_2": "חולין קיד., א",
+    "ref_2": "Chullin 114a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 239,
+    "line_index_2": 3515,
+    "heRef_2": "חולין קיד:, ט",
+    "ref_2": "Chullin 114b:9",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 241,
+    "line_index_2": 3541,
+    "heRef_2": "חולין קטו:, ו",
+    "ref_2": "Chullin 115b:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 243,
+    "line_index_2": 3558,
+    "heRef_2": "חולין קטז., א",
+    "ref_2": "Chullin 116a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 244,
+    "line_index_2": 3569,
+    "heRef_2": "חולין קטז., יב",
+    "ref_2": "Chullin 116a:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 245,
+    "line_index_2": 3592,
+    "heRef_2": "חולין קטז:, יז",
+    "ref_2": "Chullin 116b:17",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 247,
+    "line_index_2": 3595,
+    "heRef_2": "חולין קיז., ב",
+    "ref_2": "Chullin 117a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 248,
+    "line_index_2": 3596,
+    "heRef_2": "חולין קיז., ג",
+    "ref_2": "Chullin 117a:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 249,
+    "line_index_2": 3603,
+    "heRef_2": "חולין קיז., י",
+    "ref_2": "Chullin 117a:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 250,
+    "line_index_2": 3604,
+    "heRef_2": "חולין קיז., יא",
+    "ref_2": "Chullin 117a:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 253,
+    "line_index_2": 3617,
+    "heRef_2": "חולין קיז:, ו",
+    "ref_2": "Chullin 117b:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 254,
+    "line_index_2": 3621,
+    "heRef_2": "חולין קיז:, י",
+    "ref_2": "Chullin 117b:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 256,
+    "line_index_2": 3625,
+    "heRef_2": "חולין קיח., א",
+    "ref_2": "Chullin 118a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 258,
+    "line_index_2": 3662,
+    "heRef_2": "חולין קיח:, ח",
+    "ref_2": "Chullin 118b:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 259,
+    "line_index_2": 3666,
+    "heRef_2": "חולין קיח:, יב",
+    "ref_2": "Chullin 118b:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 261,
+    "line_index_2": 3674,
+    "heRef_2": "חולין קיח:, כ",
+    "ref_2": "Chullin 118b:20",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 263,
+    "line_index_2": 3700,
+    "heRef_2": "חולין קיט:, ב",
+    "ref_2": "Chullin 119b:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 264,
+    "line_index_2": 3713,
+    "heRef_2": "חולין קיט:, טו",
+    "ref_2": "Chullin 119b:15",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 266,
+    "line_index_2": 3730,
+    "heRef_2": "חולין קכ., ב",
+    "ref_2": "Chullin 120a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 267,
+    "line_index_2": 3738,
+    "heRef_2": "חולין קכ., י",
+    "ref_2": "Chullin 120a:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 268,
+    "line_index_2": 3742,
+    "heRef_2": "חולין קכ., יד",
+    "ref_2": "Chullin 120a:14",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 269,
+    "line_index_2": 3766,
+    "heRef_2": "חולין קכ:, ג",
+    "ref_2": "Chullin 120b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 270,
+    "line_index_2": 3783,
+    "heRef_2": "חולין קכ:, כ",
+    "ref_2": "Chullin 120b:20",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 273,
+    "line_index_2": 3787,
+    "heRef_2": "חולין קכא., ב",
+    "ref_2": "Chullin 121a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 274,
+    "line_index_2": 3793,
+    "heRef_2": "חולין קכא., ח",
+    "ref_2": "Chullin 121a:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 275,
+    "line_index_2": 3796,
+    "heRef_2": "חולין קכא., יא",
+    "ref_2": "Chullin 121a:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 276,
+    "line_index_2": 3801,
+    "heRef_2": "חולין קכא., טז",
+    "ref_2": "Chullin 121a:16",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 277,
+    "line_index_2": 3808,
+    "heRef_2": "חולין קכא:, ג",
+    "ref_2": "Chullin 121b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 278,
+    "line_index_2": 3811,
+    "heRef_2": "חולין קכא:, ו",
+    "ref_2": "Chullin 121b:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 280,
+    "line_index_2": 3828,
+    "heRef_2": "חולין קכא:, כג",
+    "ref_2": "Chullin 121b:23",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 282,
+    "line_index_2": 3831,
+    "heRef_2": "חולין קכב., ב",
+    "ref_2": "Chullin 122a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 283,
+    "line_index_2": 3839,
+    "heRef_2": "חולין קכב., י",
+    "ref_2": "Chullin 122a:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 284,
+    "line_index_2": 3842,
+    "heRef_2": "חולין קכב., יג",
+    "ref_2": "Chullin 122a:13",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 285,
+    "line_index_2": 3845,
+    "heRef_2": "חולין קכב., טז",
+    "ref_2": "Chullin 122a:16",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 286,
+    "line_index_2": 3846,
+    "heRef_2": "חולין קכב., יז",
+    "ref_2": "Chullin 122a:17",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 287,
+    "line_index_2": 3851,
+    "heRef_2": "חולין קכב., כב",
+    "ref_2": "Chullin 122a:22",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 289,
+    "line_index_2": 3861,
+    "heRef_2": "חולין קכב:, ט",
+    "ref_2": "Chullin 122b:9",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 291,
+    "line_index_2": 3864,
+    "heRef_2": "חולין קכב:, יב",
+    "ref_2": "Chullin 122b:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 293,
+    "line_index_2": 3869,
+    "heRef_2": "חולין קכב:, יז",
+    "ref_2": "Chullin 122b:17",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 295,
+    "line_index_2": 3877,
+    "heRef_2": "חולין קכג., ב",
+    "ref_2": "Chullin 123a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 296,
+    "line_index_2": 3878,
+    "heRef_2": "חולין קכג., ג",
+    "ref_2": "Chullin 123a:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 297,
+    "line_index_2": 3887,
+    "heRef_2": "חולין קכג., יב",
+    "ref_2": "Chullin 123a:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 298,
+    "line_index_2": 3884,
+    "heRef_2": "חולין קכג., ט",
+    "ref_2": "Chullin 123a:9",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 299,
+    "line_index_2": 3891,
+    "heRef_2": "חולין קכג., טז",
+    "ref_2": "Chullin 123a:16",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 300,
+    "line_index_2": 3907,
+    "heRef_2": "חולין קכג:, יב",
+    "ref_2": "Chullin 123b:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 301,
+    "line_index_2": 3931,
+    "heRef_2": "חולין קכד., טו",
+    "ref_2": "Chullin 124a:15",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 302,
+    "line_index_2": 3915,
+    "heRef_2": "חולין קכג:, כ",
+    "ref_2": "Chullin 123b:20",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 304,
+    "line_index_2": 3921,
+    "heRef_2": "חולין קכד., ה",
+    "ref_2": "Chullin 124a:5",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 305,
+    "line_index_2": 3914,
+    "heRef_2": "חולין קכג:, יט",
+    "ref_2": "Chullin 123b:19",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 307,
+    "line_index_2": 3934,
+    "heRef_2": "חולין קכד., יח",
+    "ref_2": "Chullin 124a:18",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 308,
+    "line_index_2": 3936,
+    "heRef_2": "חולין קכד., כ",
+    "ref_2": "Chullin 124a:20",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 309,
+    "line_index_2": 3953,
+    "heRef_2": "חולין קכד:, י",
+    "ref_2": "Chullin 124b:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 312,
+    "line_index_2": 3971,
+    "heRef_2": "חולין קכה., ב",
+    "ref_2": "Chullin 125a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 313,
+    "line_index_2": 3973,
+    "heRef_2": "חולין קכה., ד",
+    "ref_2": "Chullin 125a:4",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 315,
+    "line_index_2": 3998,
+    "heRef_2": "חולין קכה:, ח",
+    "ref_2": "Chullin 125b:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 317,
+    "line_index_2": 4023,
+    "heRef_2": "חולין קכו:, א",
+    "ref_2": "Chullin 126b:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 318,
+    "line_index_2": 3979,
+    "heRef_2": "חולין קכה., י",
+    "ref_2": "Chullin 125a:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 319,
+    "line_index_2": 4027,
+    "heRef_2": "חולין קכו:, ה",
+    "ref_2": "Chullin 126b:5",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 320,
+    "line_index_2": 4033,
+    "heRef_2": "חולין קכו:, יא",
+    "ref_2": "Chullin 126b:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 321,
+    "line_index_2": 4034,
+    "heRef_2": "חולין קכו:, יב",
+    "ref_2": "Chullin 126b:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 323,
+    "line_index_2": 4038,
+    "heRef_2": "חולין קכו:, טז",
+    "ref_2": "Chullin 126b:16",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 324,
+    "line_index_2": 4040,
+    "heRef_2": "חולין קכו:, יח",
+    "ref_2": "Chullin 126b:18",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 326,
+    "line_index_2": 4045,
+    "heRef_2": "חולין קכז., ב",
+    "ref_2": "Chullin 127a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 328,
+    "line_index_2": 4063,
+    "heRef_2": "חולין קכז., כ",
+    "ref_2": "Chullin 127a:20",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 329,
+    "line_index_2": 4068,
+    "heRef_2": "חולין קכז:, ד",
+    "ref_2": "Chullin 127b:4",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 330,
+    "line_index_2": 4080,
+    "heRef_2": "חולין קכז:, טז",
+    "ref_2": "Chullin 127b:16",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 332,
+    "line_index_2": 4094,
+    "heRef_2": "חולין קכח., ח",
+    "ref_2": "Chullin 128a:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 333,
+    "line_index_2": 4109,
+    "heRef_2": "חולין קכח:, ב",
+    "ref_2": "Chullin 128b:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 336,
+    "line_index_2": 4114,
+    "heRef_2": "חולין קכח:, ז",
+    "ref_2": "Chullin 128b:7",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 338,
+    "line_index_2": 4158,
+    "heRef_2": "חולין קכט:, י",
+    "ref_2": "Chullin 129b:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 339,
+    "line_index_2": 4163,
+    "heRef_2": "חולין קכט:, טו",
+    "ref_2": "Chullin 129b:15",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 343,
+    "line_index_2": 4168,
+    "heRef_2": "חולין קל., א",
+    "ref_2": "Chullin 130a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 348,
+    "line_index_2": 4188,
+    "heRef_2": "חולין קל:, ג",
+    "ref_2": "Chullin 130b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 350,
+    "line_index_2": 4193,
+    "heRef_2": "חולין קל:, ח",
+    "ref_2": "Chullin 130b:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 351,
+    "line_index_2": 4204,
+    "heRef_2": "חולין קלא., ד",
+    "ref_2": "Chullin 131a:4",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 352,
+    "line_index_2": 4206,
+    "heRef_2": "חולין קלא., ו",
+    "ref_2": "Chullin 131a:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 354,
+    "line_index_2": 4234,
+    "heRef_2": "חולין קלא:, טז",
+    "ref_2": "Chullin 131b:16",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 356,
+    "line_index_2": 4243,
+    "heRef_2": "חולין קלב., ב",
+    "ref_2": "Chullin 132a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 357,
+    "line_index_2": 4248,
+    "heRef_2": "חולין קלב., ז",
+    "ref_2": "Chullin 132a:7",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 359,
+    "line_index_2": 4276,
+    "heRef_2": "חולין קלב:, יד",
+    "ref_2": "Chullin 132b:14",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 361,
+    "line_index_2": 4327,
+    "heRef_2": "חולין קלד., ח",
+    "ref_2": "Chullin 134a:8",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 362,
+    "line_index_2": 4328,
+    "heRef_2": "חולין קלד., ט",
+    "ref_2": "Chullin 134a:9",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 364,
+    "line_index_2": 4342,
+    "heRef_2": "חולין קלד:, ג",
+    "ref_2": "Chullin 134b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 367,
+    "line_index_2": 4366,
+    "heRef_2": "חולין קלה., א",
+    "ref_2": "Chullin 135a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 368,
+    "line_index_2": 4374,
+    "heRef_2": "חולין קלה., ט",
+    "ref_2": "Chullin 135a:9",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 370,
+    "line_index_2": 4403,
+    "heRef_2": "חולין קלה:, יב",
+    "ref_2": "Chullin 135b:12",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 372,
+    "line_index_2": 4408,
+    "heRef_2": "חולין קלו., א",
+    "ref_2": "Chullin 136a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 375,
+    "line_index_2": 4463,
+    "heRef_2": "חולין קלז., ג",
+    "ref_2": "Chullin 137a:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 376,
+    "line_index_2": 4463,
+    "heRef_2": "חולין קלז., ג",
+    "ref_2": "Chullin 137a:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 377,
+    "line_index_2": 4471,
+    "heRef_2": "חולין קלז., יא",
+    "ref_2": "Chullin 137a:11",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 379,
+    "line_index_2": 4485,
+    "heRef_2": "חולין קלז:, ב",
+    "ref_2": "Chullin 137b:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 380,
+    "line_index_2": 4485,
+    "heRef_2": "חולין קלז:, ב",
+    "ref_2": "Chullin 137b:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 382,
+    "line_index_2": 4487,
+    "heRef_2": "חולין קלז:, ד",
+    "ref_2": "Chullin 137b:4",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 383,
+    "line_index_2": 4504,
+    "heRef_2": "חולין קלח., ג",
+    "ref_2": "Chullin 138a:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 385,
+    "line_index_2": 4507,
+    "heRef_2": "חולין קלח., ו",
+    "ref_2": "Chullin 138a:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 388,
+    "line_index_2": 4524,
+    "heRef_2": "חולין קלח:, ג",
+    "ref_2": "Chullin 138b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 389,
+    "line_index_2": 4531,
+    "heRef_2": "חולין קלח:, י",
+    "ref_2": "Chullin 138b:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 391,
+    "line_index_2": 4534,
+    "heRef_2": "חולין קלט., א",
+    "ref_2": "Chullin 139a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 393,
+    "line_index_2": 4559,
+    "heRef_2": "חולין קלט:, ד",
+    "ref_2": "Chullin 139b:4",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 395,
+    "line_index_2": 4571,
+    "heRef_2": "חולין קלט:, טז",
+    "ref_2": "Chullin 139b:16",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 397,
+    "line_index_2": 4578,
+    "heRef_2": "חולין קמ., א",
+    "ref_2": "Chullin 140a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 398,
+    "line_index_2": 4591,
+    "heRef_2": "חולין קמ., יד",
+    "ref_2": "Chullin 140a:14",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 400,
+    "line_index_2": 4598,
+    "heRef_2": "חולין קמ:, ג",
+    "ref_2": "Chullin 140b:3",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 402,
+    "line_index_2": 4605,
+    "heRef_2": "חולין קמ:, י",
+    "ref_2": "Chullin 140b:10",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 403,
+    "line_index_2": 4608,
+    "heRef_2": "חולין קמ:, יג",
+    "ref_2": "Chullin 140b:13",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 404,
+    "line_index_2": 4610,
+    "heRef_2": "חולין קמ:, טו",
+    "ref_2": "Chullin 140b:15",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 406,
+    "line_index_2": 4617,
+    "heRef_2": "חולין קמ:, כב",
+    "ref_2": "Chullin 140b:22",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 407,
+    "line_index_2": 4626,
+    "heRef_2": "חולין קמא., ה",
+    "ref_2": "Chullin 141a:5",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 408,
+    "line_index_2": 4627,
+    "heRef_2": "חולין קמא., ו",
+    "ref_2": "Chullin 141a:6",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 409,
+    "line_index_2": 4637,
+    "heRef_2": "חולין קמא., טז",
+    "ref_2": "Chullin 141a:16",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 412,
+    "line_index_2": 4651,
+    "heRef_2": "חולין קמא:, ט",
+    "ref_2": "Chullin 141b:9",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 413,
+    "line_index_2": 4656,
+    "heRef_2": "חולין קמא:, יד",
+    "ref_2": "Chullin 141b:14",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 414,
+    "line_index_2": 4663,
+    "heRef_2": "חולין קמא:, כא",
+    "ref_2": "Chullin 141b:21",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 416,
+    "line_index_2": 4666,
+    "heRef_2": "חולין קמב., א",
+    "ref_2": "Chullin 142a:1",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 417,
+    "line_index_2": 4667,
+    "heRef_2": "חולין קמב., ב",
+    "ref_2": "Chullin 142a:2",
+    "path_2": "חולין.txt",
+    "Conection Type": "source"
+  }
+]
