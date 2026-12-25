@@ -2,6 +2,8 @@
 
 # ים החכמה → אוצריא
 
+> **לא נארז:** מ־2026-12-25 הספרים שבתיקייה זו נשמרים במאגר אך אינם נכללים בספרייה שמגיעה למשתמשים, משום שהטקסט משובש.
+
 כלי ההמרה עברו ל־[book-sources](https://github.com/Otzaria/book-sources/tree/main/yam-HaHachmaToOtzaria/סקריפטים/). מריצים אותם משם עם נתיבי קלט ופלט מפורשים אל הספרייה הזאת. את `.claude/skills/otzaria-book-format/scripts/validate_book.py` מריצים מתוך checkout של otzaria-library, אחרי ההמרה. הספרים, הקרדיט, הרישיון, הלוגו והמטא־דאטה נשארים כאן.
 
 <img src="logo.png" alt="ים החכמה" width="120" />
