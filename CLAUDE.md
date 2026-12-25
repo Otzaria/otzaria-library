@@ -41,9 +41,7 @@ wikisourceToOtzaria/ספרים/אוצריא
 ToratEmetToOtzaria/ספרים/אוצריא
 pninimToOtzaria/ספרים/אוצריא
 National-LibraryToOtzaria/ספרים/אוצריא
-yam-HaHachmaToOtzaria/ספרים/אוצריא
 BeitAharonVeYisraelToOtzaria/ספרים/אוצריא
-hameshivToOtzaria/ספרים/אוצריא
 ```
 
 אותה רשימה משוכפלת כ־`PACKAGED_PREFIXES` ב־[validate_fordb_book_names.py:186](.github/scripts/validate_fordb_book_names.py#L186)
@@ -70,6 +68,9 @@ hameshivToOtzaria/ספרים/אוצריא
 - כל `<source>/ספרים/<משהו שאינו אוצריא>/` — למשל `OraytaToOtzaria/ספרים/לא רלוונטי/`
 - `DictaToOtzaria/לא ערוך/` — נכנס רק ל־`otzaria_dicta_latest.zip`, לא לספרייה
 - `BeitAharonVeYisraelToOtzaria/ספרים/בהמתנה/` — ספרים ממתינים של מכון בית אהרן וישראל (לא רשומים במטא־דאטה)
+- `hameshivToOtzaria/` ו־`yam-HaHachmaToOtzaria/` — הוצאו מהאריזה ב־2026-12-25 כי הטקסט משובש, והקבצים נשארו במקומם.
+  אין להם שורות ב־`metadata.json`, ב־`ForDB/` וב־`SourcesBooks.csv`. להחזרה: השורש בשלוש הרשימות (ו־`mapping`),
+  והשורות שהוסרו מהיסטוריית git של אותו קומיט. מספרי הבאנר 122 ו־124 היו שלהם — לא למחזר לנוסח אחר
 - כלי עבודה: `linker/`, `linker-eval/`, `metadata/`. הסקריפטים של `סקריפטים שונות/` עברו ל־[book-sources](https://github.com/Otzaria/book-sources/blob/main/docs/MIGRATION_MISC_SCRIPTS.md); נשארו בה רק הודעות העברה
 
 ## הקישורים: `links_roots`
@@ -85,7 +86,7 @@ hameshivToOtzaria/ספרים/אוצריא
 
 - **ספר של המאגר הזה** (Dicta / MoreBooks / OnYourWay / Orayta / ToratEmet /
   pninim / Ben-Yehuda / wikisource / tashma / wikiJewishBooks / National-Library /
-  yam-HaHachma / KSK / BeitAharonVeYisrael / hameshiv):
+  KSK / BeitAharonVeYisrael):
   הקטגוריה נגזרת מ**נתיב התיקייה הפיזי בתוך `BOOK_ROOTS`**. מזיזים את הקובץ ב־git.
   `ForDB/book_moves.csv` **לא** מיועד לספרים אלה.
 - **ספר של ספריא** (`source.name='Sefaria'`): אין קובץ מקומי, הוא נוצר בזמן הבנייה
