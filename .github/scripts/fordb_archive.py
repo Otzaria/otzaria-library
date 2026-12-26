@@ -59,6 +59,8 @@ SHIPPED = frozenset({
     "ForDB/shelf_leading_books.csv",
     # ראשי התיבות שמקבלים גרשיים בשם ספר מאוצריא (BookDisplayTitles); גם המאמת קורא אותו.
     "ForDB/title_acronyms.txt",
+    # ספר שאינו מוצג בעץ הספרייה ובאיתור, אבל כן במפרשים ובקישורים (book.unlisted); קובץ חסר = הכול מוצג.
+    "ForDB/unlisted_books.csv",
 })
 NOT_SHIPPED = frozenset({
     # יומן הזהות של האתר; נבדק במאמת ואינו נצרך בבנייה.

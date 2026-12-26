@@ -8,7 +8,7 @@ import upgrade_released_db_for_validation as upgrade
 
 def make_db(path: Path, *, with_column: bool) -> None:
     conn = sqlite3.connect(str(path))
-    extra = ", leadsShelf INTEGER NOT NULL DEFAULT 0" if with_column else ""
+    extra = ", leadsShelf INTEGER NOT NULL DEFAULT 0, unlisted INTEGER NOT NULL DEFAULT 0" if with_column else ""
     conn.execute(f"CREATE TABLE book (id INTEGER PRIMARY KEY, title TEXT{extra})")
     conn.execute("INSERT INTO book (id, title) VALUES (1, 'a'), (2, 'b')")
     conn.commit()
@@ -29,14 +29,14 @@ class UpgradeReleasedDbTest(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.db = Path(self.tmp.name) / "seforim.db"
 
-    def test_old_schema_gets_the_column_with_default_zero(self):
+    def test_old_schema_gets_the_columns_with_default_zero(self):
         make_db(self.db, with_column=False)
-        self.assertEqual(upgrade.upgrade(self.db), ["book.leadsShelf"])
-        self.assertIn("leadsShelf", columns(self.db))
+        self.assertEqual(upgrade.upgrade(self.db), ["book.leadsShelf", "book.unlisted"])
+        self.assertEqual(columns(self.db)[-2:], ["leadsShelf", "unlisted"])
         conn = sqlite3.connect(str(self.db))
-        values = [row[0] for row in conn.execute("SELECT leadsShelf FROM book")]
+        values = conn.execute("SELECT leadsShelf, unlisted FROM book").fetchall()
         conn.close()
-        self.assertEqual(values, [0, 0])
+        self.assertEqual(values, [(0, 0), (0, 0)])
 
     def test_schema8_db_is_left_untouched(self):
         make_db(self.db, with_column=True)
