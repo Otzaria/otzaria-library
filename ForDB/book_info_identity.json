@@ -94583,7 +94583,7 @@
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
       "id": 7020,
@@ -94593,7 +94593,7 @@
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
       "id": 7021,
@@ -94603,7 +94603,7 @@
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
       "id": 7022,
@@ -94613,7 +94613,7 @@
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
       "id": 7023,
@@ -94623,7 +94623,7 @@
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
       "id": 7024,
@@ -94633,7 +94633,7 @@
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
       "id": 7025,
@@ -94643,7 +94643,7 @@
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
       "id": 7026,
@@ -94653,7 +94653,7 @@
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
       "id": 7027,
@@ -94663,147 +94663,127 @@
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
       "id": 7028,
-      "kind": "remove",
-      "old": {
-        "bookName": "לישרים תהילה",
-        "authorName": ""
-      },
-      "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
-    },
-    {
-      "id": 7029,
       "kind": "remove",
       "old": {
         "bookName": "מגדל־עז או תמת ישרים",
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
-      "id": 7030,
+      "id": 7029,
       "kind": "remove",
       "old": {
         "bookName": "מעשה שמשון",
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
-      "id": 7031,
+      "id": 7030,
       "kind": "remove",
       "old": {
         "bookName": "מראה הילדים",
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
-      "id": 7032,
+      "id": 7031,
       "kind": "remove",
       "old": {
         "bookName": "סוד קיומנו או המחנך",
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
-      "id": 7033,
-      "kind": "remove",
-      "old": {
-        "bookName": "ספר דרך תבונות",
-        "authorName": ""
-      },
-      "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
-    },
-    {
-      "id": 7034,
+      "id": 7032,
       "kind": "remove",
       "old": {
         "bookName": "ספר העצמים",
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
-      "id": 7035,
+      "id": 7033,
       "kind": "remove",
       "old": {
         "bookName": "פליאה דעת העט",
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
-      "id": 7036,
+      "id": 7034,
       "kind": "remove",
       "old": {
         "bookName": "קטעים מתוך חי בן־מקיץ",
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
-      "id": 7037,
+      "id": 7035,
       "kind": "remove",
       "old": {
         "bookName": "רדיפי מיא",
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
-      "id": 7038,
+      "id": 7036,
       "kind": "remove",
       "old": {
         "bookName": "שאלו שלום ירושלם",
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
-      "id": 7039,
+      "id": 7037,
       "kind": "remove",
       "old": {
         "bookName": "שבט יהודה",
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
-      "id": 7040,
+      "id": 7038,
       "kind": "remove",
       "old": {
         "bookName": "שפה לנאמנים",
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
-      "id": 7041,
+      "id": 7039,
       "kind": "remove",
       "old": {
         "bookName": "תחבולה מהראב״ע",
         "authorName": ""
       },
       "reason": "orphan",
-      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+      "commit": "66efddb5ce99ce779057e3326939373221695cab"
     }
   ]
 }

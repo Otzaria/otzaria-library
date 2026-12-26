@@ -10,6 +10,7 @@ import io
 from pathlib import Path
 
 mapping = {
+    "Ben-YehudaToOtzaria": "Ben-Yehuda",
     "DictaToOtzaria": "Dicta",
     "OnYourWayToOtzaria": "OnYourWay",
     "OraytaToOtzaria": "Orayta",
@@ -26,6 +27,7 @@ mapping = {
 }
 
 folders = (
+    "Ben-YehudaToOtzaria/ספרים/אוצריא",
     "DictaToOtzaria/ערוך/ספרים/אוצריא",
     "OnYourWayToOtzaria/ספרים/אוצריא",
     "OraytaToOtzaria/ספרים/אוצריא",
