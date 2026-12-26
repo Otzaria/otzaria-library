@@ -2,7 +2,6 @@ import json
 from pathlib import Path
 
 folders = (
-    "Ben-YehudaToOtzaria",
     "DictaToOtzaria/ערוך",
     "OnYourWayToOtzaria",
     "OraytaToOtzaria",

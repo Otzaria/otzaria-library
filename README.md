@@ -125,6 +125,8 @@ the library for [otzaria](https://github.com/Otzaria/otzaria) app, with the scri
 
 #### בן־יהודה (Ben-Yehuda) - תיקיית `Ben-YehudaToOtzaria`
 
+> **לא נארז:** מ־2026-12-26 הספרים שבתיקייה זו נשמרים במאגר אך אינם נכללים בספרייה שמגיעה למשתמשים, עד לבירור מחודש של כל ספר.
+
 **טקסטים:** כפופים לרישיון פרויקט בן־יהודה  
 **סקריפטים ועיבודים שלנו:** Personal Use License 1.0 (שימוש אישי בלבד)
 

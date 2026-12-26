@@ -243,7 +243,6 @@ def db_title(name):
 # ---------------------------------------------------------------------------
 BOOK_EXTS = (".txt", ".pdf", ".docx")
 PACKAGED_PREFIXES = (
-    "Ben-YehudaToOtzaria/ספרים/אוצריא/",
     "DictaToOtzaria/ערוך/ספרים/אוצריא/",
     "DictaToOtzaria/לא ערוך/ספרים/אוצריא/",
     "OnYourWayToOtzaria/ספרים/אוצריא/",

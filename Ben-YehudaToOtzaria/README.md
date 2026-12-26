@@ -1,5 +1,7 @@
 # כלי בן־יהודה עברו ל־book-sources
 
+> **לא נארז:** מ־2026-12-26 הספרים שבתיקייה זו נשמרים במאגר אך אינם נכללים בספרייה שמגיעה למשתמשים, עד לבירור מחודש של כל ספר.
+
 הממיר (`ben_y.py`), מודול הסימון, פיצול ההערות, הבדיקות, רשימות המחברים והקטלוג נמצאים כעת ב־[Otzaria/book-sources](https://github.com/Otzaria/book-sources/tree/main/Ben-YehudaToOtzaria/סקריפטים).
 
 הריצו את הממיר מתוך תיקיית הכלים החדשה עם `REPO_ROOT` המצביע ל־checkout של **otzaria-library**; ראו [הוראות ההרצה וההגירה](https://github.com/Otzaria/book-sources/blob/main/docs/MIGRATION_BEN_YEHUDA.md).

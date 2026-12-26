@@ -36,7 +36,7 @@ MIN_TAIL_CHARS = 10_000
 OTZ = 'אוצריא'
 # Same order as BOOK_ROOTS in manual_links_packaging.py: a later root overrides an earlier one.
 BOOK_SOURCES = [
-    'Ben-YehudaToOtzaria', 'DictaToOtzaria/ערוך', 'OnYourWayToOtzaria', 'OraytaToOtzaria',
+    'DictaToOtzaria/ערוך', 'OnYourWayToOtzaria', 'OraytaToOtzaria',
     'tashmaToOtzaria', 'sefariaToOtzaria/sefaria_export', 'sefariaToOtzaria/sefaria_api', 'MoreBooks', 'KSK',
     'wikiJewishBooksToOtzaria', 'wikisourceToOtzaria', 'ToratEmetToOtzaria', 'pninimToOtzaria',
     'National-LibraryToOtzaria', 'BeitAharonVeYisraelToOtzaria',

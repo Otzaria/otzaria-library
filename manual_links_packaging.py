@@ -30,7 +30,6 @@ LINEAGE_NAME = "manual_links_lineage.json"
 TOOLCHAIN_NAME = "packaging_toolchain.json"
 BOOK_SUFFIX = ".txt"
 BOOK_ROOTS = (
-    "Ben-YehudaToOtzaria/ספרים/אוצריא",
     "DictaToOtzaria/ערוך/ספרים/אוצריא",
     "OnYourWayToOtzaria/ספרים/אוצריא",
     "OraytaToOtzaria/ספרים/אוצריא",

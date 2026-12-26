@@ -94574,6 +94574,236 @@
       },
       "reason": "orphan",
       "commit": "bbe474e38f14e85c981248992b4c60f823ef936a"
+    },
+    {
+      "id": 7019,
+      "kind": "remove",
+      "old": {
+        "bookName": "אבן ספיר",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7020,
+      "kind": "remove",
+      "old": {
+        "bookName": "אמר לאומרים",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7021,
+      "kind": "remove",
+      "old": {
+        "bookName": "אני השר",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7022,
+      "kind": "remove",
+      "old": {
+        "bookName": "בפי חרבי",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7023,
+      "kind": "remove",
+      "old": {
+        "bookName": "ואהבתי ושברי",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7024,
+      "kind": "remove",
+      "old": {
+        "bookName": "זכה אשר",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7025,
+      "kind": "remove",
+      "old": {
+        "bookName": "חָכְמַת הַיְּהוּדִי מקאמה",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7026,
+      "kind": "remove",
+      "old": {
+        "bookName": "חיי יוסף",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7027,
+      "kind": "remove",
+      "old": {
+        "bookName": "יון מצולה",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7028,
+      "kind": "remove",
+      "old": {
+        "bookName": "לישרים תהילה",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7029,
+      "kind": "remove",
+      "old": {
+        "bookName": "מגדל־עז או תמת ישרים",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7030,
+      "kind": "remove",
+      "old": {
+        "bookName": "מעשה שמשון",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7031,
+      "kind": "remove",
+      "old": {
+        "bookName": "מראה הילדים",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7032,
+      "kind": "remove",
+      "old": {
+        "bookName": "סוד קיומנו או המחנך",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7033,
+      "kind": "remove",
+      "old": {
+        "bookName": "ספר דרך תבונות",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7034,
+      "kind": "remove",
+      "old": {
+        "bookName": "ספר העצמים",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7035,
+      "kind": "remove",
+      "old": {
+        "bookName": "פליאה דעת העט",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7036,
+      "kind": "remove",
+      "old": {
+        "bookName": "קטעים מתוך חי בן־מקיץ",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7037,
+      "kind": "remove",
+      "old": {
+        "bookName": "רדיפי מיא",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7038,
+      "kind": "remove",
+      "old": {
+        "bookName": "שאלו שלום ירושלם",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7039,
+      "kind": "remove",
+      "old": {
+        "bookName": "שבט יהודה",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7040,
+      "kind": "remove",
+      "old": {
+        "bookName": "שפה לנאמנים",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
+    },
+    {
+      "id": 7041,
+      "kind": "remove",
+      "old": {
+        "bookName": "תחבולה מהראב״ע",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "43ea5c10fb91843a133aa074c80d0fc586abbcdd"
     }
   ]
 }
