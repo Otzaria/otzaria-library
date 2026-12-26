@@ -2,7 +2,7 @@
   "schema_version": 1,
   "seforim_tool_ref": "refs/heads/otzaria",
   "links_roots": [
-    { "path": "Ben-YehudaToOtzaria/links", "expected_state": "present" },
+    { "path": "Ben-YehudaToOtzaria/links", "expected_state": "absent" },
     { "path": "DictaToOtzaria/ערוך/links", "expected_state": "present" },
     { "path": "OnYourWayToOtzaria/links", "expected_state": "absent" },
     { "path": "OraytaToOtzaria/links", "expected_state": "absent" },
