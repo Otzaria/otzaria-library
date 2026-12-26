@@ -94554,6 +94554,26 @@
       },
       "reason": "orphan",
       "commit": "3bda3928989acf554ca94fa5ec904c2c5abcccd8"
+    },
+    {
+      "id": 7017,
+      "kind": "remove",
+      "old": {
+        "bookName": "מסעי יהודה פרק ראשון",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "bbe474e38f14e85c981248992b4c60f823ef936a"
+    },
+    {
+      "id": 7018,
+      "kind": "remove",
+      "old": {
+        "bookName": "משל הקדמוני",
+        "authorName": ""
+      },
+      "reason": "orphan",
+      "commit": "bbe474e38f14e85c981248992b4c60f823ef936a"
     }
   ]
 }
