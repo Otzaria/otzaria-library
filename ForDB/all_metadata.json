@@ -7877,6 +7877,20 @@
     "Sourcefolder": "Dicta"
   },
   {
+    "title": "תרומת הכרי",
+    "heAuthors": [
+      "רבי יהודה הלר"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "הערות על תרומת הכרי",
+    "heAuthors": [
+      "רבי יהודה מאדערן"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
     "heAuthors": [
       "רבי ישראל אליקים"
     ],
@@ -28235,6 +28249,13 @@
     "Sourcefolder": "MoreBooks"
   },
   {
+    "title": "פרי תואר על שולחן ערוך יורה דעה",
+    "heAuthors": [
+      "רבי חיים בן עטר"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
     "title": "פסקי תשובה חלק א",
     "heAuthors": [
       "הרה\"ג אברהם בהרה\"ח הר' חנוך דוד פיעטרקובסקי דומ\"ץ בק\"ק לאדז פולין"
@@ -43203,7 +43224,21 @@
     "Sourcefolder": "MoreBooks"
   },
   {
-    "title": "ישועות יעקב אבן העזר",
+    "title": "ישועות יעקב אורח חיים",
+    "heAuthors": [
+      "רבי יעקב משולם אורנשטיין"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "ישועות יעקב אבן העזר, פירוש הארוך",
+    "heAuthors": [
+      "רבי יעקב משולם אורנשטיין"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "ישועות יעקב אבן העזר, פירוש הקצר",
     "heAuthors": [
       "רבי יעקב משולם אורנשטיין"
     ],
@@ -43220,6 +43255,20 @@
     "title": "אילת אהבים על כתובות",
     "heAuthors": [
       "רבי אריה לייב צינץ"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "ישועות יעקב יורה דעה, פירוש הארוך",
+    "heAuthors": [
+      "רבי יעקב משולם אורנשטיין"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "ישועות יעקב יורה דעה, פירוש הקצר",
+    "heAuthors": [
+      "רבי יעקב משולם אורנשטיין"
     ],
     "Sourcefolder": "MoreBooks"
   },
@@ -44589,6 +44638,27 @@
     "Sourcefolder": "MoreBooks"
   },
   {
+    "title": "פרי חדש על שולחן ערוך יורה דעה",
+    "heAuthors": [
+      "רבי חזקיה די סילוה"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "פרי חדש על שולחן ערוך אורח חיים",
+    "heAuthors": [
+      "רבי חזקיה די סילוה"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "פרי חדש על שולחן ערוך אבן העזר",
+    "heAuthors": [
+      "רבי חזקיה די סילוה"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
     "title": "יד יהודה - פירוש הארוך",
     "heAuthors": [
       "רבי יהודה לייבוש לנדא"
@@ -44599,6 +44669,79 @@
     "title": "הקדמת הגר״ח מוולאזין לספרא דצניעותא",
     "heAuthors": [
       "רבי חיים מוולוז'ין"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "שערי דורא",
+    "heAuthors": [
+      "רבנו יצחק מדורא"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "שערי דורא הלכות נדה",
+    "heAuthors": [
+      "רבנו יצחק מדורא"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "הגהות שערי דורא הלכות נדה",
+    "heAuthors": null,
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "ביאור רבי יוסף מקרעמניץ על שערי דורא",
+    "heAuthors": [
+      "רבי יוסף מקרעמניץ"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "שערי בינה על שערי דורא",
+    "heAuthors": [
+      "רבי ישעי' נתן פרייליך"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "אמרי בינה על שערי דורא",
+    "heAuthors": [
+      "רבי ישעי' נתן פרייליך"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "כללות איסור והיתר",
+    "heAuthors": [
+      "רבי אברהם כ\"ץ"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "מכונות ועטרת שלמה",
+    "heAuthors": [
+      "רבי שלמה לוריא [המהרש\"ל]"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "מבוא שערים על הגהות שערי דורא",
+    "heAuthors": [
+      "רבי נתן שפירא"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "הגהות שערי דורא",
+    "heAuthors": null,
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "מבוא שערים על שערי דורא",
+    "heAuthors": [
+      "רבי נתן שפירא"
     ],
     "Sourcefolder": "MoreBooks"
   }
