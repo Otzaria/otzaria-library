@@ -35,9 +35,10 @@ from pathlib import Path
 from check_sefaria_shadowed_books import load_sefaria_books_blacklist, normalize_title_key
 
 # (table, column, column definition) - the schema 8 delta, from SeforimLibrary
-# 0104560b "book.leadsShelf".
+# 0104560b "book.leadsShelf" and the commit that adds "book.unlisted".
 COLUMNS = (
     ("book", "leadsShelf", "INTEGER NOT NULL DEFAULT 0"),
+    ("book", "unlisted", "INTEGER NOT NULL DEFAULT 0"),
 )
 
 

@@ -532,6 +532,15 @@ class ShelfLeadingFollowTest(FixtureTestCase):
         self.assertEqual(code, 0, output)
         self.assertEqual(csv_rows(self.repo.read("ForDB/shelf_leading_books.csv"))[1], [NEW, "חסידות", "1"])
 
+    def test_an_unlisted_book_row_follows_too(self):
+        self.repo.write({"ForDB/unlisted_books.csv": f"name,Category path,search\n{OLD},חסידות,0\n"})
+        self.repo.commit("unlisted_books")
+        self.repo.move(f"{HASIDUT}/{OLD}.txt", f"{HASIDUT}/{NEW}.txt")
+        self.repo.commit("שינוי שם")
+        code, output = self.repo.run_validator("--fix", "--rename-base", self.repo.base)
+        self.assertEqual(code, 0, output)
+        self.assertEqual(csv_rows(self.repo.read("ForDB/unlisted_books.csv"))[1], [NEW, "חסידות", "0"])
+
 
 class ExistingEntriesForTheNewNameTest(FixtureTestCase):
     def test_a_new_blank_author_row_preserves_every_existing_coauthor(self):
