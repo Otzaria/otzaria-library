@@ -1,0 +1,754 @@
+[
+  {
+    "line_index_1": 5,
+    "line_index_2": 28,
+    "heRef_2": "ברכות ב:, יא",
+    "ref_2": "Berakhot 2b:11",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 6,
+    "line_index_2": 36,
+    "heRef_2": "ברכות ב:, יט",
+    "ref_2": "Berakhot 2b:19",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 8,
+    "line_index_2": 82,
+    "heRef_2": "ברכות ג:, כט",
+    "ref_2": "Berakhot 3b:29",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 10,
+    "line_index_2": 224,
+    "heRef_2": "ברכות ו:, י",
+    "ref_2": "Berakhot 6b:10",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 12,
+    "line_index_2": 319,
+    "heRef_2": "ברכות ח., א",
+    "ref_2": "Berakhot 8a:1",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 14,
+    "line_index_2": 672,
+    "heRef_2": "ברכות יג:, יד",
+    "ref_2": "Berakhot 13b:14",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 16,
+    "line_index_2": 731,
+    "heRef_2": "ברכות יד:, כא",
+    "ref_2": "Berakhot 14b:21",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 18,
+    "line_index_2": 790,
+    "heRef_2": "ברכות טו:, כז",
+    "ref_2": "Berakhot 15b:27",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 20,
+    "line_index_2": 812,
+    "heRef_2": "ברכות טז., יח",
+    "ref_2": "Berakhot 16a:18",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 22,
+    "line_index_2": 1097,
+    "heRef_2": "ברכות כג:, ב",
+    "ref_2": "Berakhot 23b:2",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 24,
+    "line_index_2": 1152,
+    "heRef_2": "ברכות כד:, ט",
+    "ref_2": "Berakhot 24b:9",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 26,
+    "line_index_2": 1172,
+    "heRef_2": "ברכות כה., ו",
+    "ref_2": "Berakhot 25a:6",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 27,
+    "line_index_2": 1173,
+    "heRef_2": "ברכות כה., ז",
+    "ref_2": "Berakhot 25a:7",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 29,
+    "line_index_2": 1210,
+    "heRef_2": "ברכות כה:, טז",
+    "ref_2": "Berakhot 25b:16",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 31,
+    "line_index_2": 1243,
+    "heRef_2": "ברכות כו:, א",
+    "ref_2": "Berakhot 26b:1",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 33,
+    "line_index_2": 1323,
+    "heRef_2": "ברכות כח:, ד",
+    "ref_2": "Berakhot 28b:4",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 35,
+    "line_index_2": 1357,
+    "heRef_2": "ברכות כט., יג",
+    "ref_2": "Berakhot 29a:13",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 37,
+    "line_index_2": 1384,
+    "heRef_2": "ברכות כט:, יב",
+    "ref_2": "Berakhot 29b:12",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 38,
+    "line_index_2": 1386,
+    "heRef_2": "ברכות כט:, יד",
+    "ref_2": "Berakhot 29b:14",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 39,
+    "line_index_2": 1389,
+    "heRef_2": "ברכות כט:, יז",
+    "ref_2": "Berakhot 29b:17",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 40,
+    "line_index_2": 1389,
+    "heRef_2": "ברכות כט:, יז",
+    "ref_2": "Berakhot 29b:17",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 41,
+    "line_index_2": 1389,
+    "heRef_2": "ברכות כט:, יז",
+    "ref_2": "Berakhot 29b:17",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 43,
+    "line_index_2": 1417,
+    "heRef_2": "ברכות ל:, ו",
+    "ref_2": "Berakhot 30b:6",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 45,
+    "line_index_2": 1449,
+    "heRef_2": "ברכות לא., יב",
+    "ref_2": "Berakhot 31a:12",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 46,
+    "line_index_2": 1450,
+    "heRef_2": "ברכות לא., יג",
+    "ref_2": "Berakhot 31a:13",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 48,
+    "line_index_2": 1545,
+    "heRef_2": "ברכות לב:, יז",
+    "ref_2": "Berakhot 32b:17",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 50,
+    "line_index_2": 1601,
+    "heRef_2": "ברכות לג:, ג",
+    "ref_2": "Berakhot 33b:3",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 51,
+    "line_index_2": 1608,
+    "heRef_2": "ברכות לג:, י",
+    "ref_2": "Berakhot 33b:10",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 52,
+    "line_index_2": 1602,
+    "heRef_2": "ברכות לג:, ד",
+    "ref_2": "Berakhot 33b:4",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 53,
+    "line_index_2": 1613,
+    "heRef_2": "ברכות לג:, טו",
+    "ref_2": "Berakhot 33b:15",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 55,
+    "line_index_2": 1648,
+    "heRef_2": "ברכות לד:, ב",
+    "ref_2": "Berakhot 34b:2",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 57,
+    "line_index_2": 1798,
+    "heRef_2": "ברכות לז:, יא",
+    "ref_2": "Berakhot 37b:11",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 58,
+    "line_index_2": 1798,
+    "heRef_2": "ברכות לז:, יא",
+    "ref_2": "Berakhot 37b:11",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 60,
+    "line_index_2": 1899,
+    "heRef_2": "ברכות מ:, כב",
+    "ref_2": "Berakhot 40b:22",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 61,
+    "line_index_2": 1899,
+    "heRef_2": "ברכות מ:, כב",
+    "ref_2": "Berakhot 40b:22",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 62,
+    "line_index_2": 1899,
+    "heRef_2": "ברכות מ:, כב",
+    "ref_2": "Berakhot 40b:22",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 64,
+    "line_index_2": 1962,
+    "heRef_2": "ברכות מג., יא",
+    "ref_2": "Berakhot 43a:11",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 66,
+    "line_index_2": 1981,
+    "heRef_2": "ברכות מג:, י",
+    "ref_2": "Berakhot 43b:10",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 67,
+    "line_index_2": 1986,
+    "heRef_2": "ברכות מג:, טו",
+    "ref_2": "Berakhot 43b:15",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 68,
+    "line_index_2": 1991,
+    "heRef_2": "ברכות מג:, כ",
+    "ref_2": "Berakhot 43b:20",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 70,
+    "line_index_2": 2005,
+    "heRef_2": "ברכות מד., יג",
+    "ref_2": "Berakhot 44a:13",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 71,
+    "line_index_2": 2007,
+    "heRef_2": "ברכות מד., טו",
+    "ref_2": "Berakhot 44a:15",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 73,
+    "line_index_2": 2030,
+    "heRef_2": "ברכות מד:, כ",
+    "ref_2": "Berakhot 44b:20",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 75,
+    "line_index_2": 2055,
+    "heRef_2": "ברכות מה:, ב",
+    "ref_2": "Berakhot 45b:2",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 77,
+    "line_index_2": 2085,
+    "heRef_2": "ברכות מו., ז",
+    "ref_2": "Berakhot 46a:7",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 79,
+    "line_index_2": 2164,
+    "heRef_2": "ברכות מח:, ה",
+    "ref_2": "Berakhot 48b:5",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 80,
+    "line_index_2": 2164,
+    "heRef_2": "ברכות מח:, ה",
+    "ref_2": "Berakhot 48b:5",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 81,
+    "line_index_2": 2165,
+    "heRef_2": "ברכות מח:, ו",
+    "ref_2": "Berakhot 48b:6",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 83,
+    "line_index_2": 2237,
+    "heRef_2": "ברכות נ., כב",
+    "ref_2": "Berakhot 50a:22",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 85,
+    "line_index_2": 2245,
+    "heRef_2": "ברכות נ:, ה",
+    "ref_2": "Berakhot 50b:5",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 86,
+    "line_index_2": 2245,
+    "heRef_2": "ברכות נ:, ה",
+    "ref_2": "Berakhot 50b:5",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 87,
+    "line_index_2": 2245,
+    "heRef_2": "ברכות נ:, ה",
+    "ref_2": "Berakhot 50b:5",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 89,
+    "line_index_2": 2258,
+    "heRef_2": "ברכות נא., ב",
+    "ref_2": "Berakhot 51a:2",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 90,
+    "line_index_2": 2258,
+    "heRef_2": "ברכות נא., ב",
+    "ref_2": "Berakhot 51a:2",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 91,
+    "line_index_2": 2263,
+    "heRef_2": "ברכות נא., ז",
+    "ref_2": "Berakhot 51a:7",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 92,
+    "line_index_2": 2275,
+    "heRef_2": "ברכות נא., יט",
+    "ref_2": "Berakhot 51a:19",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 94,
+    "line_index_2": 2381,
+    "heRef_2": "ברכות נג., כא",
+    "ref_2": "Berakhot 53a:21",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 96,
+    "line_index_2": 2427,
+    "heRef_2": "ברכות נג:, לב",
+    "ref_2": "Berakhot 53b:32",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 98,
+    "line_index_2": 2442,
+    "heRef_2": "ברכות נד., יג",
+    "ref_2": "Berakhot 54a:13",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 100,
+    "line_index_2": 2463,
+    "heRef_2": "ברכות נד:, יז",
+    "ref_2": "Berakhot 54b:17",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 102,
+    "line_index_2": 2499,
+    "heRef_2": "ברכות נה:, יא",
+    "ref_2": "Berakhot 55b:11",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 104,
+    "line_index_2": 2577,
+    "heRef_2": "ברכות נז:, ב",
+    "ref_2": "Berakhot 57b:2",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 105,
+    "line_index_2": 2596,
+    "heRef_2": "ברכות נז:, כא",
+    "ref_2": "Berakhot 57b:21",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 107,
+    "line_index_2": 2606,
+    "heRef_2": "ברכות נח., ח",
+    "ref_2": "Berakhot 58a:8",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 108,
+    "line_index_2": 2606,
+    "heRef_2": "ברכות נח., ח",
+    "ref_2": "Berakhot 58a:8",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 110,
+    "line_index_2": 2649,
+    "heRef_2": "ברכות נט:, א",
+    "ref_2": "Berakhot 59b:1",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 111,
+    "line_index_2": 2655,
+    "heRef_2": "ברכות נט:, ז",
+    "ref_2": "Berakhot 59b:7",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 112,
+    "line_index_2": 2660,
+    "heRef_2": "ברכות נט:, יב",
+    "ref_2": "Berakhot 59b:12",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 113,
+    "line_index_2": 2660,
+    "heRef_2": "ברכות נט:, יב",
+    "ref_2": "Berakhot 59b:12",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 114,
+    "line_index_2": 2661,
+    "heRef_2": "ברכות נט:, יג",
+    "ref_2": "Berakhot 59b:13",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 116,
+    "line_index_2": 2694,
+    "heRef_2": "ברכות ס., כח",
+    "ref_2": "Berakhot 60a:28",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 117,
+    "line_index_2": 2694,
+    "heRef_2": "ברכות ס., כח",
+    "ref_2": "Berakhot 60a:28",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 118,
+    "line_index_2": 2696,
+    "heRef_2": "ברכות ס., ל",
+    "ref_2": "Berakhot 60a:30",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 120,
+    "line_index_2": 2698,
+    "heRef_2": "ברכות ס:, א",
+    "ref_2": "Berakhot 60b:1",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 121,
+    "line_index_2": 2700,
+    "heRef_2": "ברכות ס:, ג",
+    "ref_2": "Berakhot 60b:3",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 123,
+    "line_index_2": 2800,
+    "heRef_2": "ברכות סב:, יט",
+    "ref_2": "Berakhot 62b:19",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 124,
+    "line_index_2": 2785,
+    "heRef_2": "ברכות סב:, ד",
+    "ref_2": "Berakhot 62b:4",
+    "path_2": "ברכות.txt",
+    "Conection Type": "source"
+  },
+  {
+    "line_index_1": 5,
+    "line_index_2": 35,
+    "heRef_2": "רש\"י על ברכות ב:, יא, א",
+    "ref_2": "Rashi on Berakhot 2b:11:1",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 6,
+    "line_index_2": 42,
+    "heRef_2": "רש\"י על ברכות ב:, יט, א",
+    "ref_2": "Rashi on Berakhot 2b:19:1",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 8,
+    "line_index_2": 83,
+    "heRef_2": "רש\"י על ברכות ג:, כט, א",
+    "ref_2": "Rashi on Berakhot 3b:29:1",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 14,
+    "line_index_2": 558,
+    "heRef_2": "רש\"י על ברכות יג:, יד, ב",
+    "ref_2": "Rashi on Berakhot 13b:14:2",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 16,
+    "line_index_2": 613,
+    "heRef_2": "רש\"י על ברכות יד:, כא, ג",
+    "ref_2": "Rashi on Berakhot 14b:21:3",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 18,
+    "line_index_2": 131,
+    "heRef_2": "תוספות על ברכות טו:, כז, א",
+    "ref_2": "Tosafot on Berakhot 15b:27:1",
+    "path_2": "תוספות על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 22,
+    "line_index_2": 1065,
+    "heRef_2": "רש\"י על ברכות כג:, ב, ב",
+    "ref_2": "Rashi on Berakhot 23b:2:2",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 29,
+    "line_index_2": 232,
+    "heRef_2": "תוספות על ברכות כה:, טז, א",
+    "ref_2": "Tosafot on Berakhot 25b:16:1",
+    "path_2": "תוספות על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 52,
+    "line_index_2": 1599,
+    "heRef_2": "רש\"י על ברכות לג:, ד, א",
+    "ref_2": "Rashi on Berakhot 33b:4:1",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 77,
+    "line_index_2": 482,
+    "heRef_2": "תוספות על ברכות מו., ז, א",
+    "ref_2": "Tosafot on Berakhot 46a:7:1",
+    "path_2": "תוספות על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 86,
+    "line_index_2": 2433,
+    "heRef_2": "רש\"י על ברכות נ:, ה, ב",
+    "ref_2": "Rashi on Berakhot 50b:5:2",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 87,
+    "line_index_2": 2434,
+    "heRef_2": "רש\"י על ברכות נ:, ה, ג",
+    "ref_2": "Rashi on Berakhot 50b:5:3",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 89,
+    "line_index_2": 2454,
+    "heRef_2": "רש\"י על ברכות נא., ב, ג",
+    "ref_2": "Rashi on Berakhot 51a:2:3",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 90,
+    "line_index_2": 2453,
+    "heRef_2": "רש\"י על ברכות נא., ב, ב",
+    "ref_2": "Rashi on Berakhot 51a:2:2",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 113,
+    "line_index_2": 2996,
+    "heRef_2": "רש\"י על ברכות נט:, יב, א",
+    "ref_2": "Rashi on Berakhot 59b:12:1",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 114,
+    "line_index_2": 3000,
+    "heRef_2": "רש\"י על ברכות נט:, יג, ג",
+    "ref_2": "Rashi on Berakhot 59b:13:3",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  },
+  {
+    "line_index_1": 124,
+    "line_index_2": 3157,
+    "heRef_2": "רש\"י על ברכות סב:, ד, ו",
+    "ref_2": "Rashi on Berakhot 62b:4:6",
+    "path_2": "רש\"י על ברכות.txt",
+    "Conection Type": "reference"
+  }
+]
