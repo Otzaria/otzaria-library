@@ -94589,7 +94589,7 @@
       "id": 7020,
       "kind": "remove",
       "old": {
-        "bookName": "אמר לאומרים",
+        "bookName": "חיי יוסף",
         "authorName": ""
       },
       "reason": "orphan",
@@ -94599,7 +94599,7 @@
       "id": 7021,
       "kind": "remove",
       "old": {
-        "bookName": "אני השר",
+        "bookName": "יון מצולה",
         "authorName": ""
       },
       "reason": "orphan",
@@ -94609,7 +94609,7 @@
       "id": 7022,
       "kind": "remove",
       "old": {
-        "bookName": "בפי חרבי",
+        "bookName": "מגדל־עז או תמת ישרים",
         "authorName": ""
       },
       "reason": "orphan",
@@ -94619,7 +94619,7 @@
       "id": 7023,
       "kind": "remove",
       "old": {
-        "bookName": "ואהבתי ושברי",
+        "bookName": "מעשה שמשון",
         "authorName": ""
       },
       "reason": "orphan",
@@ -94629,7 +94629,7 @@
       "id": 7024,
       "kind": "remove",
       "old": {
-        "bookName": "זכה אשר",
+        "bookName": "מראה הילדים",
         "authorName": ""
       },
       "reason": "orphan",
@@ -94639,7 +94639,7 @@
       "id": 7025,
       "kind": "remove",
       "old": {
-        "bookName": "חָכְמַת הַיְּהוּדִי מקאמה",
+        "bookName": "סוד קיומנו או המחנך",
         "authorName": ""
       },
       "reason": "orphan",
@@ -94649,7 +94649,7 @@
       "id": 7026,
       "kind": "remove",
       "old": {
-        "bookName": "חיי יוסף",
+        "bookName": "ספר העצמים",
         "authorName": ""
       },
       "reason": "orphan",
@@ -94659,7 +94659,7 @@
       "id": 7027,
       "kind": "remove",
       "old": {
-        "bookName": "יון מצולה",
+        "bookName": "קטעים מתוך חי בן־מקיץ",
         "authorName": ""
       },
       "reason": "orphan",
@@ -94669,7 +94669,7 @@
       "id": 7028,
       "kind": "remove",
       "old": {
-        "bookName": "מגדל־עז או תמת ישרים",
+        "bookName": "רדיפי מיא",
         "authorName": ""
       },
       "reason": "orphan",
@@ -94679,7 +94679,7 @@
       "id": 7029,
       "kind": "remove",
       "old": {
-        "bookName": "מעשה שמשון",
+        "bookName": "שאלו שלום ירושלם",
         "authorName": ""
       },
       "reason": "orphan",
@@ -94689,7 +94689,7 @@
       "id": 7030,
       "kind": "remove",
       "old": {
-        "bookName": "מראה הילדים",
+        "bookName": "שבט יהודה",
         "authorName": ""
       },
       "reason": "orphan",
@@ -94699,76 +94699,6 @@
       "id": 7031,
       "kind": "remove",
       "old": {
-        "bookName": "סוד קיומנו או המחנך",
-        "authorName": ""
-      },
-      "reason": "orphan",
-      "commit": "66efddb5ce99ce779057e3326939373221695cab"
-    },
-    {
-      "id": 7032,
-      "kind": "remove",
-      "old": {
-        "bookName": "ספר העצמים",
-        "authorName": ""
-      },
-      "reason": "orphan",
-      "commit": "66efddb5ce99ce779057e3326939373221695cab"
-    },
-    {
-      "id": 7033,
-      "kind": "remove",
-      "old": {
-        "bookName": "פליאה דעת העט",
-        "authorName": ""
-      },
-      "reason": "orphan",
-      "commit": "66efddb5ce99ce779057e3326939373221695cab"
-    },
-    {
-      "id": 7034,
-      "kind": "remove",
-      "old": {
-        "bookName": "קטעים מתוך חי בן־מקיץ",
-        "authorName": ""
-      },
-      "reason": "orphan",
-      "commit": "66efddb5ce99ce779057e3326939373221695cab"
-    },
-    {
-      "id": 7035,
-      "kind": "remove",
-      "old": {
-        "bookName": "רדיפי מיא",
-        "authorName": ""
-      },
-      "reason": "orphan",
-      "commit": "66efddb5ce99ce779057e3326939373221695cab"
-    },
-    {
-      "id": 7036,
-      "kind": "remove",
-      "old": {
-        "bookName": "שאלו שלום ירושלם",
-        "authorName": ""
-      },
-      "reason": "orphan",
-      "commit": "66efddb5ce99ce779057e3326939373221695cab"
-    },
-    {
-      "id": 7037,
-      "kind": "remove",
-      "old": {
-        "bookName": "שבט יהודה",
-        "authorName": ""
-      },
-      "reason": "orphan",
-      "commit": "66efddb5ce99ce779057e3326939373221695cab"
-    },
-    {
-      "id": 7038,
-      "kind": "remove",
-      "old": {
         "bookName": "שפה לנאמנים",
         "authorName": ""
       },
@@ -94776,7 +94706,7 @@
       "commit": "66efddb5ce99ce779057e3326939373221695cab"
     },
     {
-      "id": 7039,
+      "id": 7032,
       "kind": "remove",
       "old": {
         "bookName": "תחבולה מהראב״ע",
