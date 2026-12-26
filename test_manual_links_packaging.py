@@ -379,7 +379,8 @@ class ManualLinksPackagingTest(unittest.TestCase):
                 root = Path(directory)
                 self.write_library(root)
                 if kind == "root":
-                    path = root / packaging.BOOK_ROOTS[0]
+                    # A root the fixture does not already populate.
+                    path = next(root / rel for rel in packaging.BOOK_ROOTS if not (root / rel).parent.exists())
                     path.parent.mkdir(parents=True)
                 else:
                     path = root / "metadata.json"
