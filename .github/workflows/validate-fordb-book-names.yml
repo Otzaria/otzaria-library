@@ -312,6 +312,8 @@ jobs:
           # של הספר החדש נכשלו על "names a book by its former title". מסירים אותו מהעותק.
           python3 .github/scripts/upgrade_released_db_for_validation.py dbdir/seforim.db \
             --books-blacklist seforim-tool/generator/sefariasqlite/src/jvmMain/resources/books_blacklist.txt
+          # ספר ספריא מ-unlisted_books.csv שעוד אינו ב-DB: validateForDbInputs אינו יודע את המדף שלו.
+          python3 .github/scripts/validate_fordb_book_names.py --released-db dbdir/seforim.db
 
           # עץ הספרייה שממנו נבנה ה-release מול העץ הנבדק: תיקייה שהתרוקנה מאז אינה
           # הופכת עוד לקטגוריה, אבל ב-DB הישן היא עדיין קיימת ולכן לא נתפסת בלעדיהם.

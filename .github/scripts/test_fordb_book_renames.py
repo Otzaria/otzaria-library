@@ -19,6 +19,7 @@ import json
 import os
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -140,8 +141,14 @@ import json, sys
 sys.path.insert(0, sys.argv[1])
 import validate_fordb_book_names as v
 v.SEFARIA_FETCH = True
-stub = set(json.loads(sys.argv[2]))
-v.fetch_sefaria_titles = lambda: set(stub)
+stub = json.loads(sys.argv[2])
+def fetch():
+    # רשימת שמות, או עץ תוכן כמו ב-API כשנבדקים גם המדפים.
+    if stub and isinstance(stub[0], dict):
+        v._SEFARIA_SHELVES[:] = v.index_shelves(stub)
+        return v.index_titles(stub)
+    return set(stub)
+v.fetch_sefaria_titles = fetch
 sys.argv = ["validate_fordb_book_names.py"] + sys.argv[3:]
 sys.exit(v.main())
 """
@@ -533,13 +540,147 @@ class ShelfLeadingFollowTest(FixtureTestCase):
         self.assertEqual(csv_rows(self.repo.read("ForDB/shelf_leading_books.csv"))[1], [NEW, "חסידות", "1"])
 
     def test_an_unlisted_book_row_follows_too(self):
-        self.repo.write({"ForDB/unlisted_books.csv": f"name,Category path,search\n{OLD},חסידות,0\n"})
+        self.repo.write({"ForDB/unlisted_books.csv": f"name,Category path,search\n{OLD},חסידות/נוספים,0\n"})
         self.repo.commit("unlisted_books")
         self.repo.move(f"{HASIDUT}/{OLD}.txt", f"{HASIDUT}/{NEW}.txt")
         self.repo.commit("שינוי שם")
         code, output = self.repo.run_validator("--fix", "--rename-base", self.repo.base)
         self.assertEqual(code, 0, output)
-        self.assertEqual(csv_rows(self.repo.read("ForDB/unlisted_books.csv"))[1], [NEW, "חסידות", "0"])
+        self.assertEqual(csv_rows(self.repo.read("ForDB/unlisted_books.csv"))[1], [NEW, "חסידות/נוספים", "0"])
+
+
+class UnlistedBooksRowsTest(FixtureTestCase):
+    """A row of unlisted_books.csv that would hide nothing fails the run, and is never dropped silently."""
+
+    def validate(self, *rows, args=(), sefaria=SEFARIA_STUB, files=None):
+        content = "name,Category path,search\n" + "".join(row + "\n" for row in rows)
+        self.repo.write({"ForDB/unlisted_books.csv": content, **(files or {})})
+        self.repo.commit("unlisted_books")
+        return self.repo.run_validator(*args, sefaria=sefaria)
+
+    def test_a_row_with_the_final_shelf_of_a_library_book_passes(self):
+        # book_moves of the fixture moves OLD from חסידות to חסידות/נוספים.
+        code, output = self.validate(f"{OLD},חסידות/נוספים,1", f"{OTHER},ראשונים,0")
+        self.assertEqual(code, 0, output)
+
+    def test_a_wrong_shelf_fails_with_the_row_and_the_real_shelf(self):
+        code, output = self.validate(f"{OTHER},ראשונים,1", f"{OLD},הלכה,1")
+        self.assertEqual(code, 1, output)
+        self.assertIn("שורה 3", output)
+        self.assertIn("«חסידות/נוספים»", output)
+        self.assertNotIn("שורה 2", output)
+
+    def test_category_renames_and_moves_set_the_final_shelf(self):
+        files = {"ForDB/category_renames.csv": "ראשונים,קדמונים\n",
+                 "ForDB/category_moves.csv": "Source path,Destination parent path\nקדמונים,הלכה\n"}
+        code, output = self.validate(f"{OTHER},הלכה/קדמונים,1", files=files)
+        self.assertEqual(code, 0, output)
+
+    def test_a_book_added_or_moved_in_the_same_push_passes(self):
+        self.repo.move(f"{RISHONIM}/{OTHER}.txt", f"{HASIDUT}/הגהות/{OTHER}.txt")
+        code, output = self.validate(f"{OTHER},חסידות/הגהות,1", "הגהות חדשות,חסידות/הגהות,1",
+                                     files={f"{HASIDUT}/הגהות/הגהות חדשות.txt": book_text("הגהות חדשות")})
+        self.assertEqual(code, 0, output)
+
+    def test_a_file_that_is_no_book_of_the_db_fails(self):
+        code, output = self.validate("סרוק,חסידות,1", files={f"{HASIDUT}/סרוק.pdf": "%PDF"})
+        self.assertEqual(code, 1, output)
+        self.assertIn("הקובץ אינו הופך לספר במסד", output)
+
+    def test_a_sefaria_book_that_differs_from_a_library_book_only_in_gershayim(self):
+        sefaria = [*SEFARIA_STUB, 'תשובות הריטב"א']
+        code, output = self.validate('"תשובות הריטב""א",שו״ת,1', sefaria=sefaria,
+                                     files={f"{RISHONIM}/תשובות הריטב״א.txt": book_text("תשובות הריטב״א")})
+        self.assertEqual(code, 0, output)
+
+    # עץ תוכן של ספריא: ספר חדש בתלמוד, והשמות שה-fixture כבר מניח.
+    SEFARIA_TREE = [
+        {"heCategory": "תלמוד", "contents": [{"heCategory": "בבלי", "contents": [
+            {"heCategory": "אחרונים", "contents": [{"heTitle": 'הגהות הגר"ש על ברכות'}, {"heTitle": "שם מקורי"}]}]}]},
+        {"heCategory": "הלכה", "contents": [{"heTitle": title} for title in SEFARIA_STUB]},
+    ]
+    NEW_SEFARIA = '"הגהות הגר""ש על ברכות"'
+
+    def validate_against_release(self, *rows, published=(), library_books=(), files=None, sefaria=None):
+        sefaria = sefaria or self.SEFARIA_TREE
+        code, output = self.validate(*rows, sefaria=sefaria, files=files)
+        self.assertEqual(code, 0, output)
+        with tempfile.TemporaryDirectory() as folder:
+            db = os.path.join(folder, "seforim.db")
+            conn = sqlite3.connect(db)
+            conn.executescript("CREATE TABLE source(id INTEGER, name TEXT); CREATE TABLE book(title TEXT, sourceId INTEGER);"
+                               "INSERT INTO source VALUES (1, 'Sefaria'), (2, 'MoreBooks')")
+            conn.executemany("INSERT INTO book VALUES (?, 1)", [(title,) for title in published])
+            conn.executemany("INSERT INTO book VALUES (?, 2)", [(title,) for title in library_books])
+            conn.commit()
+            conn.close()
+            code, released = self.repo.run_validator("--released-db", db, sefaria=sefaria)
+        return code, released, output
+
+    def test_a_new_sefaria_book_passes_on_its_final_shelf(self):
+        for shelf in ("תלמוד בבלי/אחרונים", "תלמוד בבלי/אחרונים על התלמוד"):
+            code, released, output = self.validate_against_release(f"{self.NEW_SEFARIA},{shelf},1", f"{OTHER},ראשונים,1")
+            self.assertEqual(code, 0, released)
+            self.assertNotIn("הגר", output)
+        moves = {"ForDB/category_moves.csv": "Source path,Destination parent path\nתלמוד בבלי/אחרונים,הלכה\n"}
+        code, released, _ = self.validate_against_release(f"{self.NEW_SEFARIA},הלכה/אחרונים,1", files=moves)
+        self.assertEqual(code, 0, released)
+
+    def test_a_new_sefaria_book_on_a_wrong_shelf_or_spelling_fails(self):
+        for row in (f"{self.NEW_SEFARIA},מדף שאינו קיים,1", "הגהות הגר״ש על ברכות,תלמוד בבלי/אחרונים,1"):
+            code, released, output = self.validate_against_release(row, published=[OTHER])
+            self.assertEqual(code, 1, released)
+            for text in (released, output):
+                self.assertIn('שורה 2', text)
+                self.assertIn('«הגהות הגר"ש על ברכות» במדף «תלמוד בבלי/אחרונים»', text)
+
+    def test_a_renamed_new_sefaria_book_is_checked_by_its_final_title(self):
+        files = {"ForDB/book_renames.csv": self.repo.read("ForDB/book_renames.csv") + "שם מקורי,שם סופי\n"}
+        for shelf, expected in (("תלמוד בבלי/אחרונים", 0), ("הלכה", 1)):
+            code, released, _ = self.validate_against_release(f"שם סופי,{shelf},1", files=files)
+            self.assertEqual(code, expected, released)
+
+    def test_a_published_library_twin_does_not_make_a_new_sefaria_book_published(self):
+        twin = "הגהות הגר״ש על ברכות"
+        files = {f"{RISHONIM}/{twin}.txt": book_text(twin)}
+        for shelf, expected in (("תלמוד בבלי/אחרונים", 0), ("ראשונים", 1)):
+            code, released, _ = self.validate_against_release(
+                f"{self.NEW_SEFARIA},{shelf},1", f"{twin},ראשונים,1", library_books=[twin], files=files)
+            self.assertEqual(code, expected, released)
+            self.assertNotIn("שורה 3", released)
+
+    def test_two_sefaria_books_that_differ_only_in_quote_marks_keep_their_own_shelves(self):
+        twin = {"heCategory": "מוסר", "contents": [{"heTitle": "הגהות הגר״ש על ברכות"}]}
+        sefaria = [*self.SEFARIA_TREE, twin]
+        for shelf, expected in (("תלמוד בבלי/אחרונים", 0), ("מוסר", 1)):
+            code, released, _ = self.validate_against_release(
+                f"{self.NEW_SEFARIA},{shelf},1", published=[twin["contents"][0]["heTitle"]], sefaria=sefaria)
+            self.assertEqual(code, expected, released)
+
+    def test_a_published_sefaria_book_renamed_in_the_same_push_is_left_to_the_released_db(self):
+        files = {"ForDB/book_renames.csv": self.repo.read("ForDB/book_renames.csv") + "שם מקורי,שם סופי\n"}
+        code, released, _ = self.validate_against_release("שם סופי,מדף ישן,1", published=["שם מקורי"], files=files)
+        self.assertEqual(code, 0, released)
+
+    def test_a_published_sefaria_book_that_moved_is_left_to_the_released_db(self):
+        code, released, output = self.validate_against_release(
+            f"{self.NEW_SEFARIA},מדף ישן,1", published=['הגהות הגר"ש על ברכות'])
+        self.assertEqual(code, 0, released)
+        self.assertIn("::warning::", output)
+
+    def test_fix_keeps_a_row_of_an_unknown_book_and_fails(self):
+        code, output = self.validate("הגהות שאינן,חסידות,1", args=("--fix", "--rename-base", self.repo.base))
+        self.assertEqual(code, 1, output)
+        self.assertIn("הגהות שאינן", self.repo.read("ForDB/unlisted_books.csv"))
+
+    def test_fix_drops_the_row_of_a_library_book_that_left(self):
+        self.repo.write({"ForDB/unlisted_books.csv": f"name,Category path,search\n{LEAVES},ראשונים,1\n"})
+        base = self.repo.commit("unlisted_books")
+        self.repo.git("rm", "-q", f"{RISHONIM}/{LEAVES}.txt")
+        self.repo.commit("הסרה")
+        code, output = self.repo.run_validator("--fix", "--rename-base", base)
+        self.assertEqual(code, 0, output)
+        self.assertNotIn(LEAVES, self.repo.read("ForDB/unlisted_books.csv"))
 
 
 class ExistingEntriesForTheNewNameTest(FixtureTestCase):
