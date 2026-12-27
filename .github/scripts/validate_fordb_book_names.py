@@ -44,7 +44,8 @@ sefariaToOtzaria/.../otzaria/utils.py):
     category_renames.csv, ושורה אחת לכל ספר במדף / לכל מדף. שם הספר נבדק כמו ב-book_moves.
   * shelf_leading_books.csv: כמו book_order.csv, עם leads של 0 או 1.
   * unlisted_books.csv: כמו book_order.csv, עם search של 0 או 1. הנתיב של ספר מהמאגר נבדק גם מול
-    התיקייה שלו; ספר ספריא נבדק ב-validateForDbInputs מול המסד שפורסם. שורה יתומה נמחקת ב--fix רק
+    התיקייה שלו; ספר ספריא נבדק ב-validateForDbInputs מול המסד שפורסם, ואם עוד אינו בו - ב---released-db
+    מול עץ התוכן החי של ספריא. שורה יתומה נמחקת ב--fix רק
     כשקובץ הספר הוסר בטווח שטרם אומת, ואחרת מפילה: מחיקתה הייתה מחזירה את הספר לעץ בלי שיורגש.
   * book_renames.csv: שם ה*מקור* (העמודה השמאלית) מול sources - הספר שמשנים חייב להתקיים
     (שינוי לא "יתום"). שם היעד אינו נבדק בנפרד.
@@ -79,14 +80,17 @@ sefariaToOtzaria/.../otzaria/utils.py):
 """
 
 import argparse
+import contextlib
 import csv
 import io
 import json
 import os
 import re
+import sqlite3
 import subprocess
 import sys
 import urllib.request
+from pathlib import Path
 
 from book_info_contract import HEADERS, validate_book_info
 import book_display_titles
@@ -618,17 +622,13 @@ def read_moves(path, *columns):
     return [tuple(row[i].strip() for i in indexes) for row in rows if len(row) > max(indexes)]
 
 
-def library_shelves():
-    """שם ספר (book.title) -> המדפים הסופיים של קובצי ה-.txt שלו, אחרי category_renames, category_moves ו-book_moves."""
+def final_shelf_resolver():
+    """פונקציה (רכיבי נתיב, book.title) -> המדף הסופי, אחרי category_renames, category_moves ו-book_moves."""
     renamed = category_rename_map(CATEGORY_RENAMES)
     category_moves = read_moves(CATEGORY_MOVES, "Source path", "Destination parent path")
     book_moves = read_moves(BOOK_MOVES, "name", "Source path", "Destination path")
-    paths = [p for p in list_tracked_paths() if p.startswith(DB_BOOK_PREFIXES) and p.lower().endswith(DB_BOOK_EXTS)]
-    shelves = {}
-    for path, title in packaged_book_titles(paths).items():
-        prefix = next(p for p in DB_BOOK_PREFIXES if path.startswith(p))
-        segments = [db_title(segment) for segment in path[len(prefix):].split("/")[:-1]]
-        segments = [FOLDER_TITLES.get(segment, segment) for segment in segments]
+
+    def resolve(segments, title):
         shelf = "/".join(renamed_category(segment, renamed) or segment for segment in segments)
         for source, parent in category_moves:
             size = source.count("/") + 1
@@ -638,8 +638,78 @@ def library_shelves():
         for name, source, destination in book_moves:
             if name == title and comparable_category_path(shelf) == comparable_category_path(source):
                 shelf = destination
-        shelves.setdefault(title, set()).add(shelf)
+        return shelf
+
+    return resolve
+
+
+def library_shelves():
+    """שם ספר (book.title) -> המדפים הסופיים של קובצי ה-.txt שלו."""
+    final_shelf = final_shelf_resolver()
+    paths = [p for p in list_tracked_paths() if p.startswith(DB_BOOK_PREFIXES) and p.lower().endswith(DB_BOOK_EXTS)]
+    shelves = {}
+    for path, title in packaged_book_titles(paths).items():
+        prefix = next(p for p in DB_BOOK_PREFIXES if path.startswith(p))
+        segments = [db_title(segment) for segment in path[len(prefix):].split("/")[:-1]]
+        segments = [FOLDER_TITLES.get(segment, segment) for segment in segments]
+        shelves.setdefault(title, set()).add(final_shelf(segments, title))
     return shelves
+
+
+def bare_title(title):
+    """CategoryLabels.stripQuoteMarks: ספרים ששמם נבדל רק במרכאות."""
+    return re.sub("[\"״׳']", "", title)
+
+
+def check_sefaria_book_paths(path, rename_pairs):
+    """שורות של ספרי ספריא שהשם או המדף בהן אינם אלה שהבנייה הבאה תיתן לספר, לפי עץ התוכן החי.
+    מחזיר [(שם, מזהה, ערך, סיבה)]."""
+    if not os.path.exists(path) or not _SEFARIA_SHELVES:
+        return []
+    header, rows = read_csv_rows(path, has_header=True)
+    name_idx, path_idx = col_index(header, "name"), col_index(header, "Category path")
+    rows = [(line_no, row) for line_no, row in enumerate(rows, start=2) if len(row) == len(header)]
+    if not rows:
+        return []
+    final_shelf = final_shelf_resolver()
+    renamed = {bare_title(old): new for _line_no, old, new in rename_pairs}
+    books = {}
+    for source_title, segments in _SEFARIA_SHELVES:
+        title = renamed.get(bare_title(source_title), source_title)
+        books.setdefault(bare_title(title), set()).add((title, segments))
+    errors = []
+    for line_no, row in rows:
+        name, shelf = row[name_idx].strip(), row[path_idx].strip()
+        actual = {(title, final_shelf(segments, title)) for title, segments in books.get(bare_title(name), ())}
+        if actual and (name, comparable_category_path(shelf)) not in {
+            (title, comparable_category_path(x)) for title, x in actual
+        }:
+            where = ", ".join(f"«{title}» במדף «{x}»" for title, x in sorted(actual))
+            errors.append((name, f"שורה {line_no}", f"{name},{shelf}", f"ספר ספריא הוא {where}; יש לעדכן את השורה"))
+    return errors
+
+
+def check_unpublished_sefaria_rows(db_path):
+    """‎--released-db: שורות unlisted_books.csv של ספרי ספריא שאינם במסד שפורסם. את השאר בודק
+    validateForDbInputs מול המסד עצמו, ולכן ספר שספריא הזיזה אינו חוסם עד השחרור הבא."""
+    _header, rows = read_csv_rows(UNLISTED_BOOKS, has_header=True) if os.path.exists(UNLISTED_BOOKS) else (None, [])
+    if not any(rows):
+        return 0
+    if sefaria_live_titles() is None:
+        print("::error::משיכת עץ התוכן של ספריא נכשלה, ואי אפשר לבדוק את המדפים.")
+        return 2
+    with contextlib.closing(sqlite3.connect(f"{Path(db_path).resolve().as_uri()}?mode=ro", uri=True)) as conn:
+        published = {bare_title(title) for title, in conn.execute("SELECT title FROM book")}
+    library = library_shelves()
+    errors = [
+        error for error in check_sefaria_book_paths(UNLISTED_BOOKS, load_rename_pairs())
+        if bare_title(error[0]) not in published and error[0] not in library
+    ]
+    for _name, identifier, value, reason in errors:
+        print(f"::error::ForDB/unlisted_books.csv {identifier}: {value!r} — {reason}")
+    if not errors:
+        print("✅ שורות unlisted_books.csv של ספרי ספריא שעוד לא פורסמו נוקבות בשם ובמדף הנכונים.")
+    return 1 if errors else 0
 
 
 def comparable_category_path(category_path):
@@ -925,6 +995,7 @@ def fetch_sefaria_titles():
 
     _SEFARIA_DISPLAY_RENAMES.clear()
     _SEFARIA_DISPLAY_RENAMES.update(index_display_renames(data))
+    _SEFARIA_SHELVES[:] = index_shelves(data)
     return index_titles(data)
 
 
@@ -976,6 +1047,28 @@ def index_display_renames(data):
             renames[he] = display
     return renames
 
+
+def index_shelves(data):
+    """[(book.title, רכיבי המדף)] של כל ספר בעץ התוכן, כמו sanitizeFolder ו-flattenTalmudCategories."""
+    shelves = []
+
+    def walk(node, segments):
+        if isinstance(node, list):
+            for item in node:
+                walk(item, segments)
+        elif "contents" in node:
+            walk(node["contents"], [*segments, category_segment(node.get("heCategory") or "")])
+        elif node.get("heTitle"):
+            shelf = re.sub(r"(^|/)תלמוד/(בבלי|ירושלמי)(?=/|$)", r"\1תלמוד \2", "/".join(segments))
+            title = sefaria_display_title(node["heTitle"], node.get("collectiveTitle"))
+            shelves.append((title, tuple(shelf.split("/"))))
+
+    walk(data, [])
+    return shelves
+
+
+# index_shelves של המשיכה החיה.
+_SEFARIA_SHELVES = []
 
 # heTitle -> book.title מהמשיכה החיה; ממפה את רשומות ספריא ב-all_metadata (שם heTitle).
 _SEFARIA_DISPLAY_RENAMES = {}
@@ -1363,12 +1456,19 @@ def main():
         help="העץ שממנו נמנים קבצי הספרים הנארזים (ברירת מחדל HEAD). מיועד לאימות commit זמני "
         "שנבנה מה-index; לא משולב עם --fix.",
     )
+    parser.add_argument(
+        "--released-db",
+        metavar="DB",
+        help="בדיקה נפרדת: רק שורות unlisted_books.csv של ספרי ספריא שאינם במסד הזה.",
+    )
     args = parser.parse_args()
     global TREE_REF
     TREE_REF = args.tree
     if args.fix and args.tree != "HEAD":
         print("::error::--fix פועל רק על HEAD.")
         return 2
+    if args.released_db:
+        return check_unpublished_sefaria_rows(args.released_db)
     if args.fix and not SEFARIA_FETCH:
         print("::error::--fix דורש SEFARIA_FETCH=1; מסרבים למחוק מול רשימת ספריא חלקית.")
         return 2
@@ -1586,6 +1686,11 @@ def main():
         errors = check_category_path_table(CATEGORY_RENAMES, path, header, key_cols, value_col, valid_value)
         if path == UNLISTED_BOOKS and (not errors or errors[0][0] != "כותרת"):
             errors += check_library_book_paths(path, sefaria_final, live_titles or set(), pending_renames)
+            sefaria_errors = check_sefaria_book_paths(path, rename_pairs)
+            library = library_shelves() if sefaria_errors else {}
+            for name, identifier, value, reason in sefaria_errors:
+                if name not in library:
+                    print(f"::warning::{file_label} {identifier}: {value!r} — {reason} (ייבדק מול המסד שפורסם)")
         if errors:
             path_tables[file_label] = errors
 

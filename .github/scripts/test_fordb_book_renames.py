@@ -19,6 +19,7 @@ import json
 import os
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -140,8 +141,14 @@ import json, sys
 sys.path.insert(0, sys.argv[1])
 import validate_fordb_book_names as v
 v.SEFARIA_FETCH = True
-stub = set(json.loads(sys.argv[2]))
-v.fetch_sefaria_titles = lambda: set(stub)
+stub = json.loads(sys.argv[2])
+def fetch():
+    # רשימת שמות, או עץ תוכן כמו ב-API כשנבדקים גם המדפים.
+    if stub and isinstance(stub[0], dict):
+        v._SEFARIA_SHELVES[:] = v.index_shelves(stub)
+        return v.index_titles(stub)
+    return set(stub)
+v.fetch_sefaria_titles = fetch
 sys.argv = ["validate_fordb_book_names.py"] + sys.argv[3:]
 sys.exit(v.main())
 """
@@ -585,6 +592,56 @@ class UnlistedBooksRowsTest(FixtureTestCase):
         code, output = self.validate('"תשובות הריטב""א",שו״ת,1', sefaria=sefaria,
                                      files={f"{RISHONIM}/תשובות הריטב״א.txt": book_text("תשובות הריטב״א")})
         self.assertEqual(code, 0, output)
+
+    # עץ תוכן של ספריא: ספר חדש בתלמוד, והשמות שה-fixture כבר מניח.
+    SEFARIA_TREE = [
+        {"heCategory": "תלמוד", "contents": [{"heCategory": "בבלי", "contents": [
+            {"heCategory": "אחרונים", "contents": [{"heTitle": 'הגהות הגר"ש על ברכות'}, {"heTitle": "שם מקורי"}]}]}]},
+        {"heCategory": "הלכה", "contents": [{"heTitle": title} for title in SEFARIA_STUB]},
+    ]
+    NEW_SEFARIA = '"הגהות הגר""ש על ברכות"'
+
+    def validate_against_release(self, *rows, published=(), files=None):
+        code, output = self.validate(*rows, sefaria=self.SEFARIA_TREE, files=files)
+        self.assertEqual(code, 0, output)
+        with tempfile.TemporaryDirectory() as folder:
+            db = os.path.join(folder, "seforim.db")
+            conn = sqlite3.connect(db)
+            conn.execute("CREATE TABLE book(title TEXT)")
+            conn.executemany("INSERT INTO book VALUES (?)", [(title,) for title in published])
+            conn.commit()
+            conn.close()
+            code, released = self.repo.run_validator("--released-db", db, sefaria=self.SEFARIA_TREE)
+        return code, released, output
+
+    def test_a_new_sefaria_book_passes_on_its_final_shelf(self):
+        for shelf in ("תלמוד בבלי/אחרונים", "תלמוד בבלי/אחרונים על התלמוד"):
+            code, released, output = self.validate_against_release(f"{self.NEW_SEFARIA},{shelf},1", f"{OTHER},ראשונים,1")
+            self.assertEqual(code, 0, released)
+            self.assertNotIn("הגר", output)
+        moves = {"ForDB/category_moves.csv": "Source path,Destination parent path\nתלמוד בבלי/אחרונים,הלכה\n"}
+        code, released, _ = self.validate_against_release(f"{self.NEW_SEFARIA},הלכה/אחרונים,1", files=moves)
+        self.assertEqual(code, 0, released)
+
+    def test_a_new_sefaria_book_on_a_wrong_shelf_or_spelling_fails(self):
+        for row in (f"{self.NEW_SEFARIA},מדף שאינו קיים,1", "הגהות הגר״ש על ברכות,תלמוד בבלי/אחרונים,1"):
+            code, released, output = self.validate_against_release(row, published=[OTHER])
+            self.assertEqual(code, 1, released)
+            for text in (released, output):
+                self.assertIn('שורה 2', text)
+                self.assertIn('«הגהות הגר"ש על ברכות» במדף «תלמוד בבלי/אחרונים»', text)
+
+    def test_a_renamed_new_sefaria_book_is_checked_by_its_final_title(self):
+        files = {"ForDB/book_renames.csv": self.repo.read("ForDB/book_renames.csv") + "שם מקורי,שם סופי\n"}
+        for shelf, expected in (("תלמוד בבלי/אחרונים", 0), ("הלכה", 1)):
+            code, released, _ = self.validate_against_release(f"שם סופי,{shelf},1", files=files)
+            self.assertEqual(code, expected, released)
+
+    def test_a_published_sefaria_book_that_moved_is_left_to_the_released_db(self):
+        code, released, output = self.validate_against_release(
+            f"{self.NEW_SEFARIA},מדף ישן,1", published=['הגהות הגר"ש על ברכות'])
+        self.assertEqual(code, 0, released)
+        self.assertIn("::warning::", output)
 
     def test_fix_keeps_a_row_of_an_unknown_book_and_fails(self):
         code, output = self.validate("הגהות שאינן,חסידות,1", args=("--fix", "--rename-base", self.repo.base))
