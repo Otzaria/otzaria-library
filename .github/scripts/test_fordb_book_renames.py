@@ -640,6 +640,21 @@ class UnlistedBooksRowsTest(FixtureTestCase):
             code, released, _ = self.validate_against_release(f"שם סופי,{shelf},1", files=files)
             self.assertEqual(code, expected, released)
 
+    def test_a_rename_of_a_library_book_leaves_its_sefaria_twin_alone(self):
+        twin = "הגהות הגר״ש על ברכות"
+        files = {f"{RISHONIM}/{twin}.txt": book_text(twin),
+                 "ForDB/book_renames.csv": self.repo.read("ForDB/book_renames.csv") + f"{twin},הגהות רבי שמואל\n"}
+        for shelf, expected in (("תלמוד בבלי/אחרונים", 0), ("ראשונים", 1)):
+            code, released, _ = self.validate_against_release(f"{self.NEW_SEFARIA},{shelf},1", files=files)
+            self.assertEqual(code, expected, released)
+
+    def test_a_renamed_library_book_is_checked_by_its_final_title(self):
+        files = {"ForDB/book_renames.csv": self.repo.read("ForDB/book_renames.csv") + f"{OTHER},שם סופי\n"}
+        for name in (OTHER, "שם סופי"):
+            for shelf, expected in (("ראשונים", 0), ("הלכה", 1)):
+                code, output = self.validate(f"{name},{shelf},1", files=files)
+                self.assertEqual(code, expected, output)
+
     def test_a_published_library_twin_does_not_make_a_new_sefaria_book_published(self):
         twin = "הגהות הגר״ש על ברכות"
         files = {f"{RISHONIM}/{twin}.txt": book_text(twin)}
