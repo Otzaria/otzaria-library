@@ -94714,6 +94714,19 @@
       },
       "reason": "orphan",
       "commit": "66efddb5ce99ce779057e3326939373221695cab"
+    },
+    {
+      "id": 7033,
+      "kind": "rename",
+      "old": {
+        "bookName": "חנוכת התורה",
+        "authorName": "רבי אברהם יהושע העשל מקראקא"
+      },
+      "new": {
+        "bookName": "חנוכת התורה",
+        "authorName": "רבי יהושע העשיל מקראקא"
+      },
+      "commit": "8ae93f0d1f2ce63a9392b6393efab451f9b1f710"
     }
   ]
 }
