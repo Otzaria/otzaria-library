@@ -644,15 +644,17 @@ def final_shelf_resolver():
 
 
 def library_shelves():
-    """שם ספר (book.title) -> המדפים הסופיים של קובצי ה-.txt שלו."""
+    """שם ספר (book.title), לפני book_renames ואחריו -> המדפים הסופיים של קובצי ה-.txt שלו."""
     final_shelf = final_shelf_resolver()
+    renamed = {old: new for _line_no, old, new in load_rename_pairs()}
     paths = [p for p in list_tracked_paths() if p.startswith(DB_BOOK_PREFIXES) and p.lower().endswith(DB_BOOK_EXTS)]
     shelves = {}
     for path, title in packaged_book_titles(paths).items():
         prefix = next(p for p in DB_BOOK_PREFIXES if path.startswith(p))
         segments = [db_title(segment) for segment in path[len(prefix):].split("/")[:-1]]
         segments = [FOLDER_TITLES.get(segment, segment) for segment in segments]
-        shelves.setdefault(title, set()).add(final_shelf(segments, title))
+        for name in (title, renamed.get(title, title)):
+            shelves.setdefault(name, set()).add(final_shelf(segments, name))
     return shelves
 
 
@@ -672,10 +674,11 @@ def check_sefaria_book_paths(path, rename_pairs):
     if not rows:
         return []
     final_shelf = final_shelf_resolver()
-    renamed = {bare_title(old): new for _line_no, old, new in rename_pairs}
+    # כמו renameBookTitle: כלל חל רק על הכותרת המדויקת, ולא על ספר שנבדל ממנה במרכאות.
+    renamed = {old: new for _line_no, old, new in rename_pairs}
     books = {}
     for source_title, segments in _SEFARIA_SHELVES:
-        title = renamed.get(bare_title(source_title), source_title)
+        title = renamed.get(source_title, source_title)
         books.setdefault(bare_title(title), set()).add((title, segments))
     errors = []
     for line_no, row in rows:
