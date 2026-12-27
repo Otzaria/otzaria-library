@@ -43,7 +43,9 @@ sefariaToOtzaria/.../otzaria/utils.py):
   * book_order.csv / category_order.csv: כותרת מדויקת, orderIndex שלם, נתיב מדף בשמות שאחרי
     category_renames.csv, ושורה אחת לכל ספר במדף / לכל מדף. שם הספר נבדק כמו ב-book_moves.
   * shelf_leading_books.csv: כמו book_order.csv, עם leads של 0 או 1.
-  * unlisted_books.csv: כמו book_order.csv, עם search של 0 או 1.
+  * unlisted_books.csv: כמו book_order.csv, עם search של 0 או 1. הנתיב של ספר מהמאגר נבדק גם מול
+    התיקייה שלו; ספר ספריא נבדק ב-validateForDbInputs מול המסד שפורסם. שורה יתומה נמחקת ב--fix רק
+    כשקובץ הספר הוסר בטווח שטרם אומת, ואחרת מפילה: מחיקתה הייתה מחזירה את הספר לעץ בלי שיורגש.
   * book_renames.csv: שם ה*מקור* (העמודה השמאלית) מול sources - הספר שמשנים חייב להתקיים
     (שינוי לא "יתום"). שם היעד אינו נבדק בנפרד.
   * כפילויות שם בתוך ה-ZIP: שני קבצי ספרים שונים עם אותו שם מנוקה בתיקיות הנארזות
@@ -602,6 +604,78 @@ def check_category_path_table(renames_path, path, expected_header, key_cols, val
     return errors
 
 
+CORPUS_SUFFIX = re.compile(r"\s+על\s+(התנך|התורה|התלמוד|המשנה|תנך|תורה|תלמוד|משנה)$")
+# CategoryLabels.folderSegments: תיקיות שהמחולל נותן להן שם אחר.
+FOLDER_TITLES = {"תלמוד ירושלים": "תלמוד ירושלמי", "תנך": "תנ״ך", "שות": "שו״ת"}
+
+
+def read_moves(path, *columns):
+    """שורות של book_moves.csv / category_moves.csv, לפי הסדר; קובץ חסר = אין הזזות."""
+    if not os.path.exists(path):
+        return []
+    header, rows = read_csv_rows(path, has_header=True)
+    indexes = [col_index(header, column) for column in columns]
+    return [tuple(row[i].strip() for i in indexes) for row in rows if len(row) > max(indexes)]
+
+
+def library_shelves():
+    """שם ספר (book.title) -> המדפים הסופיים של קובצי ה-.txt שלו, אחרי category_renames, category_moves ו-book_moves."""
+    renamed = category_rename_map(CATEGORY_RENAMES)
+    category_moves = read_moves(CATEGORY_MOVES, "Source path", "Destination parent path")
+    book_moves = read_moves(BOOK_MOVES, "name", "Source path", "Destination path")
+    paths = [p for p in list_tracked_paths() if p.startswith(DB_BOOK_PREFIXES) and p.lower().endswith(DB_BOOK_EXTS)]
+    shelves = {}
+    for path, title in packaged_book_titles(paths).items():
+        prefix = next(p for p in DB_BOOK_PREFIXES if path.startswith(p))
+        segments = [db_title(segment) for segment in path[len(prefix):].split("/")[:-1]]
+        segments = [FOLDER_TITLES.get(segment, segment) for segment in segments]
+        shelf = "/".join(renamed_category(segment, renamed) or segment for segment in segments)
+        for source, parent in category_moves:
+            size = source.count("/") + 1
+            parts = shelf.split("/")
+            if comparable_category_path("/".join(parts[:size])) == comparable_category_path(source):
+                shelf = "/".join([parent, source.split("/")[-1], *parts[size:]])
+        for name, source, destination in book_moves:
+            if name == title and comparable_category_path(shelf) == comparable_category_path(source):
+                shelf = destination
+        shelves.setdefault(title, set()).add(shelf)
+    return shelves
+
+
+def comparable_category_path(category_path):
+    """CategoryLabels.comparablePath: תיקייה נכנסת למדף קיים ששמו שונה ממנה רק במרכאות או בסיומת הקורפוס."""
+    segments = (re.sub("[\"״׳']", "", db_title(segment)) for segment in category_path.split("/"))
+    return "/".join(CORPUS_SUFFIX.sub("", segment).strip() for segment in segments)
+
+
+def check_library_book_paths(path, sefaria_final, sefaria_titles, pending_renames):
+    """בודק ששורת ספר של המאגר נוקבת במדף שבו הקובץ נמצא. ספר ספריא, או שם שאינו מאוית כמו
+    book.title, נבדקים במקום אחר. מחזיר [(מזהה, ערך, סיבה)]."""
+    if not os.path.exists(path):
+        return []
+    header, rows = read_csv_rows(path, has_header=True)
+    name_idx, path_idx = col_index(header, "name"), col_index(header, "Category path")
+    rows = [(line_no, row) for line_no, row in enumerate(rows, start=2) if len(row) == len(header)]
+    if not rows:
+        return []
+    shelves = library_shelves()
+    keys = {sanitize_title(title) for title in shelves}
+    files = tracked_book_basenames()
+    errors = []
+    for line_no, row in rows:
+        name, shelf = row[name_idx].strip(), row[path_idx].strip()
+        key = sanitize_title(name)
+        if name in sefaria_titles or key in pending_renames:
+            continue
+        if name in shelves:
+            if comparable_category_path(shelf) not in {comparable_category_path(x) for x in shelves[name]}:
+                actual = ", ".join(f"«{x}»" for x in sorted(shelves[name]))
+                errors.append((f"שורה {line_no}", f"{name},{shelf}", f"הספר נמצא במדף {actual}; יש לעדכן את Category path"))
+        elif key in files and key not in keys and key not in sefaria_final:
+            errors.append((f"שורה {line_no}", name, "הקובץ אינו הופך לספר במסד (רק .txt בתיקייה שנארזת לספרייה)"))
+    return errors
+
+
 def check_divine_name_overrides(path):
     """
     בודק את divine_name_overrides.csv כמו DivineNameOverrides.parse ומחזיר [(מזהה, ערך, סיבה)].
@@ -692,15 +766,15 @@ def find_dead_renames(rename_pairs, db_raw_titles):
 TREE_REF = "HEAD"
 
 
-def list_tracked_paths():
+def list_tracked_paths(ref=None):
     """
-    מחזיר את רשימת הנתיבים העקובים ב-TREE_REF (ברירת מחדל HEAD) דרך `git ls-tree -r` (קורא את עץ
+    מחזיר את רשימת הנתיבים העקובים ב-ref (ברירת מחדל TREE_REF) דרך `git ls-tree -r` (קורא את עץ
     הקומיט בלבד - אין צורך בהורדת תוכן הקבצים; עובד עם partial-clone + sparse).
     אם git אינו זמין, נופל ל-os.walk על עץ העבודה.
     """
     try:
         result = subprocess.run(
-            ["git", "-C", REPO_ROOT, "ls-tree", "-r", TREE_REF, "--name-only", "-z"],
+            ["git", "-C", REPO_ROOT, "ls-tree", "-r", ref or TREE_REF, "--name-only", "-z"],
             capture_output=True,
             check=True,
         )
@@ -715,13 +789,13 @@ def list_tracked_paths():
         return paths
 
 
-def tracked_book_basenames():
+def tracked_book_basenames(ref=None):
     """
     מחזיר set של שמות-בסיס מנוקים של קבצי הספרים הנארזים ל-release (לפי
     PACKAGED_PREFIXES בלבד).
     """
     names = set()
-    for p in list_tracked_paths():
+    for p in list_tracked_paths(ref):
         if not p:
             continue
         norm = p.replace("\\", "/")
@@ -921,8 +995,9 @@ def load_rename_pairs():
     return pairs
 
 
-def remove_orphans(path, col_name, db_final, srename, protected=frozenset()):
-    """Remove logical CSV records while preserving every retained byte (including BOM)."""
+def remove_orphans(path, col_name, db_final, srename, protected=frozenset(), only=None):
+    """Remove logical CSV records while preserving every retained byte (including BOM).
+    only: when given, the sanitized names that may be removed."""
     with open(path, "rb") as f:
         data = f.read()
     _bom, text = book_renames_follow._split_bom(data)
@@ -940,7 +1015,7 @@ def remove_orphans(path, col_name, db_final, srename, protected=frozenset()):
         raw_name = book_renames_follow._csv_value(text, fields[c_idx])
         clean = sanitize_title(raw_name)
         final = srename.get(clean, clean)
-        if raw_name and final not in db_final and clean not in protected:
+        if raw_name and final not in db_final and clean not in protected and (only is None or clean in only):
             removed.append((idx + 1, raw_name))
             drop.append(idx)
     if removed:
@@ -1312,7 +1387,7 @@ def main():
     # 0) שינויי-שם של קבצי ספרים בטווח שטרם אומת. חייב לרוץ לפני הסרת היתומים:
     #    שורה שהתייתמה רק כי הקובץ שונה בשמו מקבלת את השם החדש, בכל הקבצים.
     #    ב-report-only (PR) רק מדווחים; דבר לא נכתב.
-    resolution, rename_plan, _rename_base, held_referenced = follow_book_renames(
+    resolution, rename_plan, rename_base, held_referenced = follow_book_renames(
         args.rename_base, db_final, srename, apply=args.fix
     )
 
@@ -1364,10 +1439,13 @@ def main():
             continue  # commentator_collective_titles.csv וקבצי ה-alt_toc אופציונליים
         # baseBookName אינו מיושר בשינוי שם; שורה שבסיסה התייתם מפילה ואינה נמחקת בשקט.
         if args.fix and col != "baseBookName":
+            only = None
+            if path == UNLISTED_BOOKS:
+                only = tracked_book_basenames(rename_base) - tracked_book_basenames() if rename_base else set()
             removed.extend(
                 (file_label, name, "orphan")
                 for _line_no, name in remove_orphans(
-                    path, col, db_final, srename, protected=resolution.held_keys
+                    path, col, db_final, srename, protected=resolution.held_keys, only=only
                 )
             )
         # ב--fix נשארו כאן רק שורות מוגנות (שינוי-שם שלא יושר) — והן מדווחות ומפילות.
@@ -1431,6 +1509,8 @@ def main():
     packaged_titles = packaged_db_titles()
     spelling = {}
 
+    live_titles = sefaria_live_titles() if SEFARIA_FETCH else None
+
     def collect_spelling(file_label, entries):
         drift = find_spelling_drift(entries, packaged_titles)
         if drift:
@@ -1459,7 +1539,9 @@ def main():
         c_idx = col_index(header, col)
         collect_spelling(
             file_label,
-            [(f"שורה {line_no}", row[c_idx]) for line_no, row in enumerate(rows, start=2) if len(row) > c_idx],
+            [(f"שורה {line_no}", row[c_idx]) for line_no, row in enumerate(rows, start=2) if len(row) > c_idx
+             # ספר ספריא ששמו נבדל רק במרכאות מספר של המאגר הוא ספר אחר.
+             and not (path == UNLISTED_BOOKS and row[c_idx].strip() in (live_titles or ()))],
         )
     collect_spelling(
         "ForDB/all_metadata.json",
@@ -1472,7 +1554,6 @@ def main():
     db_raw_titles = set()
     for candidates in packaged_titles.values():
         db_raw_titles |= candidates
-    live_titles = sefaria_live_titles() if SEFARIA_FETCH else None
     if live_titles:
         db_raw_titles |= set(live_titles)
     dead_renames = find_dead_renames(rename_pairs, db_raw_titles)
@@ -1503,6 +1584,8 @@ def main():
     path_tables = {}
     for file_label, path, header, key_cols, value_col, valid_value in CATEGORY_PATH_TABLES:
         errors = check_category_path_table(CATEGORY_RENAMES, path, header, key_cols, value_col, valid_value)
+        if path == UNLISTED_BOOKS and (not errors or errors[0][0] != "כותרת"):
+            errors += check_library_book_paths(path, sefaria_final, live_titles or set(), pending_renames)
         if errors:
             path_tables[file_label] = errors
 

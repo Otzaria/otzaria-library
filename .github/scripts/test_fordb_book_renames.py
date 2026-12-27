@@ -533,13 +533,72 @@ class ShelfLeadingFollowTest(FixtureTestCase):
         self.assertEqual(csv_rows(self.repo.read("ForDB/shelf_leading_books.csv"))[1], [NEW, "חסידות", "1"])
 
     def test_an_unlisted_book_row_follows_too(self):
-        self.repo.write({"ForDB/unlisted_books.csv": f"name,Category path,search\n{OLD},חסידות,0\n"})
+        self.repo.write({"ForDB/unlisted_books.csv": f"name,Category path,search\n{OLD},חסידות/נוספים,0\n"})
         self.repo.commit("unlisted_books")
         self.repo.move(f"{HASIDUT}/{OLD}.txt", f"{HASIDUT}/{NEW}.txt")
         self.repo.commit("שינוי שם")
         code, output = self.repo.run_validator("--fix", "--rename-base", self.repo.base)
         self.assertEqual(code, 0, output)
-        self.assertEqual(csv_rows(self.repo.read("ForDB/unlisted_books.csv"))[1], [NEW, "חסידות", "0"])
+        self.assertEqual(csv_rows(self.repo.read("ForDB/unlisted_books.csv"))[1], [NEW, "חסידות/נוספים", "0"])
+
+
+class UnlistedBooksRowsTest(FixtureTestCase):
+    """A row of unlisted_books.csv that would hide nothing fails the run, and is never dropped silently."""
+
+    def validate(self, *rows, args=(), sefaria=SEFARIA_STUB, files=None):
+        content = "name,Category path,search\n" + "".join(row + "\n" for row in rows)
+        self.repo.write({"ForDB/unlisted_books.csv": content, **(files or {})})
+        self.repo.commit("unlisted_books")
+        return self.repo.run_validator(*args, sefaria=sefaria)
+
+    def test_a_row_with_the_final_shelf_of_a_library_book_passes(self):
+        # book_moves of the fixture moves OLD from חסידות to חסידות/נוספים.
+        code, output = self.validate(f"{OLD},חסידות/נוספים,1", f"{OTHER},ראשונים,0")
+        self.assertEqual(code, 0, output)
+
+    def test_a_wrong_shelf_fails_with_the_row_and_the_real_shelf(self):
+        code, output = self.validate(f"{OTHER},ראשונים,1", f"{OLD},הלכה,1")
+        self.assertEqual(code, 1, output)
+        self.assertIn("שורה 3", output)
+        self.assertIn("«חסידות/נוספים»", output)
+        self.assertNotIn("שורה 2", output)
+
+    def test_category_renames_and_moves_set_the_final_shelf(self):
+        files = {"ForDB/category_renames.csv": "ראשונים,קדמונים\n",
+                 "ForDB/category_moves.csv": "Source path,Destination parent path\nקדמונים,הלכה\n"}
+        code, output = self.validate(f"{OTHER},הלכה/קדמונים,1", files=files)
+        self.assertEqual(code, 0, output)
+
+    def test_a_book_added_or_moved_in_the_same_push_passes(self):
+        self.repo.move(f"{RISHONIM}/{OTHER}.txt", f"{HASIDUT}/הגהות/{OTHER}.txt")
+        code, output = self.validate(f"{OTHER},חסידות/הגהות,1", "הגהות חדשות,חסידות/הגהות,1",
+                                     files={f"{HASIDUT}/הגהות/הגהות חדשות.txt": book_text("הגהות חדשות")})
+        self.assertEqual(code, 0, output)
+
+    def test_a_file_that_is_no_book_of_the_db_fails(self):
+        code, output = self.validate("סרוק,חסידות,1", files={f"{HASIDUT}/סרוק.pdf": "%PDF"})
+        self.assertEqual(code, 1, output)
+        self.assertIn("הקובץ אינו הופך לספר במסד", output)
+
+    def test_a_sefaria_book_that_differs_from_a_library_book_only_in_gershayim(self):
+        sefaria = [*SEFARIA_STUB, 'תשובות הריטב"א']
+        code, output = self.validate('"תשובות הריטב""א",שו״ת,1', sefaria=sefaria,
+                                     files={f"{RISHONIM}/תשובות הריטב״א.txt": book_text("תשובות הריטב״א")})
+        self.assertEqual(code, 0, output)
+
+    def test_fix_keeps_a_row_of_an_unknown_book_and_fails(self):
+        code, output = self.validate("הגהות שאינן,חסידות,1", args=("--fix", "--rename-base", self.repo.base))
+        self.assertEqual(code, 1, output)
+        self.assertIn("הגהות שאינן", self.repo.read("ForDB/unlisted_books.csv"))
+
+    def test_fix_drops_the_row_of_a_library_book_that_left(self):
+        self.repo.write({"ForDB/unlisted_books.csv": f"name,Category path,search\n{LEAVES},ראשונים,1\n"})
+        base = self.repo.commit("unlisted_books")
+        self.repo.git("rm", "-q", f"{RISHONIM}/{LEAVES}.txt")
+        self.repo.commit("הסרה")
+        code, output = self.repo.run_validator("--fix", "--rename-base", base)
+        self.assertEqual(code, 0, output)
+        self.assertNotIn(LEAVES, self.repo.read("ForDB/unlisted_books.csv"))
 
 
 class ExistingEntriesForTheNewNameTest(FixtureTestCase):
