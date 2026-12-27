@@ -601,17 +601,20 @@ class UnlistedBooksRowsTest(FixtureTestCase):
     ]
     NEW_SEFARIA = '"הגהות הגר""ש על ברכות"'
 
-    def validate_against_release(self, *rows, published=(), files=None):
-        code, output = self.validate(*rows, sefaria=self.SEFARIA_TREE, files=files)
+    def validate_against_release(self, *rows, published=(), library_books=(), files=None, sefaria=None):
+        sefaria = sefaria or self.SEFARIA_TREE
+        code, output = self.validate(*rows, sefaria=sefaria, files=files)
         self.assertEqual(code, 0, output)
         with tempfile.TemporaryDirectory() as folder:
             db = os.path.join(folder, "seforim.db")
             conn = sqlite3.connect(db)
-            conn.execute("CREATE TABLE book(title TEXT)")
-            conn.executemany("INSERT INTO book VALUES (?)", [(title,) for title in published])
+            conn.executescript("CREATE TABLE source(id INTEGER, name TEXT); CREATE TABLE book(title TEXT, sourceId INTEGER);"
+                               "INSERT INTO source VALUES (1, 'Sefaria'), (2, 'MoreBooks')")
+            conn.executemany("INSERT INTO book VALUES (?, 1)", [(title,) for title in published])
+            conn.executemany("INSERT INTO book VALUES (?, 2)", [(title,) for title in library_books])
             conn.commit()
             conn.close()
-            code, released = self.repo.run_validator("--released-db", db, sefaria=self.SEFARIA_TREE)
+            code, released = self.repo.run_validator("--released-db", db, sefaria=sefaria)
         return code, released, output
 
     def test_a_new_sefaria_book_passes_on_its_final_shelf(self):
@@ -636,6 +639,28 @@ class UnlistedBooksRowsTest(FixtureTestCase):
         for shelf, expected in (("תלמוד בבלי/אחרונים", 0), ("הלכה", 1)):
             code, released, _ = self.validate_against_release(f"שם סופי,{shelf},1", files=files)
             self.assertEqual(code, expected, released)
+
+    def test_a_published_library_twin_does_not_make_a_new_sefaria_book_published(self):
+        twin = "הגהות הגר״ש על ברכות"
+        files = {f"{RISHONIM}/{twin}.txt": book_text(twin)}
+        for shelf, expected in (("תלמוד בבלי/אחרונים", 0), ("ראשונים", 1)):
+            code, released, _ = self.validate_against_release(
+                f"{self.NEW_SEFARIA},{shelf},1", f"{twin},ראשונים,1", library_books=[twin], files=files)
+            self.assertEqual(code, expected, released)
+            self.assertNotIn("שורה 3", released)
+
+    def test_two_sefaria_books_that_differ_only_in_quote_marks_keep_their_own_shelves(self):
+        twin = {"heCategory": "מוסר", "contents": [{"heTitle": "הגהות הגר״ש על ברכות"}]}
+        sefaria = [*self.SEFARIA_TREE, twin]
+        for shelf, expected in (("תלמוד בבלי/אחרונים", 0), ("מוסר", 1)):
+            code, released, _ = self.validate_against_release(
+                f"{self.NEW_SEFARIA},{shelf},1", published=[twin["contents"][0]["heTitle"]], sefaria=sefaria)
+            self.assertEqual(code, expected, released)
+
+    def test_a_published_sefaria_book_renamed_in_the_same_push_is_left_to_the_released_db(self):
+        files = {"ForDB/book_renames.csv": self.repo.read("ForDB/book_renames.csv") + "שם מקורי,שם סופי\n"}
+        code, released, _ = self.validate_against_release("שם סופי,מדף ישן,1", published=["שם מקורי"], files=files)
+        self.assertEqual(code, 0, released)
 
     def test_a_published_sefaria_book_that_moved_is_left_to_the_released_db(self):
         code, released, output = self.validate_against_release(

@@ -658,7 +658,7 @@ def library_shelves():
 
 def bare_title(title):
     """CategoryLabels.stripQuoteMarks: ספרים ששמם נבדל רק במרכאות."""
-    return re.sub("[\"״׳']", "", title)
+    return " ".join(re.sub("[\"״”“'׳’‘`]", "", title).split())
 
 
 def check_sefaria_book_paths(path, rename_pairs):
@@ -680,7 +680,10 @@ def check_sefaria_book_paths(path, rename_pairs):
     errors = []
     for line_no, row in rows:
         name, shelf = row[name_idx].strip(), row[path_idx].strip()
-        actual = {(title, final_shelf(segments, title)) for title, segments in books.get(bare_title(name), ())}
+        # ההשוואה בלי מרכאות רק מציעה תיקון: כשיש ספר בכותרת המדויקת, השורה היא שלו.
+        alike = books.get(bare_title(name), ())
+        named = [book for book in alike if book[0] == name] or alike
+        actual = {(title, final_shelf(segments, title)) for title, segments in named}
         if actual and (name, comparable_category_path(shelf)) not in {
             (title, comparable_category_path(x)) for title, x in actual
         }:
@@ -691,7 +694,8 @@ def check_sefaria_book_paths(path, rename_pairs):
 
 def check_unpublished_sefaria_rows(db_path):
     """‎--released-db: שורות unlisted_books.csv של ספרי ספריא שאינם במסד שפורסם. את השאר בודק
-    validateForDbInputs מול המסד עצמו, ולכן ספר שספריא הזיזה אינו חוסם עד השחרור הבא."""
+    validateForDbInputs מול המסד עצמו, ולכן ספר שספריא הזיזה אינו חוסם עד השחרור הבא.
+    החלוקה היא לפי הכותרת המדויקת: ספר אחר שנבדל רק במרכאות אינו אומר שהספר פורסם."""
     _header, rows = read_csv_rows(UNLISTED_BOOKS, has_header=True) if os.path.exists(UNLISTED_BOOKS) else (None, [])
     if not any(rows):
         return 0
@@ -699,11 +703,15 @@ def check_unpublished_sefaria_rows(db_path):
         print("::error::משיכת עץ התוכן של ספריא נכשלה, ואי אפשר לבדוק את המדפים.")
         return 2
     with contextlib.closing(sqlite3.connect(f"{Path(db_path).resolve().as_uri()}?mode=ro", uri=True)) as conn:
-        published = {bare_title(title) for title, in conn.execute("SELECT title FROM book")}
+        published = {title for title, in conn.execute(
+            "SELECT b.title FROM book b JOIN source s ON s.id = b.sourceId WHERE s.name = 'Sefaria'")}
+    # validateForDbInputs מחיל על המסד את שינויי השם לפני שהוא קורא את השורות.
+    rename_pairs = load_rename_pairs()
+    published |= {new for _line_no, old, new in rename_pairs if old in published}
     library = library_shelves()
     errors = [
-        error for error in check_sefaria_book_paths(UNLISTED_BOOKS, load_rename_pairs())
-        if bare_title(error[0]) not in published and error[0] not in library
+        error for error in check_sefaria_book_paths(UNLISTED_BOOKS, rename_pairs)
+        if error[0] not in published and error[0] not in library
     ]
     for _name, identifier, value, reason in errors:
         print(f"::error::ForDB/unlisted_books.csv {identifier}: {value!r} — {reason}")
