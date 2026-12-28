@@ -94727,6 +94727,19 @@
         "authorName": "רבי יהושע העשיל מקראקא"
       },
       "commit": "8ae93f0d1f2ce63a9392b6393efab451f9b1f710"
+    },
+    {
+      "id": 7034,
+      "kind": "rename",
+      "old": {
+        "bookName": "אדיר במרום",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "אדיר במרום",
+        "authorName": "רבי משה חיים לוצאטו [הרמח\"ל]"
+      },
+      "commit": "64c60c075809dbe654394696eecffd2ad21a5015"
     }
   ]
 }
