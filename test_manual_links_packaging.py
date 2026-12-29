@@ -66,7 +66,8 @@ class ManualLinksPackagingTest(unittest.TestCase):
         (more / "a").mkdir(parents=True)
         (dicta / "תנך" / "תורה" / "בראשית.txt").write_text("dicta\n", encoding="utf-8")
         (dicta / "תנך" / "תורה" / "שמות.txt").write_text("only dicta", encoding="utf-8")
-        (more / "תנך" / "תורה" / "בראשית.txt").write_text("morebooks wins\r\n", encoding="utf-8")
+        # write_bytes: ב-Windows כתיבה במצב טקסט הופכת "\r\n" ל-"\r\r\n"
+        (more / "תנך" / "תורה" / "בראשית.txt").write_bytes(b"morebooks wins\r\n")
         (more / "אודות התוכנה" / "ריק.txt").write_bytes(b"")
         (more / "אודות התוכנה" / "logo.png").write_bytes(bytes(range(256)) * 9)
         (more / "a b" / "x.txt").write_text("space sorts before slash", encoding="utf-8")
