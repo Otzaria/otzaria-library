@@ -10,7 +10,7 @@ Format (tab separated, books sorted by Hebrew title)::
 
     #sefaria_tag  <tag>                 the export the snapshot was built from
     B  <heTitle>  <enTitle>             a book the reader accepts
-    X  <heTitle>  <enTitle>             a book its blacklists drop: not Sefaria-owned
+    X  <heTitle>  <enTitle>             a book it does not import: not Sefaria-owned
     N  <ref prefix>  <addresses>        one leaf node of the B line above
 
 The prefix is the literal text in front of the address, trailing spaces
@@ -32,8 +32,9 @@ Usage::
 
     refresh_sefaria_refs.py <export-root> --seforim-library <checkout> --tag <tag>
 
-``<export-root>`` holds the export's ``json/`` and ``schemas/``.  The checkout
-supplies the blacklists and the preferred versions; use the ``seforim_tool_commit`` of
+``<export-root>`` holds the export's ``json/`` and ``schemas/``.  The checkout decides
+which books are imported and from which version files: its ``scripts/sefaria_selection.py``
+or, before that script existed, its blacklists.  Use the ``seforim_tool_commit`` of
 ``manual_links_lineage.json``.
 """
 
@@ -45,13 +46,16 @@ import functools
 import itertools
 import json
 import re
+import subprocess
 import sys
+import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 OUT_DEFAULT = ".github/data/sefaria_refs.tsv"
 AUTHOR_CHANGES = "ForDB/sefaria_author_changes.csv"
 RESOURCES = "generator/sefariasqlite/src/jvmMain/resources"
+SELECTION = "scripts/sefaria_selection.py"
 HEADER = [
     "# Every ref the Sefaria reader can emit. Format: .github/scripts/refresh_sefaria_refs.py",
     "# Trailing spaces in a prefix are significant.",
@@ -247,6 +251,31 @@ class Blacklists:
         return False
 
 
+class Selection:
+    """The decisions the reader enforces: only an approved book is imported."""
+
+    def __init__(self, library: Path, export: Path, workspace: Path):
+        with tempfile.TemporaryDirectory() as temporary:
+            out = Path(temporary) / "selection.json"
+            command = [sys.executable, library / SELECTION, "decide", "--report-only", "--export", export,
+                       "--otzaria-library", workspace, "--out", out]
+            if subprocess.run(command).returncode:
+                raise ExportError(f"{SELECTION} made no decisions; see its output above")
+            decisions = json.loads(out.read_text(encoding="utf-8"))
+        if decisions["format"] != 1:
+            raise ExportError(f"unknown format {decisions['format']} of {SELECTION}")
+        self.books = {book["en"]: book for book in decisions["books"]}
+
+    def book(self, index: dict) -> dict:
+        title = index["schema"]["title"]
+        if title not in self.books:
+            raise ExportError(f"{SELECTION} has no decision for {title!r}")
+        return self.books[title]
+
+    def drops(self, index: dict) -> bool:
+        return self.book(index)["decision"] != "allow"
+
+
 def preferred_versions(library: Path) -> dict[str | None, list[str]]:
     """``preferred_versions.txt``: the version files read instead of merged.json."""
     entries = (entry.split("|") for entry in read_list(library / RESOURCES / "preferred_versions.txt"))
@@ -293,17 +322,21 @@ def render(tag: str, rows: list[tuple[str, str, str, list[tuple[str, str]]]]) ->
 
 
 def build(export: Path, library: Path, workspace: Path, tag: str) -> str:
-    blacklists = Blacklists(library, export, workspace)
+    selection = Selection(library, export, workspace) if (library / SELECTION).is_file() else None
+    rules = selection or Blacklists(library, export, workspace)
     kept, rows = [], []
     for index, paths in collect_books(export, preferred_versions(library)):
         schema = index["schema"]
         titles = (schema.get("heTitle") or schema["title"], schema["title"])
         if any("\t" in title or "\n" in title for title in titles):
             raise ExportError(f"unsupported character in title {titles!r}")
-        if blacklists.drops(index):
+        if rules.drops(index):
             rows.append((*titles, "X", []))
-        else:
-            kept.append((titles, (paths, schema)))
+            continue
+        # Text of an edition that is not approved is not in the book: it is merged from these files instead.
+        if selection and (files := selection.book(index)["text_from"]):
+            paths = [str(Path(paths[0]).with_name(name)) for name in files]
+        kept.append((titles, (paths, schema)))
     with ProcessPoolExecutor() as pool:
         for (titles, _), nodes in zip(kept, pool.map(read_book, [job for _, job in kept], chunksize=8)):
             rows.append((*titles, "B", nodes))
@@ -328,7 +361,7 @@ def main(argv: list[str] | None = None) -> int:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(content, encoding="utf-8", newline="\n")
     counts = {kind: content.count(f"\n{kind}\t") for kind in "BXN"}
-    print(f"wrote {args.output}: {counts['B']} books, {counts['X']} blacklisted, {counts['N']} nodes")
+    print(f"wrote {args.output}: {counts['B']} books, {counts['X']} not imported, {counts['N']} nodes")
     return 0
 
 
