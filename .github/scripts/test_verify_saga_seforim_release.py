@@ -208,6 +208,30 @@ class VerifySagaSeforimReleaseTest(unittest.TestCase):
                 descriptor.update(size=len(data), sha256=sha(data))
         self.refused(fixture, "db_schema.db_schema_version must be a positive integer")
 
+    def test_optional_build_inputs_are_accepted_and_checked(self):
+        def with_input(name, value):
+            fixture = Release()
+            fixture.provenance[name] = value
+            data = canonical(fixture.provenance)
+            asset = fixture.get("build_provenance.json")
+            fixture.blobs[asset["id"]] = data
+            asset.update(size=len(data), digest="sha256:" + sha(data))
+            fixture.result["build_provenance_sha256"] = sha(data)
+            for descriptor in fixture.result["assets"]:
+                if descriptor["name"] == asset["name"]:
+                    descriptor.update(size=len(data), sha256=sha(data))
+            return fixture
+
+        editions = {"repo": "Owner/editions", "tag": "v1", "commit": "b" * 40}
+        selection = {"commit": "b" * 40, "lists_sha256": "c" * 64}
+        for name, good, bad in (("sefaria_selection", selection, {**selection, "lists_sha256": "c"}),
+                                ("sefaria_selection", selection, {"commit": "b" * 40}),
+                                ("fixed_page_editions", editions, {**editions, "commit": "main"})):
+            with self.subTest(name=name, bad=bad):
+                self.verify(with_input(name, good))
+                self.refused(with_input(name, bad), name)
+        self.refused(with_input("something_new", {}), "unknown build provenance key set")
+
     def test_provenance_db_set_must_equal_the_signed_set(self):
         fixture = Release()
         fixture.add("extra-signed.txt", b"extra")

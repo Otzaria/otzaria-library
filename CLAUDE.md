@@ -89,6 +89,8 @@ BeitAharonVeYisraelToOtzaria/ספרים/אוצריא
   KSK / BeitAharonVeYisrael):
   הקטגוריה נגזרת מ**נתיב התיקייה הפיזי בתוך `BOOK_ROOTS`**. מזיזים את הקובץ ב־git.
   `ForDB/book_moves.csv` **לא** מיועד לספרים אלה.
+- **אילו ספרים ומהדורות של ספריא נכנסים בכלל** נקבע ברשימות של SeforimLibrary (`docs/SEFARIA_SELECTION.md`).
+  ספר ספריא חדש ששמו כשם קובץ ספר שנארז מכאן אינו נכנס, גם כשהמחבר מאושר.
 - **ספר של ספריא** (`source.name='Sefaria'`): אין קובץ מקומי, הוא נוצר בזמן הבנייה
   מה־API. מזיזים רק דרך `ForDB/book_moves.csv`. הצרכן הוא
   `SeforimLibrary/generator/sefariasqlite/.../RenameCategoriesPostProcess.kt`;

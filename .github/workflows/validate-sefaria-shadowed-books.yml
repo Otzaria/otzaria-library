@@ -11,7 +11,9 @@ name: Validate Sefaria-shadowed books
 # צד ספריא: ה-heRef של כל ספרי ספריא ב-DB של ה-release האחרון של SeforimLibrary
 # (אחרי כל ה-blacklists וכללי הייבוא), ובנוסף כותרות שייצוא ספריא חדש יותר הוסיף מאז
 # הייצוא שממנו נבנה ה-DB (titles.json), פחות כותרות ש-books_blacklist.txt של הבנייה הבאה
-# חוסם (כדי שחסימת ספר ספריא תעבור מיד, בלי לחכות ל-release). ייצוא חדש יכול ליצור כיסוי בלי שום קומיט כאן,
+# חוסם (כדי שחסימת ספר ספריא תעבור מיד, בלי לחכות ל-release). משיש ב-SeforimLibrary רשימה לבנה
+# (sefaria_registry.tsv), במקום כותרות הייצוא באים הספרים שאושרו וטרם נבנו: ספר ספריא חדש ששמו כשם
+# ספר של אוצריא כלל אינו מיובא. ייצוא חדש יכול ליצור כיסוי בלי שום קומיט כאן,
 # ולכן הבדיקה רצה גם אחרי Sync manual links (הצרכן של כל ייצוא חדש) ופעם ביום.
 
 on:
@@ -91,6 +93,7 @@ jobs:
             /generator/otzariasqlite/src/commonMain/resources/files-blacklist.txt
             /generator/otzariasqlite/src/commonMain/resources/source-blacklist.txt
             /generator/sefariasqlite/src/jvmMain/resources/books_blacklist.txt
+            /generator/sefariasqlite/src/jvmMain/resources/sefaria_registry.tsv
             /.github/scripts/db_asset_names.sh
             /.github/scripts/assemble_split_asset.sh
           sparse-checkout-cone-mode: false
@@ -191,14 +194,19 @@ jobs:
         run: |
           set -euo pipefail
           res=seforim-tool/generator/otzariasqlite/src/commonMain/resources
+          sefaria=seforim-tool/generator/sefariasqlite/src/jvmMain/resources
+          if [ -f "$sefaria/sefaria_registry.tsv" ]; then
+            pending=(--sefaria-registry "$sefaria/sefaria_registry.tsv")
+          else
+            pending=(--export-titles "$WORK/latest-export/titles.json" --built-export-titles "$WORK/built-export/titles.json")
+          fi
           set +e
           python3 .github/scripts/check_sefaria_shadowed_books.py check \
             --sefaria-herefs "$WORK/sefaria_herefs.txt" \
-            --export-titles "$WORK/latest-export/titles.json" \
-            --built-export-titles "$WORK/built-export/titles.json" \
+            "${pending[@]}" \
             --files-blacklist "$res/files-blacklist.txt" \
             --source-blacklist "$res/source-blacklist.txt" \
-            --sefaria-books-blacklist seforim-tool/generator/sefariasqlite/src/jvmMain/resources/books_blacklist.txt \
+            --sefaria-books-blacklist "$sefaria/books_blacklist.txt" \
             > "$WORK/report.txt"
           code=$?
           set -e
