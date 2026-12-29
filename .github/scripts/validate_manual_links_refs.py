@@ -278,6 +278,10 @@ def check_file(
             continue
         if "ref_1" in record and "ref_2" in record:
             problems.append(f"{path}[{index}]: has both ref_1 and ref_2")
+        for field in ("ref_1", "ref_2"):
+            # A blank ref passes the presence checks below, and the refresh aborts on it.
+            if field in record and not str(record[field] or "").strip():
+                problems.append(f"{path}[{index}]: {field} is empty")
         if prefixes is not None:
             for field in ("ref_1", "ref_2"):
                 value = record.get(field)

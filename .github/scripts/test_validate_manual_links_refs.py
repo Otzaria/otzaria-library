@@ -199,6 +199,21 @@ class ValidateManualLinksRefsTest(unittest.TestCase):
 
             self.assertEqual([], validator.check_file(workspace, relative, {'רש"י על שבת'}))
 
+    def test_an_empty_ref_2_fails(self):
+        for blank in ("", " ", None):
+            with self.subTest(blank=blank), tempfile.TemporaryDirectory() as temporary:
+                workspace = workspace_with(temporary)
+                relative = write_records(
+                    workspace,
+                    "MoreBooks/links/example_links.json",
+                    [{"path_2": "כתובות.txt", "line_index_2": 3, "ref_2": blank}],
+                )
+
+                problems = validator.check_file(workspace, relative, {"כתובות"})
+
+                self.assertEqual(1, len(problems))
+                self.assertIn("ref_2 is empty", problems[0])
+
     def test_the_quote_stripped_spelling_is_not_a_sefaria_book(self):
         # The comparison is verbatim: no gershayim folding in either direction.
         with tempfile.TemporaryDirectory() as temporary:
