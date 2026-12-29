@@ -94740,6 +94740,19 @@
         "authorName": "רבי משה חיים לוצאטו [הרמח\"ל]"
       },
       "commit": "64c60c075809dbe654394696eecffd2ad21a5015"
+    },
+    {
+      "id": 7035,
+      "kind": "rename",
+      "old": {
+        "bookName": "דרוש וחידוש על הש״ס חלק שני מערכות",
+        "authorName": ""
+      },
+      "new": {
+        "bookName": "דרוש וחידוש על הש״ס חלק ראשון מערכות",
+        "authorName": ""
+      },
+      "commit": "37baa1d6b2ae2f439dede28d61740ee5297a1339"
     }
   ]
 }
