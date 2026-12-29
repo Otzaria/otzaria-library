@@ -31,12 +31,17 @@ its titles.json that were absent from the titles.json of the export the DB was b
 from.  Such a title may still be blacklisted by the next build, so those files are
 reported as "pending" rather than certain, but they fail the check all the same.
 
+Once SeforimLibrary imports only approved Sefaria books (sefaria_registry.tsv exists in
+its checkout), a title that is merely new in the export covers nothing: a new Sefaria book
+named like an Otzaria book is not imported at all.  --sefaria-registry then replaces the
+two titles.json files, and "pending" are the registered books the built DB does not hold.
+
 The built DB predates any blacklist line added since, so --sefaria-books-blacklist
 takes books_blacklist.txt of the NEXT build (SeforimLibrary branch otzaria) and drops
 the Sefaria titles it blocks, from both sides above, exactly as
 SefariaBlacklists.isBookBlacklisted matches them: normalizeTitleKey of the entry
 against normalizeTitleKey of heTitle or of enTitle (the English title is mapped to its
-Hebrew one through titles.json).  Path entries ("category/title") and
+Hebrew one through titles.json or the registry).  Path entries ("category/title") and
 authors_blacklist.txt are not modelled; such a book stays reported, which is the safe
 direction.  Without this, blacklisting the Sefaria book, the remedy this check itself
 offers, kept failing it until the next DB release.
@@ -94,7 +99,7 @@ class LibraryFile:
 @dataclass(frozen=True)
 class Covered:
     file: LibraryFile
-    pending: bool  # covered only by a Sefaria export that is not built yet
+    pending: bool  # covered only by a Sefaria book that is not built yet
 
 
 def read_resource_lines(path: Path) -> list[str]:
@@ -215,6 +220,16 @@ def read_titles_json(path: Path) -> dict[str, str]:
     return data
 
 
+def read_registry(path: Path) -> dict[str, str]:
+    """sefaria_registry.tsv as {English: Hebrew}: `B` lines, without the books that left Sefaria."""
+    lines = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()]
+    books = [fields for fields in lines if fields[0] == "B"]
+    totals = [fields[1] for fields in lines if fields[0] == "TOTAL"]
+    if not books or any(len(fields) != 4 for fields in books) or totals != [str(len(books))]:
+        raise ValueError(f"{path}: not a complete Sefaria registry")
+    return {en: he for _, en, he, missing_since in books if not missing_since}
+
+
 def read_list(path: Path) -> list[str]:
     lines = path.read_text(encoding="utf-8").splitlines()
     return [line for line in lines if line and not line.startswith("#")]
@@ -238,7 +253,7 @@ def report(new: list[Covered], stale: list[str], companions: set[str]) -> list[s
     for c in new:
         f = c.file
         why = (
-            f"the newest Sefaria export adds a book titled {f.title!r}; unless the next build blacklists it, "
+            f"a Sefaria book titled {f.title!r} is not in the built DB yet; unless the next build blacklists it, "
             "the next build will skip this file"
             if c.pending
             else f"the Sefaria book with heRef {f.title!r} makes the build skip this file"
@@ -285,6 +300,10 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--sefaria-herefs", required=True, type=Path)
     check.add_argument("--export-titles", type=Path, help="titles.json of the newest SefariaExport release")
     check.add_argument("--built-export-titles", type=Path, help="titles.json of the export the DB was built from")
+    check.add_argument(
+        "--sefaria-registry", type=Path,
+        help="sefaria_registry.tsv of the next build (generator/sefariasqlite), instead of the two titles.json",
+    )
     check.add_argument("--files-blacklist", required=True, type=Path)
     check.add_argument("--source-blacklist", required=True, type=Path)
     check.add_argument(
@@ -306,6 +325,8 @@ def main(argv: list[str] | None = None) -> int:
 
         if (args.export_titles is None) != (args.built_export_titles is None):
             raise ValueError("--export-titles and --built-export-titles go together")
+        if args.sefaria_registry is not None and args.export_titles is not None:
+            raise ValueError("--sefaria-registry replaces --export-titles")
         for path in (args.sefaria_herefs, args.files_blacklist, args.source_blacklist, args.sefaria_books_blacklist):
             if path is not None and not path.is_file():
                 raise ValueError(f"{path}: missing")
@@ -319,6 +340,9 @@ def main(argv: list[str] | None = None) -> int:
             built_titles = read_titles_json(args.built_export_titles)
             pending = pending_export_titles(latest_titles, built_titles)
             titles = {**built_titles, **latest_titles}
+        elif args.sefaria_registry is not None:
+            titles = read_registry(args.sefaria_registry)
+            pending = set(titles.values()) - herefs
         dropped = set()
         if args.sefaria_books_blacklist is not None:
             dropped = blacklisted_titles(
