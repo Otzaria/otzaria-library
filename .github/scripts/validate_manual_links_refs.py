@@ -10,20 +10,26 @@ expensive, late, and confusing place to learn about a malformed record.
 This check reproduces the *decidable* part of that contract locally, so the same
 mistake fails in seconds on the pull request that introduces it.
 
+Snapshot
+--------
+``.github/data/sefaria_refs.tsv`` lists every book the Sefaria reader accepts, with
+both titles and every address it can emit.  ``refresh_sefaria_refs.py`` builds it
+from the export and documents the format.  It is checked in because the export is
+over a gigabyte.  Without the file the snapshot checks are skipped, never guessed.
+
+The snapshot names the export it was built from.  When that is not the export of
+``manual_links_lineage.json`` -- the one the last weekly refresh resolved every
+record against -- its verdicts are printed as warnings and do not fail the run: a
+missing book or address may simply be new.
+
 Ownership rule
 --------------
-This mirrors ``targetTitleOrNull`` + ``primaryHeTitleCount`` in SeforimLibrary:
-the ``path_2`` basename (minus ``.txt``) is looked up **verbatim** against the
-Hebrew titles of the Sefaria corpus.  The comparison is deliberately exact --
-no gershayim folding and no guessing -- because that is what the tool does.  A
-target that is Sefaria's own spelling, gershayim included, is Sefaria-owned and
-needs a stable ``ref_2``; any other spelling is a local Otzaria copy that must
-not carry one.
-
-The Sefaria title list is read from a checked-in snapshot
-(``.github/data/sefaria_he_titles.txt``) because the multi-gigabyte export is
-not available to a pull-request runner.  When the snapshot is missing the check
-degrades to a no-op rather than guessing, so it can never invent a failure.
+This mirrors ``targetTitleOrNull`` + ``primaryHeTitleCount`` in SeforimLibrary: the
+``path_2`` basename (minus ``.txt``) and the links file's own name are looked up
+**verbatim** among the Hebrew titles.  No gershayim folding and no guessing, because
+that is what the tool does.  A target spelled as Sefaria spells it is Sefaria-owned
+and needs a stable ``ref_2``; any other spelling is a local Otzaria copy that must
+not carry one.  A book the reader blacklists is not Sefaria-owned.
 
 Byte contract
 -------------
@@ -32,30 +38,23 @@ trailing LF before it even parses the JSON.  Those are reproduced verbatim here:
 a file saved with Windows line endings aborts the weekly sync just as late as a
 missing ref_2, and the diff that introduces it is invisible in review.
 
-Ref shape
----------
-``resolveRef`` looks a ref up in ``refsByRef``, whose keys the generator builds
-as ``<prefix><numeric address>``.  The prefix is *not* derivable from the ref
-text: a comma may separate a node (``Zohar Chadash`` + ``Vaetchanan`` ->
-``"Zohar Chadash, Vaetchanan,  "``, comma and two spaces) or may belong to the
-book's own title (``"Shulchan Arukh, Orach Chayim "`` is one simple-schema book,
-single space).  ``.github/data/sefaria_ref_prefixes.tsv`` is a snapshot of every
-legal prefix, produced from the export by ``refresh_sefaria_ref_prefixes.py``.
+Record contract
+---------------
+``ManualLinksDocument.validateRecord`` and ``processDocuments`` reject a record for
+its fields alone: duplicate JSON keys, a missing or non-positive line index, a blank
+``heRef_2``, a range (``end``) or a misplaced ``start`` on a Sefaria link, an anchor
+without its hash.  Those need no snapshot.
 
-A ref that exactly matches a known prefix plus a numeric address is accepted.
-One that matches no prefix even after collapsing separators is *skipped* -- it
-names a book this snapshot does not know, and inventing a failure there would be
-guessing.  Only the middle case fails: the ref names a prefix we do know but
-spells its separators differently, which is precisely the Sefaria-canonical form
-(``Zohar Chadash, Vaetchanan 1``) that resolves to zero rows.
+Ref resolution
+--------------
+``resolveRef`` looks a ref up inside the one book its record names, as an exact
+string.  So a ref is checked against the addresses of that book only: one that
+belongs to another book, a misspelled title, a separator Sefaria's site writes
+differently (``Zohar Chadash, Vaetchanan 1`` for ``...,  1``) and an address past the
+end of its section all resolve to zero rows.
 
-Offsets
--------
-For a node carrying ``index_offsets_by_depth`` the generator adds the offset to
-the *English* paragraph number and not to the Hebrew heRef, so heRef
-``ספר הזהר, נח,  טז, א`` is ref ``Zohar, Noach,  16:122`` and never ``16:1``.
-A legal paragraph is therefore always greater than its section's offset; a
-smaller one is impossible, so rejecting it cannot produce a false failure.
+What it cannot see: whether an existing address is the *right* one, and whether next
+week's export will still have it.
 """
 
 from __future__ import annotations
@@ -70,98 +69,127 @@ import sys
 from pathlib import Path
 
 CONFIG_NAME = "manual_links_sync.json"
+LINEAGE_NAME = "manual_links_lineage.json"
 PACKAGING_NAME = "manual_links_packaging.py"
+SNAPSHOT_PATH = ".github/data/sefaria_refs.tsv"
 
-
-TITLES_PATH = ".github/data/sefaria_he_titles.txt"
-PREFIXES_PATH = ".github/data/sefaria_ref_prefixes.tsv"
-
-# The address the generator appends after a prefix: integers, or a Talmud daf
-# such as "2a", joined by ":" (see toEnglishDaf / shiftedIdx).
-ADDRESS_RE = re.compile(r"\d+[ab]?(?::\d+[ab]?)*$")
-# Separator-insensitive view of a prefix: every run of commas and spaces becomes
-# a single space. Two prefixes that differ only in punctuation collapse together,
-# which is exactly the confusion this gate exists to catch.
+MAX_INT = 2**31 - 1
+# Separator-insensitive view of a prefix, to name the one the author meant.
 SEPARATORS_RE = re.compile(r"[,\s]+")
+TOKEN_RE = re.compile(r"(\d+[ab]?)(?:-(\d+))?(\()?|[,)]")
 
 
-def sefaria_he_titles(workspace: Path) -> set[str] | None:
-    """Hebrew titles owned by Sefaria, or None when the snapshot is absent."""
-    path = workspace / TITLES_PATH
-    if not path.is_file():
-        return None
-    titles = set()
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if line and not line.startswith("#"):
-            titles.add(line)
-    return titles or None
+def parse_addresses(encoded: str) -> dict[str, dict | None]:
+    """Expand ``1(1-3),2a`` into ``{"1": {"1": None, ...}, "2a": None}``."""
+    root: dict[str, dict | None] = {}
+    stack = [root]
+    for token in TOKEN_RE.finditer(encoded):
+        first, last, opens = token.groups()
+        if token[0] == ")":
+            stack.pop()
+        elif opens:
+            child: dict[str, dict | None] = {}
+            stack[-1][first] = child
+            stack.append(child)
+        elif last:
+            stack[-1].update((str(number), None) for number in range(int(first), int(last) + 1))
+        elif first:
+            stack[-1][first] = None
+    return root
 
 
-def ref_prefixes(workspace: Path) -> dict[str, list[int]] | None:
-    """Legal ref prefixes mapped to their offsets, or None when absent.
+class Book:
+    """One Sefaria book: its English title and the addresses of each leaf node."""
 
-    Returning None (not an empty dict) keeps a missing snapshot a no-op, the same
-    way the title list behaves: a gate that cannot see the corpus must stay quiet.
-    """
-    path = workspace / PREFIXES_PATH
-    if not path.is_file():
-        return None
-    table: dict[str, list[int]] = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line or line.startswith("#"):
-            continue
-        prefix, _, offsets = line.partition("\t")
-        if not prefix:
-            continue
-        table[prefix] = [int(v) for v in offsets.split(",")] if offsets else []
-    return table or None
+    def __init__(self, title: str):
+        self.title = title
+        # Pairs, not a dict: two books really have two nodes of one name.
+        self.nodes: list[tuple[str, str]] = []
+
+    @functools.cached_property
+    def addresses(self) -> list[tuple[str, dict[str, dict | None]]]:
+        return [(prefix, parse_addresses(encoded)) for prefix, encoded in self.nodes if encoded != "."]
+
+    @functools.cached_property
+    def bare(self) -> list[str]:
+        """Refs of nodes stored as one string, which have no address."""
+        return [prefix.rstrip(": ,") for prefix, encoded in self.nodes if encoded == "."]
+
+    def problem(self, ref: str) -> str | None:
+        """Why ``resolveRef`` does not find exactly one row for ``ref`` here, or None."""
+        found = self.bare.count(ref)
+        reason = None
+        for prefix, addresses in self.addresses:
+            if not ref.startswith(prefix):
+                continue
+            level: dict | None = addresses
+            for part in ref[len(prefix):].split(":"):
+                if level is None or part not in level:
+                    reason = f"{prefix!r} has no address {ref[len(prefix):]!r}; it has {describe(level)}"
+                    break
+                level = level[part]
+            else:
+                if level is None:
+                    found += 1
+                else:
+                    reason = f"it names a whole section, not a segment; the section has {describe(level)}"
+        if found == 1:
+            return None
+        if found:
+            return f"the book has {found} nodes of this name, so the ref is ambiguous and cannot be used"
+        if reason:
+            return reason
+        if not ref.startswith((f"{self.title} ", f"{self.title}, ")):
+            return f"it is not a ref of the target book, whose English title is {self.title!r}"
+        stem = collapsed(ref[: ref.rfind(" ") + 1])
+        names = [prefix for prefix, _ in self.nodes]
+        known = [name for name in names if collapsed(name) == stem] or names
+        more = f" and {len(known) - 3} more" if len(known) > 3 else ""
+        return (
+            f"no node of the book has this prefix. Expected {' | '.join(map(repr, known[:3]))}{more} "
+            f"(note the exact commas and spaces)"
+        )
 
 
-@functools.cache
+def describe(level: dict | None) -> str:
+    if not level:
+        return "nothing below it"
+    labels = list(level)
+    return labels[0] if len(labels) == 1 else f"{len(labels)} from {labels[0]} to {labels[-1]}"
+
+
 def collapsed(text: str) -> str:
     return SEPARATORS_RE.sub(" ", text).strip()
 
 
-def check_ref_shape(
-    where: str, ref: str, prefixes: dict[str, list[int]]
-) -> list[str]:
-    """Reject a ref the generator could never have emitted. Never guess."""
-    problems: list[str] = []
-    exact = [p for p in prefixes if ref.startswith(p) and ADDRESS_RE.fullmatch(ref[len(p):])]
-    if not exact:
-        stem = ref[: ref.rfind(" ") + 1] if " " in ref else ""
-        # Find the prefix the author meant, ignoring how they punctuated it. A
-        # hit here is proof of a wrong spelling, not a guess about a new book.
-        near = sorted({p for p in prefixes if collapsed(p) == collapsed(stem)})
-        if near:
-            suggestion = near[0] if len(near) == 1 else " | ".join(near)
-            problems.append(
-                f"{where}: ref {ref!r} is not the form the generator emits; "
-                f"resolveRef would find 0 rows. Expected prefix {suggestion!r} "
-                f"(note the exact commas and spaces)"
-            )
-        # No near match at all: a book outside this snapshot. Stay silent.
-        return problems
+class Snapshot:
+    """The parsed ``sefaria_refs.tsv``: accepted books by Hebrew title."""
 
-    prefix = max(exact, key=len)
-    offsets = prefixes[prefix]
-    address = ref[len(prefix):].split(":")
-    if offsets and len(address) == 2 and address[0].isdigit() and address[1].isdigit():
-        section, paragraph = int(address[0]), int(address[1])
-        if section > len(offsets):
-            problems.append(
-                f"{where}: ref {ref!r} names section {section} but "
-                f"{prefix!r} has only {len(offsets)}"
-            )
-        elif paragraph <= offsets[section - 1]:
-            problems.append(
-                f"{where}: ref {ref!r} ignores index_offsets_by_depth -- section "
-                f"{section} starts after {offsets[section - 1]}, so the first "
-                f"paragraph is {offsets[section - 1] + 1}, not {paragraph}. The "
-                f"offset applies to the English ref only, never to heRef"
-            )
-    return problems
+    def __init__(self, text: str):
+        self.tag = ""
+        self.books: dict[str, Book] = {}
+        self.blacklisted: set[str] = set()
+        book = None
+        for line in text.split("\n"):
+            kind, *fields = line.split("\t")
+            if kind == "#sefaria_tag":
+                self.tag = fields[0]
+            elif kind == "B":
+                book = self.books[fields[0]] = Book(fields[1])
+            elif kind == "X":
+                self.blacklisted.add(fields[0])
+            elif kind == "N" and book is not None:
+                book.nodes.append((fields[0], fields[1]))
+
+    @classmethod
+    def load(cls, workspace: Path) -> Snapshot | None:
+        path = workspace / SNAPSHOT_PATH
+        return cls(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+    def is_current(self, workspace: Path) -> bool:
+        """Built from the export the committed links were last refreshed against."""
+        lineage = json.loads((workspace / LINEAGE_NAME).read_text(encoding="utf-8"))
+        return self.tag == lineage["sefaria"]["tag"]
 
 
 def check_bytes(workspace: Path, path: str) -> list[str]:
@@ -255,113 +283,168 @@ def changed_link_files(workspace: Path, base: str, roots: list[str]) -> list[str
     ]
 
 
-def check_file(
-    workspace: Path,
-    path: str,
-    sefaria: set[str],
-    prefixes: dict[str, list[int]] | None = None,
-) -> list[str]:
-    # The byte gate runs before parsing, exactly as the tool does: a CR makes the
-    # document illegal even though json.loads is perfectly happy with it.
-    byte_problems = check_bytes(workspace, path)
-    try:
-        records = json.loads((workspace / path).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        return byte_problems + [f"{path}: cannot parse ({exc})"]
-    if not isinstance(records, list):
-        return [f"{path}: top level must be an array"]
+def is_text(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
 
-    problems: list[str] = list(byte_problems)
-    for index, record in enumerate(records):
-        if not isinstance(record, dict):
-            problems.append(f"{path}[{index}]: record must be an object")
-            continue
-        if "ref_1" in record and "ref_2" in record:
-            problems.append(f"{path}[{index}]: has both ref_1 and ref_2")
-        for field in ("ref_1", "ref_2"):
-            # A blank ref passes the presence checks below, and the refresh aborts on it.
-            if field in record and not str(record[field] or "").strip():
-                problems.append(f"{path}[{index}]: {field} is empty")
-        if prefixes is not None:
-            for field in ("ref_1", "ref_2"):
-                value = record.get(field)
-                if isinstance(value, str) and value:
-                    problems.extend(
-                        check_ref_shape(f"{path}[{index}].{field}", value, prefixes)
-                    )
-        target = record.get("path_2")
-        if not isinstance(target, str) or not target:
-            problems.append(f"{path}[{index}]: missing path_2")
-            continue
 
-        # Extensionless path_2 values name no book at all, so the tool never owns them.
-        title = packaging_module().target_title_or_none(target)
-        owned = title is not None and title in sefaria
-        if owned and "ref_2" not in record:
-            problems.append(
-                f"{path}[{index}]: new_target_ref_required -- target {target!r} is "
-                f"Sefaria-owned, so the record must carry a stable ref_2"
-            )
-        elif not owned and "ref_2" in record:
-            # The mirror image, and just as fatal: the tool rejects a ref_2 whose
-            # target it does not consider Sefaria-owned.
-            problems.append(
-                f"{path}[{index}]: ref_2 side classification changed -- target "
-                f"{target!r} is not a Sefaria book, so it must not carry ref_2"
-            )
+def is_int(value: object, minimum: int) -> bool:
+    """Mirror ``exactInt``: 3.0 is integral, a boolean or a numeric string is not."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    return minimum <= value <= MAX_INT and value == int(value)
+
+
+def check_fields(record: dict) -> list[str]:
+    """What the refresh rejects without knowing either book."""
+    problems = [f"{name} must be a positive integer" for name in ("line_index_1", "line_index_2")
+                if not is_int(record.get(name), 1)]
+    problems += [f"{name} must be non-blank text" for name in ("heRef_2", "path_2")
+                 if not is_text(record.get(name))]
+    # A blank ref is still "present" to the tool, and resolves to nothing.
+    problems += [f"{name} is empty" for name in ("ref_1", "ref_2")
+                 if name in record and not is_text(record[name])]
+    if "ref_1" in record and "ref_2" in record:
+        problems.append("has both ref_1 and ref_2")
+    if "start" in record and not is_int(record["start"], 0):
+        problems.append("start must be a non-negative integer")
+    context = record.get("anchor_context", {"before": "", "after": ""})
+    if not (isinstance(context, dict) and set(context) == {"before", "after"}
+            and all(isinstance(value, str) for value in context.values())):
+        problems.append("anchor_context must hold exactly the texts before and after")
+    if "ref_1" in record and ("start" in record) != ("anchor_src_hash" in record):
+        problems.append("start and anchor_src_hash must appear together on a Sefaria source")
+    managed = "ref_1" in record or "ref_2" in record
+    if managed and "end" in record:
+        problems.append("unsupported_sefaria_range -- a Sefaria link cannot carry end")
+    if "ref_2" in record and "ref_1" not in record and "start" in record:
+        problems.append("start is not allowed on a link whose target is a Sefaria book")
     return problems
 
 
+def check_ownership(record: dict, source: str, snapshot: Snapshot) -> list[str]:
+    """Which side Sefaria owns, and whether that side's ref resolves in its book."""
+    # An extensionless path_2 names no book at all, so the tool never owns it.
+    target = packaging_module().target_title_or_none(record["path_2"])
+    source_book, target_book = snapshot.books.get(source), snapshot.books.get(target)
+    if source_book and target_book:
+        return ["both sides are Sefaria books; Sefaria supplies that link itself"]
+    problems = []
+    for field, title, book, required in (
+        ("ref_1", source, source_book, "new_source_ref_required"),
+        ("ref_2", target, target_book, "new_target_ref_required"),
+    ):
+        if field not in record:
+            if book:
+                problems.append(f"{required} -- {title!r} is Sefaria-owned, so the record must carry a stable {field}")
+        elif not book:
+            # The mirror image, and just as fatal.
+            why = "is blacklisted, so it is" if title in snapshot.blacklisted else "is"
+            problems.append(f"{field} side classification changed -- {title!r} {why} not a Sefaria book, "
+                            f"so the record must not carry {field}")
+        elif is_text(record[field]):
+            reason = book.problem(record[field])
+            if reason:
+                problems.append(f"{field} {record[field]!r} does not resolve in {title!r}: {reason}")
+    return problems
+
+
+def strict_json(text: str) -> object:
+    """Mirror Jackson's STRICT_DUPLICATE_DETECTION, which plain ``json`` lacks."""
+
+    def unique(pairs: list[tuple[str, object]]) -> dict:
+        record = dict(pairs)
+        if len(record) != len(pairs):
+            raise ValueError("duplicate key in a record")
+        return record
+
+    def no_constant(name: str) -> object:
+        raise ValueError(f"{name} is not JSON")
+
+    return json.loads(text, object_pairs_hook=unique, parse_constant=no_constant)
+
+
+def check_file(workspace: Path, path: str, snapshot: Snapshot | None = None) -> tuple[list[str], list[str]]:
+    """Return ``(certain problems, problems only the snapshot sees)``."""
+    # The byte gate runs before parsing, exactly as the tool does: a CR makes the
+    # document illegal even though json.loads is perfectly happy with it.
+    certain = check_bytes(workspace, path)
+    try:
+        records = strict_json((workspace / path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [*certain, f"{path}: cannot parse ({exc})"], []
+    if not isinstance(records, list):
+        return [*certain, f"{path}: top level must be an array"], []
+
+    source = Path(path).name.removesuffix("_links.json")
+    by_snapshot: list[str] = []
+    for index, record in enumerate(records):
+        where = f"{path}[{index}]"
+        if not isinstance(record, dict):
+            certain.append(f"{where}: record must be an object")
+            continue
+        certain += [f"{where}: {problem}" for problem in check_fields(record)]
+        if snapshot is not None and is_text(record.get("path_2")):
+            by_snapshot += [f"{where}: {problem}" for problem in check_ownership(record, source, snapshot)]
+    return certain, by_snapshot
+
+
+def all_link_files(workspace: Path, roots: list[str]) -> list[str]:
+    return [
+        path.relative_to(workspace).as_posix()
+        for root in roots
+        for path in sorted((workspace / root).glob("*_links.json"))
+    ]
+
+
+def report(level: str, problems: list[str], limit: int) -> None:
+    for problem in problems[:limit]:
+        print(f"::{level}::{problem}")
+    if len(problems) > limit:
+        print(f"::{level}::... and {len(problems) - limit} more problem(s).")
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--workspace", default=".")
-    parser.add_argument(
-        "--base",
-        required=True,
-        help="commit/ref to diff against (usually the PR base)",
-    )
-    parser.add_argument(
-        "--max-report",
-        type=int,
-        default=25,
-        help="maximum individual problems to print",
-    )
+    scope = parser.add_mutually_exclusive_group(required=True)
+    scope.add_argument("--base", help="check files that differ from this commit (usually the PR base)")
+    scope.add_argument("--all", action="store_true", help="check every packaged links file")
+    parser.add_argument("--max-report", type=int, default=25, help="maximum individual problems to print")
     args = parser.parse_args(argv)
 
     workspace = Path(args.workspace).resolve()
     config = load_config(workspace)
     assert_roots_intact(workspace, config)
-    files = changed_link_files(workspace, args.base, synced_roots(config))
+    roots = synced_roots(config)
+    files = all_link_files(workspace, roots) if args.all else changed_link_files(workspace, args.base, roots)
     if not files:
         print("No added or modified manual-link files; nothing to validate.")
         return 0
 
-    sefaria = sefaria_he_titles(workspace)
-    if sefaria is None:
-        print(f"{TITLES_PATH} is missing; skipping (no guess is better than a wrong one).")
-        return 0
-
-    prefixes = ref_prefixes(workspace)
-    if prefixes is None:
-        print(f"{PREFIXES_PATH} is missing; ref shapes are not checked this run.")
-
-    problems: list[str] = []
+    snapshot = Snapshot.load(workspace)
+    certain: list[str] = []
+    by_snapshot: list[str] = []
     for path in files:
-        problems.extend(check_file(workspace, path, sefaria, prefixes))
+        found = check_file(workspace, path, snapshot)
+        certain += found[0]
+        by_snapshot += found[1]
 
-    known = len(prefixes) if prefixes else 0
-    print(
-        f"Validated {len(files)} manual-link file(s) against {len(sefaria)} Sefaria "
-        f"titles and {known} ref prefixes."
-    )
-    if not problems:
-        print("OK: byte contract, ref shapes and ref_2 ownership all hold.")
+    if snapshot is None:
+        print(f"::warning::{SNAPSHOT_PATH} is missing; Sefaria titles and refs were not checked.")
+    elif snapshot.is_current(workspace):
+        certain += by_snapshot
+    else:
+        print(f"::warning::{SNAPSHOT_PATH} is of export {snapshot.tag}, not the one in {LINEAGE_NAME}: "
+              f"what only the snapshot sees is a warning until refresh-sefaria-refs.yml runs.")
+        report("warning", by_snapshot, args.max_report)
+
+    books = len(snapshot.books) if snapshot else 0
+    print(f"Validated {len(files)} manual-link file(s) against {books} Sefaria books: {len(certain)} problem(s).")
+    if not certain:
         return 0
-
-    for problem in problems[: args.max_report]:
-        print(f"::error::{problem}")
-    if len(problems) > args.max_report:
-        print(f"::error::... and {len(problems) - args.max_report} more problem(s).")
+    report("error", certain, args.max_report)
     print(
         "\nThe weekly sync refuses to guess stable Sefaria identifiers. "
         "See docs/קישורים-וכותרות.md chapter 9 for the required ref_2 format.",

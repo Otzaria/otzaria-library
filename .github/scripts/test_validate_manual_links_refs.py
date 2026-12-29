@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import subprocess
 import tempfile
@@ -7,6 +9,7 @@ from pathlib import Path
 import validate_manual_links_refs as validator
 
 
+REPOSITORY = Path(__file__).resolve().parents[2]
 DICTA = "DictaToOtzaria/ערוך/links"
 
 
@@ -56,49 +59,130 @@ def git_fixture(workspace):
     git(workspace, "config", "diff.renames", "true")
 
 
-PREFIXES = {
+NOACH = "15(118-121),16(122-150)"
+SNAPSHOT = "\n".join([
+    "# comment",
+    "#sefaria_tag\texport-1",
+    # A default schema node next to named ones: comma and two spaces.
+    "B\tשמלה חדשה\tSimlah Chadashah",
+    "N\tSimlah Chadashah, Introduction,  \t1-4",
+    "N\tSimlah Chadashah,  \t1(1-14),2(1-9,11)",
     # A complex schema: the node loop appends ", " and processNode one more space.
-    "Zohar Chadash, Vaetchanan,  ": [],
-    "Zohar, Noach,  ": [0, 14, 17, 21, 27, 34, 38, 45, 54, 60, 68, 74, 83, 93, 117, 121],
+    "B\tזוהר חדש\tZohar Chadash",
+    "N\tZohar Chadash, Vaetchanan,  \t1-9",
+    "B\tספר הזהר\tZohar",
+    f"N\tZohar, Noach,  \t{NOACH}",
     # A simple schema whose *title* happens to contain a comma: single space.
-    "Shulchan Arukh, Orach Chayim ": [],
-    "Genesis ": [],
-}
+    "B\tשולחן ערוך, אורח חיים\tShulchan Arukh, Orach Chayim",
+    "N\tShulchan Arukh, Orach Chayim \t50(1)",
+    "B\tכתובות\tKetubot",
+    "N\tKetubot \t2a(1-9),2b(1-3)",
+    'B\tרש"י על שבת\tRashi on Shabbat',
+    "N\tRashi on Shabbat \t2a(1(1-3),2(1))",
+    # A node stored as one string: its ref is the bare prefix.
+    "B\tפתיחה\tOpening",
+    "N\tOpening, Preface,  \t.",
+    "B\tפסקי הסידור\tPiskei HaSiddur",
+    "N\tPiskei HaSiddur, Arvit,  \t1-5",
+    "N\tPiskei HaSiddur, Arvit,  \t1-5",
+    "X\tאוצר מדרשים\tOtzar Midrashim",
+]) + "\n"
 
 
-class RefShapeTest(unittest.TestCase):
-    """The separator and offset rules, which are what resolveRef actually keys on."""
+def snapshot():
+    return validator.Snapshot(SNAPSHOT)
 
-    def shape(self, ref):
-        return validator.check_ref_shape("f[0].ref_1", ref, PREFIXES)
+
+class RefResolutionTest(unittest.TestCase):
+    """A ref resolves only as an exact address of the book its record names."""
+
+    def problem(self, he_title, ref):
+        return snapshot().books[he_title].problem(ref)
 
     def test_generator_form_is_accepted(self):
-        self.assertEqual(self.shape("Zohar Chadash, Vaetchanan,  1"), [])
-        self.assertEqual(self.shape("Zohar, Noach,  16:122"), [])
-        self.assertEqual(self.shape("Genesis 1:1"), [])
+        for title, ref in (
+            ("שמלה חדשה", "Simlah Chadashah,  1:2"),
+            ("שמלה חדשה", "Simlah Chadashah,  2:11"),
+            ("שמלה חדשה", "Simlah Chadashah, Introduction,  4"),
+            ("זוהר חדש", "Zohar Chadash, Vaetchanan,  1"),
+            ("ספר הזהר", "Zohar, Noach,  16:122"),
+            ("כתובות", "Ketubot 2b:3"),
+            ('רש"י על שבת', "Rashi on Shabbat 2a:1:3"),
+            ("שולחן ערוך, אורח חיים", "Shulchan Arukh, Orach Chayim 50:1"),
+            ("פתיחה", "Opening, Preface"),
+        ):
+            with self.subTest(ref=ref):
+                self.assertIsNone(self.problem(title, ref))
 
-    def test_a_comma_inside_a_book_title_keeps_its_single_space(self):
-        # The bug this guards against is "fixing" it into the node form.
-        self.assertEqual(self.shape("Shulchan Arukh, Orach Chayim 50:1"), [])
-        self.assertTrue(self.shape("Shulchan Arukh, Orach Chayim,  50:1"))
+    def test_a_misspelled_or_unknown_book_is_rejected_by_its_own_target(self):
+        for ref in ("Simlah Chadasha 1:2", "Nonsense 1:2", "Ketubot 2a:1"):
+            with self.subTest(ref=ref):
+                self.assertIn("'Simlah Chadashah'", self.problem("שמלה חדשה", ref))
 
-    def test_sefaria_canonical_separator_is_rejected_with_the_exact_fix(self):
-        problems = self.shape("Zohar Chadash, Vaetchanan 1")
-        self.assertEqual(len(problems), 1)
-        self.assertIn("Zohar Chadash, Vaetchanan,  ", problems[0])
+    def test_an_address_the_book_does_not_have_is_rejected(self):
+        for title, ref in (
+            ("שמלה חדשה", "Simlah Chadashah,  999:2"),
+            ("שמלה חדשה", "Simlah Chadashah,  1:15"),
+            ("שמלה חדשה", "Simlah Chadashah,  2:10"),
+            ("שמלה חדשה", "Simlah Chadashah, Introduction,  1:1"),
+            ("כתובות", "Ketubot 2:1"),
+            ("כתובות", "Ketubot 3a:1"),
+        ):
+            with self.subTest(ref=ref):
+                self.assertIn("has no address", self.problem(title, ref))
 
-    def test_local_paragraph_number_under_an_offset_is_rejected(self):
-        problems = self.shape("Zohar, Noach,  16:1")
-        self.assertEqual(len(problems), 1)
-        self.assertIn("122", problems[0])
+    def test_a_whole_section_is_not_a_segment(self):
+        self.assertIn("whole section", self.problem("כתובות", "Ketubot 2a"))
 
-    def test_a_section_beyond_the_offset_table_is_rejected(self):
-        self.assertTrue(self.shape("Zohar, Noach,  99:1"))
+    def test_an_address_the_book_has_twice_is_rejected(self):
+        self.assertIn("2 nodes", self.problem("פסקי הסידור", "Piskei HaSiddur, Arvit,  2"))
 
-    def test_an_unknown_book_is_skipped_rather_than_guessed(self):
-        # A snapshot older than the corpus must never invent a failure.
-        self.assertEqual(self.shape("Totally New Book, Some Node 3"), [])
-        self.assertEqual(self.shape("Totally New Book 3"), [])
+    def test_wrong_separators_are_rejected_with_the_exact_prefix(self):
+        for title, ref, prefix in (
+            ("שמלה חדשה", "Simlah Chadashah 1:2", "Simlah Chadashah,  "),
+            ("שמלה חדשה", "Simlah Chadashah, 1:2", "Simlah Chadashah,  "),
+            ("זוהר חדש", "Zohar Chadash, Vaetchanan 1", "Zohar Chadash, Vaetchanan,  "),
+            ("שולחן ערוך, אורח חיים", "Shulchan Arukh, Orach Chayim,  50:1", "Shulchan Arukh, Orach Chayim "),
+        ):
+            with self.subTest(ref=ref):
+                self.assertIn(f"Expected {prefix!r} (", self.problem(title, ref))
+
+    def test_local_paragraph_number_under_an_offset_is_rejected_with_the_real_range(self):
+        self.assertIn("29 from 122 to 150", self.problem("ספר הזהר", "Zohar, Noach,  16:1"))
+
+
+class RecordContractTest(unittest.TestCase):
+    """Fields the refresh rejects whichever books are involved."""
+
+    LOCAL = {"line_index_1": 1, "line_index_2": 2, "heRef_2": "מקור א", "path_2": "מקור.txt"}
+
+    def fields(self, **changes):
+        record = {**self.LOCAL, **changes}
+        return validator.check_fields({key: value for key, value in record.items() if value is not ...})
+
+    def test_a_plain_local_record_passes_with_start_and_end(self):
+        self.assertEqual([], self.fields())
+        self.assertEqual([], self.fields(start=0, end=5, line_index_1=3.0))
+
+    def test_required_fields(self):
+        for changes in (
+            {"line_index_1": ...}, {"line_index_1": 0}, {"line_index_2": "7"}, {"line_index_2": True},
+            {"line_index_2": 1.5}, {"heRef_2": " "}, {"heRef_2": ...}, {"path_2": ...}, {"start": -1},
+            {"anchor_context": {"before": "א"}},
+        ):
+            with self.subTest(changes=changes):
+                self.assertEqual(1, len(self.fields(**changes)))
+
+    def test_ranges_and_anchors_on_a_sefaria_link(self):
+        self.assertIn("unsupported_sefaria_range", self.fields(ref_2="Ketubot 2a:1", end=4)[0])
+        self.assertIn("start is not allowed", self.fields(ref_2="Ketubot 2a:1", start=4)[0])
+        self.assertIn("appear together", self.fields(ref_1="Ketubot 2a:1", start=4)[0])
+        self.assertIn("appear together", self.fields(ref_1="Ketubot 2a:1", anchor_src_hash="sha256:0")[0])
+        self.assertEqual([], self.fields(ref_1="Ketubot 2a:1", start=4, anchor_src_hash="sha256:0"))
+
+    def test_duplicate_keys_are_rejected_like_the_strict_parser(self):
+        with self.assertRaises(ValueError):
+            validator.strict_json('[{"ref_2": "a", "ref_2": "b"}]')
 
 
 class ByteContractTest(unittest.TestCase):
@@ -125,17 +209,14 @@ class ByteContractTest(unittest.TestCase):
         self.assertTrue(any("trailing" in p for p in self.check(b'[]\n\n')))
 
 
-class SnapshotIsRealTest(unittest.TestCase):
-    """The committed snapshot must describe the corpus the refs actually use."""
+class CommittedSnapshotTest(unittest.TestCase):
+    """The committed snapshot must know what the last weekly refresh resolved."""
 
-    def test_committed_prefixes_cover_the_shapes_the_gate_depends_on(self):
-        workspace = Path(__file__).resolve().parents[2]
-        prefixes = validator.ref_prefixes(workspace)
-        if prefixes is None:
-            self.skipTest(f"{validator.PREFIXES_PATH} is not checked in")
-        for prefix in PREFIXES:
-            self.assertIn(prefix, prefixes, f"{prefix!r} missing from the snapshot")
-        self.assertEqual(prefixes["Zohar, Noach,  "][15], 121)
+    def test_the_cases_that_reached_the_weekly_refresh(self):
+        books = validator.Snapshot.load(REPOSITORY).books
+        self.assertIsNone(books["שמלה חדשה"].problem("Simlah Chadashah,  1:2"))
+        for ref in ("Simlah Chadasha 1:2", "Nonsense 1:2", "Simlah Chadashah,  999:2", "Simlah Chadashah 1:2"):
+            self.assertIsNotNone(books["שמלה חדשה"].problem(ref), ref)
 
 
 class ValidateManualLinksRefsTest(unittest.TestCase):
@@ -160,86 +241,90 @@ class ValidateManualLinksRefsTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validator.load_config(workspace)
 
-    def test_missing_ref_in_adapter_root_is_still_a_failure(self):
+    def problems(self, record, name="ספר מקומי"):
+        """``(certain, by_snapshot)`` for one otherwise valid record of a links file."""
         with tempfile.TemporaryDirectory() as temporary:
             workspace = workspace_with(temporary)
             relative = write_records(
                 workspace,
-                "MoreBooks/links/example_links.json",
-                [{"path_2": "כתובות.txt", "line_index_2": 3}],
+                f"MoreBooks/links/{name}_links.json",
+                [{"line_index_1": 1, "line_index_2": 3, "heRef_2": "מקור", **record}],
             )
+            return validator.check_file(workspace, relative, snapshot())
 
-            problems = validator.check_file(workspace, relative, {"כתובות"})
+    def test_the_side_sefaria_owns_must_carry_a_ref_that_resolves(self):
+        cases = (
+            ("ספר מקומי", {"path_2": "כתובות.txt"}, "new_target_ref_required"),
+            # The comparison is verbatim: no gershayim folding in either direction.
+            ("ספר מקומי", {"path_2": 'רש"י על שבת.txt'}, "new_target_ref_required"),
+            ("ספר מקומי", {"path_2": 'רש"י על שבת.txt', "ref_2": "Rashi on Shabbat 2a:1:1"}, None),
+            ("ספר מקומי", {"path_2": "רשי על שבת.txt", "ref_2": "Rashi on Shabbat 2a:1:1"}, "ref_2 side"),
+            ("ספר מקומי", {"path_2": "רשי על שבת.txt"}, None),
+            ("ספר מקומי", {"path_2": "שמלה חדשה.txt", "ref_2": "Simlah Chadasha 1:2"}, "does not resolve"),
+            # Mirrors targetTitleOrNull: without .txt the value addresses no book at all.
+            ("ספר מקומי", {"path_2": 'רש"י על שבת'}, None),
+            ("ספר מקומי", {"path_2": "אוצר מדרשים.txt"}, None),
+            ("ספר מקומי", {"path_2": "אוצר מדרשים.txt", "ref_2": "Otzar Midrashim 1"}, "blacklisted"),
+            ("כתובות", {"path_2": "ספר אחר.txt"}, "new_source_ref_required"),
+            ("כתובות", {"path_2": "ספר אחר.txt", "ref_1": "Ketubot 2a:1"}, None),
+            ("כתובות", {"path_2": "ספר אחר.txt", "ref_1": "Ketubot 9a:1"}, "does not resolve"),
+            ("ספר מקומי", {"path_2": "ספר אחר.txt", "ref_1": "Ketubot 2a:1"}, "ref_1 side"),
+            ("כתובות", {"path_2": "שמלה חדשה.txt", "ref_1": "Ketubot 2a:1"}, "both sides"),
+        )
+        for name, record, expected in cases:
+            with self.subTest(name=name, record=record):
+                certain, by_snapshot = self.problems(record, name)
+                self.assertEqual([], certain)
+                self.assertEqual(0 if expected is None else 1, len(by_snapshot), by_snapshot)
+                if expected:
+                    self.assertIn(expected, by_snapshot[0])
 
-            self.assertEqual(1, len(problems))
-            self.assertIn("new_target_ref_required", problems[0])
-
-    def test_a_gershayim_target_is_sefaria_owned_and_needs_ref_2(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            workspace = workspace_with(temporary)
-            relative = write_records(
-                workspace,
-                f"{DICTA}/ערוך_links.json",
-                [{"path_2": 'רש"י על שבת.txt', "line_index_2": 3}],
-            )
-
-            problems = validator.check_file(workspace, relative, {'רש"י על שבת'})
-
-            self.assertEqual(1, len(problems))
-            self.assertIn("new_target_ref_required", problems[0])
-
-    def test_a_gershayim_target_with_ref_2_passes(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            workspace = workspace_with(temporary)
-            relative = write_records(
-                workspace,
-                f"{DICTA}/ערוך_links.json",
-                [{"path_2": 'רש"י על שבת.txt', "line_index_2": 3, "ref_2": "Rashi on Shabbat 2a:1"}],
-            )
-
-            self.assertEqual([], validator.check_file(workspace, relative, {'רש"י על שבת'}))
-
-    def test_an_empty_ref_2_fails(self):
+    def test_a_blank_ref_2_fails_without_any_snapshot(self):
         for blank in ("", " ", None):
-            with self.subTest(blank=blank), tempfile.TemporaryDirectory() as temporary:
-                workspace = workspace_with(temporary)
-                relative = write_records(
-                    workspace,
-                    "MoreBooks/links/example_links.json",
-                    [{"path_2": "כתובות.txt", "line_index_2": 3, "ref_2": blank}],
-                )
+            with self.subTest(blank=blank):
+                certain, by_snapshot = self.problems({"path_2": "כתובות.txt", "ref_2": blank})
+                self.assertEqual([], by_snapshot)
+                self.assertEqual(1, len(certain))
+                self.assertIn("ref_2 is empty", certain[0])
 
-                problems = validator.check_file(workspace, relative, {"כתובות"})
-
-                self.assertEqual(1, len(problems))
-                self.assertIn("ref_2 is empty", problems[0])
-
-    def test_the_quote_stripped_spelling_is_not_a_sefaria_book(self):
-        # The comparison is verbatim: no gershayim folding in either direction.
+    def run_main(self, *, tag, ref="Simlah Chadashah,  999:2", with_snapshot=True):
+        """Exit status and output of ``--all`` over one record that needs the snapshot."""
         with tempfile.TemporaryDirectory() as temporary:
             workspace = workspace_with(temporary)
-            relative = write_records(
+            for root in validator.synced_roots(validator.load_config(workspace)):
+                write_records(workspace, f"{root}/{root.split('/')[0]}_links.json", [])
+            write_records(
                 workspace,
-                f"{DICTA}/ערוך_links.json",
-                [{"path_2": "רשי על שבת.txt", "line_index_2": 3, "ref_2": "Rashi on Shabbat 2a:1"}],
+                "MoreBooks/links/ספר_links.json",
+                [{"line_index_1": 1, "line_index_2": 3, "heRef_2": "מקור", "path_2": "שמלה חדשה.txt", "ref_2": ref}],
             )
+            (workspace / validator.LINEAGE_NAME).write_text(json.dumps({"sefaria": {"tag": tag}}), encoding="utf-8")
+            if with_snapshot:
+                path = workspace / validator.SNAPSHOT_PATH
+                path.parent.mkdir(parents=True)
+                path.write_text(SNAPSHOT, encoding="utf-8")
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
+                status = validator.main(["--workspace", str(workspace), "--all"])
+            return status, output.getvalue()
 
-            problems = validator.check_file(workspace, relative, {'רש"י על שבת'})
+    def test_a_current_snapshot_fails_the_run(self):
+        status, output = self.run_main(tag="export-1")
+        self.assertEqual(1, status)
+        self.assertIn("::error::MoreBooks/links/ספר_links.json[0]: ref_2", output)
+        self.assertEqual(0, self.run_main(tag="export-1", ref="Simlah Chadashah,  1:2")[0])
 
-            self.assertEqual(1, len(problems))
-            self.assertIn("ref_2 side classification changed", problems[0])
+    def test_a_stale_or_missing_snapshot_only_warns(self):
+        status, output = self.run_main(tag="export-2")
+        self.assertEqual(0, status)
+        self.assertIn("::warning::MoreBooks/links/ספר_links.json[0]: ref_2", output)
+        status, output = self.run_main(tag="export-1", with_snapshot=False)
+        self.assertEqual(0, status)
+        self.assertIn("is missing", output)
 
-    def test_extensionless_target_names_no_book(self):
-        # Mirrors targetTitleOrNull: without .txt the value addresses no book at all.
-        with tempfile.TemporaryDirectory() as temporary:
-            workspace = workspace_with(temporary)
-            relative = write_records(
-                workspace,
-                f"{DICTA}/ערוך_links.json",
-                [{"path_2": 'רש"י על שבת', "line_index_2": 3}],
-            )
-
-            self.assertEqual([], validator.check_file(workspace, relative, {'רש"י על שבת'}))
+    def test_a_blank_ref_fails_whatever_the_snapshot(self):
+        self.assertEqual(1, self.run_main(tag="export-2", ref="")[0])
+        self.assertEqual(1, self.run_main(tag="export-1", ref="", with_snapshot=False)[0])
 
     def test_a_renamed_and_rewritten_file_is_still_validated(self):
         # git calls this R, not M: an A/M-only filter waved the rewrite through.
@@ -279,8 +364,8 @@ class ValidateManualLinksRefsTest(unittest.TestCase):
 
             roots = validator.synced_roots(validator.load_config(workspace))
             self.assertEqual([new], validator.changed_link_files(workspace, base, roots))
-            problems = validator.check_file(workspace, new, {'רש"י על שבת'})
-            self.assertEqual(120, len(problems))
+            _, by_snapshot = validator.check_file(workspace, new, snapshot())
+            self.assertEqual(120, len(by_snapshot))
 
     def test_a_deleted_required_root_is_caught_though_no_file_is_checked(self):
         # A deletion carries no records, but an absent required root aborts the sync.
