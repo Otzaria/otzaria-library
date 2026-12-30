@@ -80,6 +80,40 @@ class RefreshTest(unittest.TestCase):
             snapshot = self.build(temporary, **{"preferred_versions.txt": "כתר | Declared.json\n"})
         self.assertEqual([("Keter ", "1(1-2)")], snapshot.books["כתר"].nodes)
 
+    def test_the_selection_of_seforim_library_replaces_the_blacklists(self):
+        """An allowlist: `Genesis` is on no blacklist, but nobody approved it."""
+        approved = {"Ketubot": None, "Keter": ["Declared.json"], "Zohar": None, "Blocked": None, "By Author": None}
+        decisions = {"format": 1, "books": [
+            {"en": schema["title"], "decision": "allow" if schema["title"] in approved else "undecided",
+             "text_from": approved.get(schema["title"])} for schema, _, _ in BOOKS]}
+        with tempfile.TemporaryDirectory() as temporary:
+            self.engine(temporary, decisions)
+            snapshot = self.build(temporary)
+            self.assertEqual({"בראשית"}, snapshot.blacklisted)
+            self.assertEqual([("Keter ", "1(1-2)")], snapshot.books["כתר"].nodes)
+            arguments = (Path(temporary) / "arguments.txt").read_text(encoding="utf-8")
+            self.assertIn(f"--otzaria-library {temporary} ", arguments)
+
+    def test_a_selection_that_fails_or_misses_a_book_stops_the_build(self):
+        for decisions in (None, {"format": 2, "books": []}, {"format": 1, "books": []}):
+            with self.subTest(decisions=decisions), tempfile.TemporaryDirectory() as temporary:
+                self.engine(temporary, decisions)
+                with self.assertRaises(refresh.ExportError):
+                    self.build(temporary)
+
+    @staticmethod
+    def engine(temporary, decisions):
+        """A stand-in for scripts/sefaria_selection.py; its own tests are in SeforimLibrary."""
+        script = Path(temporary) / "library" / refresh.SELECTION
+        script.parent.mkdir(parents=True)
+        script.write_text(
+            "import json, pathlib, sys\n"
+            f"decisions = {decisions!r}\n"
+            "if decisions is None: sys.exit(2)\n"
+            f"pathlib.Path({temporary!r}, 'arguments.txt').write_text(' '.join(sys.argv), encoding='utf-8')\n"
+            "pathlib.Path(sys.argv[-1]).write_text(json.dumps(decisions), encoding='utf-8')\n",
+            encoding="utf-8")
+
     def test_missing_or_unsupported_blacklists_stop_the_build(self):
         for content in ("# ריק\n", "תיקייה/ספר\n"):
             with self.subTest(content=content), tempfile.TemporaryDirectory() as temporary:

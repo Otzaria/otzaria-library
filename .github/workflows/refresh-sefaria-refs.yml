@@ -66,7 +66,7 @@ jobs:
             if [[ "$have" == "$tag" && "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then echo "stale=false"; else echo "stale=true"; fi
           } >> "$GITHUB_OUTPUT"
 
-      # רשימות החסימה והגרסאות המועדפות, מאותו קומיט שהרענון השבועי רץ בו.
+      # אילו ספרים מיובאים ומאילו גרסאות, מאותו קומיט שהרענון השבועי רץ בו.
       - name: Checkout the reader's book lists
         if: steps.need.outputs.stale == 'true'
         uses: actions/checkout@v5
@@ -75,7 +75,9 @@ jobs:
           ref: ${{ steps.need.outputs.tool }}
           path: seforim-library
           filter: blob:none
-          sparse-checkout: generator/sefariasqlite/src/jvmMain/resources
+          sparse-checkout: |
+            generator/sefariasqlite/src/jvmMain/resources
+            scripts
           persist-credentials: false
 
       - name: Download and verify the export
