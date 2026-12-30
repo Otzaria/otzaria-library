@@ -7,14 +7,13 @@ name: Validate manual link refs
 # new_target_ref_required — אחרי הורדת ייצוא ספריא ולפני בניית ה-DB. זו נקודה
 # יקרה ומאוחרת לגלות בה רשומה פגומה.
 #
-# הבדיקה כאן משחזרת את החלק הניתן להכרעה מקומית של אותו חוזה, כך שאותה טעות
-# נכשלת תוך שניות ב-PR שמכניס אותה. היא בודקת רק קבצים שה-PR נגע בהם, בהשוואה
-# מילולית מדויקת של שם היעד מול תצלום כותרות ספריא — בדיוק כמו הכלי.
+# הבדיקה כאן משחזרת את החלק הניתן להכרעה מראש של אותו חוזה: מבנה הרשומה, השיוך של כל
+# צד לספריא, וקיומו של כל ref בספר שהרשומה מצביעה עליו — מול תצלום של כל הכתובות
+# (sefaria_refs.tsv, שמתרענן ב-refresh-sefaria-refs.yml).
 #
-# ב-10/09/2026 הפייפליין השבועי נעצר שלוש פעמים ברצף על טעויות שכולן ניתנות
-# להכרעה כאן: קובץ שנשמר ב-CRLF, ו-ref_1/ref_2 בצורה הקנונית של ספריא במקום
-# בצורה שהמחולל מייצר (פסיק ושני רווחים, ולספרי הזוהר גם index_offsets_by_depth
-# שמוחל על ה-ref האנגלי בלבד). שלוש הבדיקות האלה נוספו כאן בעקבות זה.
+# ב-PR נבדקים רק הקבצים שהוא נגע בהם. בדחיפה ל-main נבדקים כולם: PR-ים מוזגים כאן גם
+# בדחיפה ישירה, והמצב של main הוא מה שהסנכרון השבועי יקבל. ב-26/12/2026 נכנסו כך 788
+# רשומות עם ref_2 ריק.
 
 on:
   pull_request:
@@ -22,12 +21,22 @@ on:
       - '**/links/**_links.json'
       - 'manual_links_sync.json'
       - 'manual_links_packaging.py'
-      - '.github/data/sefaria_he_titles.txt'
-      - '.github/data/sefaria_ref_prefixes.tsv'
-      - '.github/scripts/refresh_sefaria_ref_prefixes.py'
-      - '.github/scripts/test_validate_manual_links_refs.py'
-      - '.github/scripts/validate_manual_links_refs.py'
+      - '.github/data/sefaria_refs.tsv'
+      - '.github/scripts/*sefaria_refs.py'
+      - '.github/scripts/*validate_manual_links_refs.py'
       - '.github/workflows/validate-manual-links-refs.yml'
+      - '.github/workflows/refresh-sefaria-refs.yml'
+  push:
+    branches: [main]
+    paths:
+      - '**/links/**_links.json'
+      - 'manual_links_sync.json'
+      - 'manual_links_packaging.py'
+      - '.github/data/sefaria_refs.tsv'
+      - '.github/scripts/*sefaria_refs.py'
+      - '.github/scripts/*validate_manual_links_refs.py'
+      - '.github/workflows/validate-manual-links-refs.yml'
+      - '.github/workflows/refresh-sefaria-refs.yml'
   workflow_dispatch:
 
 permissions:
@@ -42,8 +51,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      # blobless + sparse: הבדיקה קוראת קובצי links, manual_links_sync.json, מאמת
-      # הקונפיג (שגם גוזר את כותרת היעד) ותצלום הכותרות בלבד — אין צורך בתוכן
+      # blobless + sparse: הבדיקה קוראת קובצי links, הקונפיג וה-lineage, מאמת
+      # הקונפיג (שגם גוזר את כותרת היעד) ותצלום הכתובות בלבד — אין צורך בתוכן
       # הספרים (~10GiB).
       - name: Checkout repository (sparse, blobless)
         uses: actions/checkout@v5
@@ -55,6 +64,7 @@ jobs:
             /.github/scripts/
             /.github/data/
             /manual_links_sync.json
+            /manual_links_lineage.json
             /manual_links_packaging.py
             **/links/
           sparse-checkout-cone-mode: false
@@ -64,17 +74,20 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Validate byte contract, ref shapes and ref_2 ownership
+      - name: Self-test
+        working-directory: .github/scripts
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python3 -m unittest -v test_validate_manual_links_refs test_refresh_sefaria_refs
+
+      - name: Validate the records, their Sefaria side and every ref
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PYTHONIOENCODING: utf-8
         run: |
           set -euo pipefail
-          python3 .github/scripts/test_validate_manual_links_refs.py -v
-          base="${BASE_SHA:-}"
-          if [ -z "$base" ]; then
-            # workflow_dispatch: אין PR base; משווים מול main.
-            git fetch --no-tags origin main
-            base="$(git rev-parse origin/main)"
+          if [ -n "${BASE_SHA:-}" ]; then
+            python3 .github/scripts/validate_manual_links_refs.py --base "$BASE_SHA"
+          else
+            python3 .github/scripts/validate_manual_links_refs.py --all
           fi
-          python3 .github/scripts/validate_manual_links_refs.py --base "$base"

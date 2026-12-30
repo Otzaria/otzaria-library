@@ -3,7 +3,7 @@
 """ולידציה של קבצי הלוואי של ספר: _links.json, _alt_toc.json, _headings.json.
 
   python -X utf8 validate_sidecars.py --links "…/ספר_links.json" --book "…/ספר.txt" \
-         [--target "…/יעד.txt"] [--sefaria-titles .github/data/sefaria_he_titles.txt]
+         [--target "…/יעד.txt"] [--sefaria-titles .github/data/sefaria_refs.tsv]
   python -X utf8 validate_sidecars.py --alt-toc "…/ספר_alt_toc.json" --book "…/ספר.txt"
   python -X utf8 validate_sidecars.py --headings "…/ספר_headings.json" --book "…/ספר.txt"
 
@@ -360,7 +360,7 @@ def main() -> int:
     ap.add_argument("--headings")
     ap.add_argument("--book", help="קובץ הספר (ספר המקור) — מאפשר בדיקת טווחי שורות וכותרות")
     ap.add_argument("--target", help="קובץ ספר היעד — מאפשר בדיקת line_index_2")
-    ap.add_argument("--sefaria-titles", help="נתיב ל-.github/data/sefaria_he_titles.txt")
+    ap.add_argument("--sefaria-titles", help="נתיב ל-.github/data/sefaria_refs.tsv")
     args = ap.parse_args()
 
     if not any([args.links, args.alt_toc, args.headings]):
@@ -370,8 +370,8 @@ def main() -> int:
     target = Path(args.target) if args.target else None
     titles = None
     if args.sefaria_titles:
-        titles = {l.strip() for l in
-                  Path(args.sefaria_titles).read_text(encoding="utf-8").splitlines() if l.strip()}
+        rows = Path(args.sefaria_titles).read_text(encoding="utf-8").splitlines()
+        titles = {row.split("\t")[1] for row in rows if row.startswith("B\t")}
 
     if args.links:
         check_links(Path(args.links), book, target, titles)

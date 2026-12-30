@@ -80,16 +80,19 @@
   בלעדיו: `new_target_ref_required`, והריצה נעצרת לפני בניית ה-DB.
 - מקור ספריא → `ref_1` (`new_source_ref_required`).
 - `ref_2` על יעד שאינו ספריא → `ref_2 side classification changed`.
-- הזיהוי הוא **התאמת מחרוזת מדויקת** של שם היעד מול `.github/data/sefaria_he_titles.txt`.
+- הזיהוי הוא **התאמת מחרוזת מדויקת** של שם היעד מול שורות `B` ב-`.github/data/sefaria_refs.tsv`.
   אין נרמול גרשיים. `רשי על שבת.txt` ≠ `רש"י על שבת.txt` — הראשון נופל בשקט
   ל-`irrelevant` ולעולם לא מתעדכן. כך נוצרו 739 רשומות מתות.
-- הפורמט: ציטוט אנגלי קנוני — `"Shabbat 2a:2"`, `"Rashi on Shabbat 6a:13:1"`,
+- ה-`ref` חייב להיות כתובת שקיימת בספר היעד, תו בתו. הקידומת של כל חלק בספר רשומה בשורות `N`
+  שמתחת לספר, כולל הרווחים שבסופה: `Simlah Chadashah,  1:2` (פסיק ושני רווחים).
+- הפורמט: ציטוט אנגלי — `"Shabbat 2a:2"`, `"Rashi on Shabbat 6a:13:1"`,
   `"Mishneh Torah, Foreign Worship and Customs of the Nations 4:7"`.
   לתלמוד: `.` = עמוד א = `a`, `:` = עמוד ב = `b` (`יבמות ג:, ה` → `Yevamot 3b:5`).
 - `line_index_2` הוא **מטמון מתכלה** של ה-`ref` — כלי הסנכרון השבועי דורס אותו.
 
-שער PR: `.github/workflows/validate-manual-links-refs.yml`. רענון רשימת הכותרות:
-`.github/scripts/refresh_sefaria_he_titles.py <export-root>`.
+השער: `.github/workflows/validate-manual-links-refs.yml`. התצלום מתרענן מעצמו אחרי כל סנכרון שבועי
+(`refresh-sefaria-refs.yml`). בדיקה מקומית לפני commit:
+`python3 .github/scripts/validate_manual_links_refs.py --base HEAD`.
 
 ## 2. `_links.json` — עוגן מילה
 
@@ -180,7 +183,7 @@ python -X utf8 scripts/validate_sidecars.py \
   --links "<repo>/MoreBooks/links/ספר_links.json" \
   --book  "<repo>/MoreBooks/ספרים/אוצריא/…/ספר.txt" \
   --books-root "<repo>" \
-  --sefaria-titles "<repo>/.github/data/sefaria_he_titles.txt"
+  --sefaria-titles "<repo>/.github/data/sefaria_refs.tsv"
 
 python -X utf8 scripts/validate_sidecars.py --alt-toc "…/alt_toc/ספר_alt_toc.json" --book "…/ספר.txt"
 python -X utf8 scripts/validate_sidecars.py --headings "…/links/ספר_headings.json" --book "…/ספר.txt"

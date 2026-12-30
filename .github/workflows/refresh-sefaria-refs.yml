@@ -1,0 +1,138 @@
+name: Refresh Sefaria refs snapshot
+
+# מרענן את .github/data/sefaria_refs.tsv, התצלום ש-validate-manual-links-refs.yml בודק מולו.
+#
+# הסנכרון השבועי דוחף ל-main את manual_links_lineage.json עם תג הייצוא החדש, והדחיפה הזאת
+# מפעילה את הריצה. כשהתג לא השתנה (עדכון lineage ידני) הריצה מסתיימת מיד.
+# עד שהתצלום מתרענן הבדיקה רק מזהירה על מה שהוא לבדו רואה, ואינה מכשילה.
+# הקומיט נדחף עם GITHUB_TOKEN, ולכן אינו מפעיל workflows אחרים.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'manual_links_lineage.json'
+      - '.github/scripts/refresh_sefaria_refs.py'
+      - '.github/workflows/refresh-sefaria-refs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-sefaria-refs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SNAPSHOT: .github/data/sefaria_refs.tsv
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout main (sparse, blobless)
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          lfs: false
+          filter: blob:none
+          sparse-checkout: |
+            /.github/scripts/
+            /.github/data/
+            /ForDB/sefaria_author_changes.csv
+            /manual_links_lineage.json
+            /manual_links_sync.json
+            /manual_links_packaging.py
+            **/links/
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Compare the snapshot with the lineage
+        id: need
+        run: |
+          set -euo pipefail
+          tag="$(jq -er '.sefaria.tag' manual_links_lineage.json)"
+          tool="$(jq -er '.seforim_tool_commit' manual_links_lineage.json)"
+          [[ "$tag" =~ ^[A-Za-z0-9._-]+$ && "$tool" =~ ^[0-9a-f]{40}$ ]]
+          have="$(awk -F'\t' '$1 == "#sefaria_tag" {print $2; exit}' "$SNAPSHOT" || true)"
+          echo "snapshot: ${have:-none}; lineage: $tag"
+          {
+            echo "tag=$tag"
+            echo "tool=$tool"
+            if [[ "$have" == "$tag" && "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then echo "stale=false"; else echo "stale=true"; fi
+          } >> "$GITHUB_OUTPUT"
+
+      # רשימות החסימה והגרסאות המועדפות, מאותו קומיט שהרענון השבועי רץ בו.
+      - name: Checkout the reader's book lists
+        if: steps.need.outputs.stale == 'true'
+        uses: actions/checkout@v5
+        with:
+          repository: Otzaria/SeforimLibrary
+          ref: ${{ steps.need.outputs.tool }}
+          path: seforim-library
+          filter: blob:none
+          sparse-checkout: generator/sefariasqlite/src/jvmMain/resources
+          persist-credentials: false
+
+      - name: Download and verify the export
+        if: steps.need.outputs.stale == 'true'
+        env:
+          TAG: ${{ steps.need.outputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/parts" "$RUNNER_TEMP/export"
+          mapfile -t parts < <(jq -er '.sefaria.archive.parts[].name' manual_links_lineage.json)
+          cd "$RUNNER_TEMP/parts"
+          for part in "${parts[@]}"; do
+            gh release download "$TAG" -R Otzaria/SefariaExport -p "$part"
+          done
+          cat -- "${parts[@]}" > ../export.tar.zst
+          rm -- "${parts[@]}"
+          expected="$(jq -er '.sefaria.archive.sha256' "$GITHUB_WORKSPACE/manual_links_lineage.json")"
+          echo "$expected  ../export.tar.zst" | sha256sum --check
+          tar --zstd -xf ../export.tar.zst -C ../export --exclude='*/links/*'
+
+      - name: Rebuild the snapshot and prove it against every packaged links file
+        if: steps.need.outputs.stale == 'true'
+        env:
+          TAG: ${{ steps.need.outputs.tag }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          set -euo pipefail
+          mapfile -t schemas < <(find "$RUNNER_TEMP/export" -maxdepth 4 -type d -name schemas)
+          [[ ${#schemas[@]} -eq 1 ]]
+          python3 .github/scripts/refresh_sefaria_refs.py "$(dirname "${schemas[0]}")" \
+            --seforim-library seforim-library --tag "$TAG"
+          # הרענון השבועי כבר פתר את כל הרשומות מול הייצוא הזה, ולכן כשל כאן הוא תצלום שגוי
+          # (או קישור שבור שנדחף מאז), ואין לשמור אותו בשקט.
+          python3 .github/scripts/validate_manual_links_refs.py --all
+
+      - name: Commit the snapshot to main
+        if: steps.need.outputs.stale == 'true'
+        env:
+          TAG: ${{ steps.need.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "$SNAPSHOT" "$RUNNER_TEMP/snapshot.tsv"
+          for attempt in 1 2 3 4 5; do
+            cp "$RUNNER_TEMP/snapshot.tsv" "$SNAPSHOT"
+            git add -- "$SNAPSHOT"
+            if git diff --cached --quiet; then
+              echo "The snapshot on main is already current."
+              exit 0
+            fi
+            git commit -q -m "chore(manual-links): refresh Sefaria refs snapshot $TAG"
+            if git push origin HEAD:refs/heads/main; then exit 0; fi
+            echo "::warning::push $attempt/5 failed; retrying on the current main"
+            sleep $((attempt * 5))
+            git fetch --no-tags --depth=1 origin refs/heads/main
+            git reset -q --hard FETCH_HEAD
+          done
+          echo "::error::could not push the refreshed snapshot after 5 attempts"
+          exit 1
