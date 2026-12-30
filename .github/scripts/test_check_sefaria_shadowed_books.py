@@ -200,7 +200,35 @@ class CommandLineTest(unittest.TestCase):
             "--built-export-titles", str(self.data / "built.json"),
         )
         self.assertEqual(code, 1)
-        self.assertIn("the newest Sefaria export adds a book titled 'אחר'", out)
+        self.assertIn("a Sefaria book titled 'אחר' is not in the built DB yet", out)
+
+    def registry(self, *books, total=None):
+        path = self.data / "registry.tsv"
+        lines = [f"B\t{en}\t{he}\t{missing}\nE\tEd\tsrc\t0\tab12\n" for en, he, missing in books]
+        count = len(books) if total is None else total
+        path.write_text(f"# כותרת\n{''.join(lines)}TOTAL\t{count}\t{len(books)}\n", encoding="utf-8")
+        return "--sefaria-registry", str(path)
+
+    def test_an_approved_book_that_is_not_built_yet_fails(self):
+        self.baseline.write_text(gate.BASELINE_HEADER, encoding="utf-8")
+        code, out = self.run_check(["ישן"], *self.registry(("X", "ישן", ""), ("Y", "אחר", "")))
+        self.assertEqual(code, 1)
+        self.assertIn("a Sefaria book titled 'אחר' is not in the built DB yet", out)
+        blacklist = self.data / "books_blacklist.txt"
+        blacklist.write_text("Y\n", encoding="utf-8")
+        code, out = self.run_check(
+            ["ישן"], *self.registry(("X", "ישן", ""), ("Y", "אחר", "")), "--sefaria-books-blacklist", str(blacklist))
+        self.assertEqual(code, 0, out)
+
+    def test_a_registered_book_that_left_sefaria_covers_nothing(self):
+        self.baseline.write_text(gate.BASELINE_HEADER, encoding="utf-8")
+        code, out = self.run_check(["ישן"], *self.registry(("X", "ישן", ""), ("Y", "אחר", "2026-12-29")))
+        self.assertEqual(code, 0, out)
+
+    def test_a_truncated_registry_is_an_error(self):
+        self.baseline.write_text(gate.BASELINE_HEADER, encoding="utf-8")
+        for arguments in (self.registry(("X", "ישן", ""), total=2), self.registry()):
+            self.assertEqual(self.run_check(["ישן"], *arguments)[0], 2)
 
     def test_next_build_books_blacklist_uncovers_the_file(self):
         self.baseline.write_text(gate.BASELINE_HEADER, encoding="utf-8")

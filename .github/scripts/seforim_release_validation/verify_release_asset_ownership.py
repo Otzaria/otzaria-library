@@ -25,8 +25,8 @@ from validate_build_provenance import full_db_asset_forms, full_db_asset_name, L
 
 SHA64 = re.compile(r"[0-9a-f]{64}")
 ANNOUNCE_ASSET = "library-changes.md"
-# Mirrors build-library-index.yml INDEX_ARCHIVE / PROVENANCE_ASSET and index_handoff.sh's catalog
-# (library_index_slots.py names the slots the same way).
+# Mirrors build-library-index.yml INDEX_ARCHIVE / PROVENANCE_ASSET (library_index_slots.py names the
+# slots the same way), and the source catalog published beside the indexes before otzaria_search.
 INDEX_STEM = "otzaria-library-index"
 INDEX_ARCHIVE = f"{INDEX_STEM}.tar.zst"
 INDEX_PROVENANCE = f"{INDEX_STEM}.provenance.json"

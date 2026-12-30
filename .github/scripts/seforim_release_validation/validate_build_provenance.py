@@ -50,6 +50,8 @@ V6_KEYS = V5_KEYS | {"private_books"}
 # v7 records the acronymizer release this run resolved (acronyms follow its latest on
 # purpose) and the allocator seed asset; private_books is present only for a private build.
 V7_KEYS = V5_KEYS | {"acronymizer", "allocator_seed"}
+# Optional v7 inputs, each present only for a build that used it.
+V7_OPTIONAL_KEYS = {"private_books", "fixed_page_editions", "fixed_page_allow_regression", "sefaria_selection"}
 PRIVATE_REPO = re.compile(r"[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}")
 IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,127}")
 LEGACY_FULL_DB_ASSET = "seforim.db.zst"
@@ -77,8 +79,8 @@ def load(path: Path) -> dict:
     if type(version) is not int or version not in (1, 2, 3, 4, 5, 6, 7):
         raise ValueError("schema_version must be integer 1, 2, 3, 4, 5, 6 or 7")
     expected_keys = {1: V1_KEYS, 2: V2_KEYS, 3: V3_KEYS, 4: V4_KEYS, 5: V5_KEYS, 6: V6_KEYS, 7: V7_KEYS}[version]
-    if version == 7 and "private_books" in value:
-        expected_keys = V7_KEYS | {"private_books"}
+    if version == 7:
+        expected_keys = V7_KEYS | (V7_OPTIONAL_KEYS & set(value))
     if set(value) != expected_keys:
         raise ValueError("unknown build provenance key set")
     canonical = json.dumps(
@@ -175,6 +177,28 @@ def validate(value: dict) -> None:
             raise ValueError("invalid private_books.tag")
         if not isinstance(private["asset_sha256"], str) or not SHA64.fullmatch(private["asset_sha256"]):
             raise ValueError("invalid private_books.asset_sha256")
+    if "fixed_page_editions" in value:
+        editions = value["fixed_page_editions"]
+        if not isinstance(editions, dict) or set(editions) != {"repo", "tag", "commit"}:
+            raise ValueError("fixed_page_editions must carry exactly repo, tag and commit")
+        if not isinstance(editions["repo"], str) or not PRIVATE_REPO.fullmatch(editions["repo"]):
+            raise ValueError("invalid fixed_page_editions.repo")
+        if not isinstance(editions["tag"], str) or not TAG.fullmatch(editions["tag"]):
+            raise ValueError("invalid fixed_page_editions.tag")
+        if not isinstance(editions["commit"], str) or not re.fullmatch(r"[0-9a-f]{40}", editions["commit"]):
+            raise ValueError("invalid fixed_page_editions.commit")
+    if "fixed_page_allow_regression" in value:
+        allowed = value["fixed_page_allow_regression"]
+        if not isinstance(allowed, str) or not re.fullmatch(r"[A-Za-z0-9._-]+(,[A-Za-z0-9._-]+)*", allowed):
+            raise ValueError("invalid fixed_page_allow_regression")
+    if "sefaria_selection" in value:
+        selection = value["sefaria_selection"]
+        if not isinstance(selection, dict) or set(selection) != {"commit", "lists_sha256"}:
+            raise ValueError("sefaria_selection must carry exactly commit and lists_sha256")
+        if not isinstance(selection["commit"], str) or not SHA40.fullmatch(selection["commit"]):
+            raise ValueError("invalid sefaria_selection.commit")
+        if not isinstance(selection["lists_sha256"], str) or not SHA64.fullmatch(selection["lists_sha256"]):
+            raise ValueError("invalid sefaria_selection.lists_sha256")
     assets = value["assets"]
     if not isinstance(assets, list) or not assets:
         raise ValueError("assets must be a non-empty array")
