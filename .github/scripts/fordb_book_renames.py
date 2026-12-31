@@ -466,7 +466,8 @@ class JsonTarget:
 #   ForDB/all_metadata.json  - SeedAllMetadata (שנת/מקום דפוס), לפי title.
 #   metadata.json            - Generator.loadMetadata (מחבר, תיאור), לפי שם הקובץ הגולמי.
 #   all_metadata_with_file_paths.json - הרשימה הקנונית של המאמת עצמו (לא מגיע ל-DB).
-#   book_banners / book_protection - טבלאות book_banner / book_protection, לפי מקור + bookName.
+#   book_banners / book_protection / partial_books - טבלאות book_banner / book_protection / book_partial,
+#                              לפי מקור + bookName.
 #   book_base_texts             - seedAllMetadata (book_base_text). רק bookName מיושר, בלי drop_superseded (כמה בסיסים לספר);
 #                                 baseBookName נבדק במאמת, ושם בסיס שהשתנה מפיל אותו גם ב--fix.
 #   book_order                  - book.orderIndex לספר במדף, לפי book.title ונתיב המדף. בלי drop_superseded
@@ -490,6 +491,7 @@ CSV_TARGETS = (
     CsvTarget("ForDB/sefaria_metadata_changes.csv", "title", "db", False),
     CsvTarget("ForDB/book_banners.csv", "bookName", "db", False, "sourceName"),
     CsvTarget("ForDB/book_protection.csv", "bookName", "db", False, "sourceName"),
+    CsvTarget("ForDB/partial_books.csv", "bookName", "db", False, "sourceName"),
 )
 JSON_TARGETS = (
     JsonTarget("ForDB/all_metadata.json", "title", "db"),

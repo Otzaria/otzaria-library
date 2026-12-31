@@ -1050,6 +1050,58 @@ class SourceScopedTablesTest(FixtureTestCase):
         self.assertEqual(code, 0, output)
 
 
+class PartialBooksRowsTest(FixtureTestCase):
+    """partial_books.csv through the real validator: every row names one existing book."""
+
+    PATH = "ForDB/partial_books.csv"
+
+    def write_rows(self, *rows):
+        self.repo.write({self.PATH: scoped_csv(["sourceName", "bookName"], rows)})
+        return self.repo.commit("ספרים חלקיים")
+
+    def assertFails(self, *reasons):
+        code, output = self.repo.run_validator()
+        self.assertEqual(code, 1, output)
+        for reason in (self.PATH, *reasons):
+            self.assertIn(reason, output)
+
+    def test_a_header_only_file_and_books_of_any_public_source_pass(self):
+        for rows in ([], [["MoreBooks", OTHER], [ONYOURWAY, OLD], ["Sefaria", SEFARIA_ONLY]]):
+            with self.subTest(rows=rows):
+                self.write_rows(*rows)
+                code, output = self.repo.run_validator()
+                self.assertEqual(code, 0, output)
+                self.assertNotIn(f"::warning::{self.PATH}", output)
+
+    def test_a_row_that_names_no_single_book_fails(self):
+        self.write_rows(["MoreBooks", "ספר שאינו קיים"])
+        self.assertFails("שורה 2: 'ספר שאינו קיים'", "אין ספר כזה במקור MoreBooks")
+        self.write_rows([ONYOURWAY, OTHER])
+        self.assertFails(f"אין ספר כזה במקור {ONYOURWAY}")
+        self.write_rows(["Sefaria", OTHER])
+        self.assertFails("אין ספר כזה במקור Sefaria")
+        self.write_rows(["MoreBooks", ""])
+        self.assertFails("אי אפשר לסמן מקור שלם")
+        self.write_rows(["MoreBooks", OTHER], ["MoreBooks", OTHER])
+        self.assertFails("שורה 3", "הספר כבר רשום בשורה 2")
+
+    def test_a_source_outside_this_repo_only_warns(self):
+        self.write_rows(["PrivateBooks", "ספר פרטי"])
+        code, output = self.repo.run_validator()
+        self.assertEqual(code, 0, output)
+        self.assertIn(f"::warning::{self.PATH}", output)
+
+    def test_a_rename_follows_the_row_of_its_own_source(self):
+        base = self.write_rows([ONYOURWAY, OLD], ["MoreBooks", OTHER])
+        rename_incident(self.repo)
+        code, output = self.repo.run_validator("--rename-base", base)
+        self.assertEqual(code, 0, output)
+        code, output = self.repo.run_validator("--fix", "--rename-base", base)
+        self.assertEqual(code, 0, output)
+        self.assertEqual(csv_rows(self.repo.read(self.PATH))[1:], [[ONYOURWAY, NEW], ["MoreBooks", OTHER]])
+        self.assertIn(self.PATH, self.repo.touched())
+
+
 class SparsePartialCloneTest(unittest.TestCase):
     """The workflow's checkout: blobless, sparse (ForDB + scripts only), history available.
 
