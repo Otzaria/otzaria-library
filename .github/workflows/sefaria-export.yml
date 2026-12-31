@@ -378,6 +378,25 @@ jobs:
           python links.py
           python folder_metadata.py
 
+      - name: Gate - hold new or substantially changed books until approved
+        run: |
+          set -uo pipefail
+          D="sefariaToOtzaria/סקריפטים/from_export"
+          python "$D/sefaria_gate.py" \
+            --old "${SEFARIA_TO_OTZARIA_PATH}/sefaria_export/ספרים/אוצריא" \
+            --new "${SEFARIA_TO_OTZARIA_PATH}/new_books/אוצריא" \
+            --meta "${SEFARIA_TO_OTZARIA_PATH}/סקריפטים/books_metadata.json" \
+            --lists "$D" \
+            --approved "$D/approved_sefaria.json" \
+            --out "${RUNNER_TEMP}/sefaria_gate" \
+            --prune || test $? -eq 3
+
+      - name: Upload gate alert
+        uses: actions/upload-artifact@v4
+        with:
+          name: sefaria-gate-alert
+          path: ${{ runner.temp }}/sefaria_gate
+
       # Move converted files to sefaria_export
       - name: Move converted files to sefaria_export
         run: |
