@@ -176,6 +176,10 @@ CSV לפי RFC-4180 ב־UTF-8, עם שורת כותרת:
 כי מקור ממאגר פרטי מצטרף רק בזמן הבנייה (והמחולל נכשל על מקור שלא נמצא). שינוי שם של קובץ ספר
 מתעדכן בשני הקבצים אוטומטית, רק בשורות של אותו מקור.
 
+`partial_books.csv` (`sourceName,bookName`) מסמן ספר שיש בו רק חלק מהחיבור, ונטען באותו שלב (`seedBookNotices`) לטבלה
+`book_partial`. ההבדלים מההגנה: `bookName` ריק או שורה כפולה הם שגיאה, ושורת `Sefaria` נבדקת מול השמות החיים של ספריא.
+המחולל מקבל ארכיון ישן בלי הקובץ, אבל `fordb_archive.py` דורש אותו כאן. הסבר לעורך: [ForDB/README.md](ForDB/README.md).
+
 `הערות על X` עשוי להישאר ספר עצמאי ב־DB: המחולל ממזג קובץ הערות (גם `הערות על חברותא…`) רק
 כשהקישורים מלאים והתוכן בטוח למיזוג. בדיקת השמות המוקדמת אינה מסיקה
 מיזוג מהכותרת. `seedBookNotices` מתאים את השורות לספרים ב־DB הסופי, אחרי המיזוג ושינויי
@@ -211,7 +215,7 @@ CSV לפי RFC-4180 ב־UTF-8, עם שורת כותרת:
 שם. ב־push ל־main ה־CI (`validate-fordb-book-names.yml`, [fordb_book_renames.py](.github/scripts/fordb_book_renames.py))
 עוקב אחרי זה בעצמו: לכל קובץ `.txt` נארז ששונה בשמו מאז הריצה המוצלחת האחרונה, הוא
 מחליף את השם הישן בחדש ב־`book_info.csv` (כל השורות של הספר), `book_moves.csv`, `book_order.csv`, `shelf_leading_books.csv`, `unlisted_books.csv`, `commentator_collective_titles.csv`, `book_base_texts.csv` (עמודת `bookName`),
-`sefaria_metadata_changes.csv`, `book_banners.csv` ו־`book_protection.csv` (רק באותו מקור),
+`sefaria_metadata_changes.csv`, `book_banners.csv`, `book_protection.csv` ו־`partial_books.csv` (רק באותו מקור),
 `ForDB/all_metadata.json`, `metadata.json`, `all_metadata_with_file_paths.json`, ובשורשי ה־links הנארזים (שם קובץ ה־`_links.json`,
 `path_2`, ו־`heRef_2` כשהוא מתחיל בשם). שינוי שמשנה רק גרשיים (`הבח` → `הב”ח`) מתוקן
 באיות ה־DB.

@@ -261,6 +261,43 @@ class SourceScopedNoticeTest(unittest.TestCase):
         self.assertEqual(errors[0][1], "0")
 
 
+class PartialBooksTest(unittest.TestCase):
+    """partial_books.csv: one existing book per row, never a whole source."""
+
+    def check(self, text):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "partial_books.csv")
+            if text is not None:
+                with open(path, "w", encoding="utf-8", newline="") as handle:
+                    handle.write(text)
+            return validator.check_partial_rows(path)
+
+    def test_a_missing_file_a_bare_header_and_distinct_rows_are_valid(self):
+        for text in (None, '"sourceName","bookName"\n', "sourceName,bookName\nMoreBooks,א\nKSK,א\nMoreBooks,ב\n"):
+            with self.subTest(text=text):
+                self.assertEqual(self.check(text), [])
+
+    def test_a_wrong_header_an_empty_name_and_a_repeated_row_fail(self):
+        self.assertEqual(self.check("bookName,sourceName\n")[0][0], "כותרת")
+        self.assertEqual(self.check("sourceName,bookName,level\n")[0][0], "כותרת")
+        for row in ("MoreBooks,", 'MoreBooks," "', ",א"):
+            with self.subTest(row=row):
+                (error,) = self.check(f"sourceName,bookName\n{row}\n")
+                self.assertEqual(error[0], "שורה 2")
+                self.assertIn("אי אפשר לסמן מקור שלם", error[2])
+        (error,) = self.check("sourceName,bookName\nMoreBooks,א\nKSK,א\nMoreBooks,א\n")
+        self.assertEqual(error, ("שורה 4", ["MoreBooks", "א"], "הספר כבר רשום בשורה 2"))
+
+    def test_sefaria_titles_join_the_sources_after_book_renames(self):
+        self.assertEqual(validator.with_sefaria_titles({"KSK": {}}, None, []), {"KSK": {}})
+        titles = validator.with_sefaria_titles({"KSK": {}}, {'שם "ישן"', "אחר"}, [(1, 'שם "ישן"', "שם חדש")])
+        self.assertEqual(titles, {"KSK": {}, "Sefaria": {"שם חדש": {"שם חדש"}, "אחר": {"אחר"}}})
+
+    def test_the_committed_file_is_valid(self):
+        self.assertTrue(os.path.exists(validator.PARTIAL_BOOKS))
+        self.assertEqual(validator.check_partial_rows(validator.PARTIAL_BOOKS), [])
+
+
 class OptionalCommentatorTitlesTest(unittest.TestCase):
     PATH = "ForDB/commentator_collective_titles.csv"
     HEADERS = {

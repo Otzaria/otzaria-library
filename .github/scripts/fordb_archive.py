@@ -52,6 +52,8 @@ SHIPPED = frozenset({
     "ForDB/gemara_daf_alt_toc.csv",
     # תוכן עניינים חלופי מסמנים שבתוך הטקסט ([רמז X]); קובץ חסר = אין כללים.
     "ForDB/inline_marker_alt_toc.csv",
+    # ספר שיש בו רק חלק מהחיבור (book_partial); קובץ חסר = אין ספר מסומן.
+    "ForDB/partial_books.csv",
     "ForDB/sefaria_author_changes.csv",
     "ForDB/sefaria_category_changes.csv",
     "ForDB/sefaria_metadata_changes.csv",
