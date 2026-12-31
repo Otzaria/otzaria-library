@@ -708,6 +708,7 @@ author	הפלאה שבערכין	רבי חיים רבינוביץ	PR #346
 author	הקדמה לחידושי אגדות	רבי שמואל אליעזר איידלס [המהרש"א]	PR kinui-rabbenu-2026-10-25
 author	הקדמת המלאכת שלמה למשנה	רבי שלמה עדני	PR #202
 author	הקדמת הרמבם למסכת מנחות	רבנו משה בן מימון [הרמב"ם]	PR #346
+author	הקדמת עין יעקב	רבי יעקב בן חביב	PR shemot-mechabrim-1733
 author	הקשורים ליעקב ד - פסח גדול	רבי יעקב ב"ר צבי [היעב"ץ] עמדין	PR kinui-rabbenu-2026-10-25
 author	הר בשן	הרב שמעון נתן נטע [האדמו"ר מללוב בני ברק]	PR shemot-tikun-2026-10-25
 author	הר המור	רבי רחמים ניסים משה רבי	PR #346
@@ -3835,6 +3836,7 @@ line2	wikisourceToOtzaria/ספרים/אוצריא/הלכה/אחרונים/מוע
 line2	wikisourceToOtzaria/ספרים/אוצריא/הלכה/ספרי מצוות/קרבן אליהו.txt	רבי אליהו הכהן האיתמרי	PR #202
 line2	wikisourceToOtzaria/ספרים/אוצריא/הלכה/ראשונים/צוואת רבי יהודה החסיד.txt	רבנו יהודה ב"ר שמואל החסיד	PR #234
 line2	wikisourceToOtzaria/ספרים/אוצריא/הלכה/שולחן ערוך/מפרשים/מקור חיים/טור ברקת - הלכות סוכה, לולב, חנוכה ומגילה.txt	רבי חיים הכהן מארם צובה	PR #355
+line2	wikisourceToOtzaria/ספרים/אוצריא/מדרש/אגדה/הקדמת עין יעקב.txt	רבי יעקב בן חביב	PR shemot-mechabrim-1733
 line2	wikisourceToOtzaria/ספרים/אוצריא/משנה/אחרונים/מלאכת שלמה/הקדמת המלאכת שלמה למשנה.txt	רבי שלמה עדני	PR #202
 line2	wikisourceToOtzaria/ספרים/אוצריא/משנה/ראשונים/מאירי/מאירי על משנה חלה.txt	רבנו מנחם לבית מאיר [המאירי]	PR shemot-tikun-2026-10-25
 line2	wikisourceToOtzaria/ספרים/אוצריא/משנה/ראשונים/מאירי/מאירי על משנה מידות.txt	רבנו מנחם לבית מאיר [המאירי]	PR shemot-tikun-2026-10-25
@@ -3935,6 +3937,7 @@ sefaria_author	בצלאל בן אברהם אשכנזי	רבי בצלאל אשכ�
 sefaria_author	ברוך בן יצחק מוורמיזא	רבנו ברוך מוורמיזא	PR #346
 sefaria_author	ברוך פרנקל תאומים	רבי ברוך תאומים-פרנקל	PR #234
 sefaria_author	ברוך תאומים-פרנקל	רבי ברוך תאומים-פרנקל	PR #202
+sefaria_author	גרשום בן יהודה	רבנו גרשום ב"ר יהודה [מאור הגולה]	PR shemot-mechabrim-1733
 sefaria_author	גרשון חנוך העניך ליינר	רבי גרשון חנוך העניך ליינר מראדזין	PR #346
 sefaria_author	דב בער ממזריטש	רבי דב בער ממזריטש	PR #202
 sefaria_author	דב בער שניאורי	רבי דב בער שניאורי	PR #202
@@ -4029,12 +4032,14 @@ sefaria_author	יוסף רוזין	רבי יוסף רוזין	PR #202
 sefaria_author	יוסף שאול נתנזון	רבי יוסף שאול נתנזון	PR #202
 sefaria_author	יחזקאל לנדא	רבי יחזקאל לנדא	PR #202
 sefaria_author	יחזקאל פנט	רבי יחזקאל פנט	PR #202
+sefaria_author	יחיאל הלפרין	רבי יחיאל היילפרין	PR shemot-mechabrim-1733
 sefaria_author	יעקב (יאקב) נאומבורג	רבי יעקב נאומבורג	PR #202
 sefaria_author	יעקב אטלינגר	רבי יעקב אטלינגר	PR #202
 sefaria_author	יעקב בן אשר	רבנו יעקב ב"ר אשר	PR shemot-tikun-2026-10-25
 sefaria_author	יעקב בן חננאל סקילי	רבנו יעקב ב"ר חננאל סקילי	PR shemot-tikun-2026-10-25
 sefaria_author	יעקב בן יעקב משה מליסא	רבי יעקב לורברבוים מליסא	PR #346
 sefaria_author	יעקב בן יצחק אשכנזי	רבי יעקב אשכנזי	PR #346
+sefaria_author	יעקב בן שלמה אבן חביב	רבי יעקב בן חביב	PR shemot-mechabrim-1733
 sefaria_author	יעקב דוד וילובסקי	רבי יעקב דוד ב"ר זאב [הרידב"ז] וילובסקי	PR kinui-rabbenu-2026-10-25
 sefaria_author	יעקב הלוי ממרויש	רבנו יעקב הלוי ממרויש	PR #202
 sefaria_author	יעקב וייל	רבנו יעקב וייל [מהרי"ו]	PR #346
@@ -4090,6 +4095,7 @@ sefaria_author	ישראל משקלוב	רבי ישראל משקלוב	PR #346
 sefaria_author	ישראל סלנטר	רבי ישראל מסלנט	PR #346
 sefaria_author	יששכר בער	רבי יששכר בער	PR #202
 sefaria_author	יששכר בער איילנבורג	רבי יששכר בר איילנבורג	PR #346
+sefaria_author	לוי בן חביב	רבי לוי בן חביב	PR shemot-mechabrim-1733
 sefaria_author	לוי יצחק מברדיצ'ב	רבי לוי יצחק מברדיצ'ב	PR #202
 sefaria_author	מאיר בן יחזקאל אבן גבאי	רבנו מאיר אבן גבאי	PR #346
 sefaria_author	מאיר בן יצחק שליח צבור	רבי מאיר שליח צבור	PR #346
@@ -4107,6 +4113,7 @@ sefaria_author	מהר"ם פדובה	רבי מאיר קצנלנבוגן [מהר"�
 sefaria_author	מהרש"א	רבי שמואל אליעזר איידלס [המהרש"א]	PR kinui-rabbenu-2026-10-25
 sefaria_author	מהרש"ל	רבי שלמה לוריא [המהרש"ל]	PR #346
 sefaria_author	מנחם אבן סרוק	רבי מנחם אבן סרוק	PR #202
+sefaria_author	מנחם בן שלמה	רבנו מנחם ב"ר שלמה	PR shemot-mechabrim-1733
 sefaria_author	מנחם מאנדל קרנגל	רבי מנחם מאנדל קרנגל	PR #202
 sefaria_author	מנחם מנדל אוירבך	רבי מנחם מנדל אוירבך	PR #202
 sefaria_author	מנחם מנדל מוויטבסק	רבי מנחם מנדל מוויטבסק	PR #202
@@ -4124,6 +4131,7 @@ sefaria_author	מרדכי ליינר	רבי מרדכי יוסף ליינר מא�
 sefaria_author	מרקוס הורוביץ	רבי מרקוס הורוביץ	PR #202
 sefaria_author	משה אהרן בן אברהם חיים וייס	הרב משה אהרן וייס	PR #346
 sefaria_author	משה בן יעקב מקוצי	רבנו משה מקוצי	PR #346
+sefaria_author	משה בן יצחק יהודה	רבי משה ב"ר יצחק יהודה לימא	PR shemot-mechabrim-1733
 sefaria_author	משה בן ישראל איסרליש	רבנו משה איסרליש [הרמ"א]	PR kinui-rabbenu-2026-10-25
 sefaria_author	משה בן מכיר	רבי משה בן מכיר	PR #202
 sefaria_author	משה בן נפתלי הירש רבקש	רבי משה רבקש	PR #346
@@ -4136,6 +4144,7 @@ sefaria_author	משה מטראני	רבי משה ב"ר יוסף מטראני [ה
 sefaria_author	משה מרגלית	רבי משה מרגלית	PR #202
 sefaria_author	משה סופר	רבי משה סופר	PR #346
 sefaria_author	משה קורדובירו	רבי משה קורדובירו [הרמ"ק]	PR #346
+sefaria_author	משה קטן	הרב משה קטן	PR shemot-mechabrim-1733
 sefaria_author	משה שמואל גלזנר	רבי משה שמואל גלזנר	PR #346
 sefaria_author	משה שמואל הורוויץ	רבי משה שמואל הורוויץ מווילנא	PR #202
 sefaria_author	נחום אש	רבי נחום אש	PR #202
