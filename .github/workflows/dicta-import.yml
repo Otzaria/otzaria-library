@@ -173,6 +173,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: dicta-plan
+          overwrite: true
           path: |
             ${{ runner.temp }}/plan.json
             ${{ runner.temp }}/fp/library_fp.dat
