@@ -35,6 +35,8 @@ sefariaToOtzaria/.../otzaria/utils.py):
     מאותו מקור - בהגנה שגיאה, בבאנר אזהרה. כותרת 'הערות על X' לבדה אינה מעידה על מיזוג;
     ההכרעה מול הספרים שנותרו ב-DB נעשית במחולל אחרי המיזוג ושינויי השמות.
     sourceName שאינו מקור במאגר (מאגר פרטי) הוא אזהרה בלבד.
+  * partial_books.csv: כמו book_protection, אבל לספר יחיד: bookName ריק ושורה כפולה הם שגיאה,
+    ושורת Sefaria נבדקת מול השמות החיים של ספריא.
   * divine_name_overrides: כל שורה חייבת להיות מובנת כמו ב-DivineNameOverrides.parse,
     כי שורה אחת שאינה מובנת, או קובץ חסר, מפילים את הבנייה.
   * sefaria_category_changes.csv: נתיב חייב להשתמש בשם הקטגוריה אחרי category_renames.csv
@@ -123,6 +125,8 @@ FORDB_METADATA = os.path.join(FORDB, "all_metadata.json")
 # באנר / הגנה לפי sourceName + bookName (ריק = כל ספרי המקור). שניהם אופציונליים.
 BOOK_BANNERS = os.path.join(FORDB, "book_banners.csv")
 BOOK_PROTECTION = os.path.join(FORDB, "book_protection.csv")
+# ספרים שיש בהם רק חלק מהחיבור, ספר בכל שורה (sourceName + bookName).
+PARTIAL_BOOKS = os.path.join(FORDB, "partial_books.csv")
 # פסוקים שבהם שם הוא קודש/חול, לטבלת line_divine_name. חובה.
 DIVINE_NAME_OVERRIDES = os.path.join(FORDB, "divine_name_overrides.csv")
 # שינוי שמות קטגוריות (נוצל במיזוג עצים, כמו «מילונים וספרי יעץ» ← «ספרות עזר») ותיאורי המדפים.
@@ -396,9 +400,41 @@ def packaged_titles_by_source(rename_pairs):
     return by_source
 
 
+def with_sefaria_titles(by_source, live_titles, rename_pairs):
+    """packaged_titles_by_source בתוספת המקור Sefaria, לפי הכותרות החיות ואחרי book_renames.csv."""
+    if not live_titles:
+        return by_source
+    renamed = {old: new for _line, old, new in rename_pairs}
+    sefaria = {}
+    for title in live_titles:
+        final = renamed.get(title, title)
+        sefaria.setdefault(sanitize_title(final), set()).add(final)
+    return {**by_source, "Sefaria": sefaria}
+
+
+def check_partial_rows(path):
+    """מה ש-parsePartialBooks של המחולל דוחה: כותרת אחרת, תא ריק ושורה כפולה. מחזיר [(מזהה, ערך, סיבה)]."""
+    if not os.path.exists(path):
+        return []
+    header, rows = read_csv_rows(path, has_header=True)
+    if header != ["sourceName", "bookName"]:
+        return [("כותרת", header, "הכותרת חייבת להיות sourceName,bookName")]
+    errors, seen = [], {}
+    for line_no, row in enumerate(rows, start=2):
+        if not row:
+            continue
+        identifier = f"שורה {line_no}"
+        if not all(value.strip() for value in row):
+            errors.append((identifier, row, "חובה לכתוב גם מקור וגם שם ספר; אי אפשר לסמן מקור שלם"))
+        elif tuple(row) in seen:
+            errors.append((identifier, row, f"הספר כבר רשום בשורה {seen[tuple(row)]}"))
+        seen.setdefault(tuple(row), line_no)
+    return errors
+
+
 def check_source_scoped_rows(path, by_source, pending_renames, value_column=None, shared_with=None):
     """
-    בודק את שורות book_banners.csv / book_protection.csv. מחזיר
+    בודק את שורות book_banners.csv / book_protection.csv / partial_books.csv. מחזיר
     (שגיאות, שורות ספר שלא נמצאו, מקורות שאינם במאגר) - כל אחת [(מזהה, ערך, סיבה)].
     shared_with: עמודה שערך value_column מזהה. שורות עם אותו ערך (id) חייבות לשאת אותו
     טקסט בדיוק, כמו ב-parseBookBanners של המחולל.
@@ -414,7 +450,7 @@ def check_source_scoped_rows(path, by_source, pending_renames, value_column=None
     s_idx, b_idx = col_index(header, "sourceName"), col_index(header, "bookName")
     v_idx = col_index(header, value_column) if value_column else None
     t_idx = col_index(header, shared_with) if shared_with else None
-    sources = known_sources()
+    sources = known_sources() | set(by_source)
     errors, unresolved, foreign = [], [], []
     first_row_of_value = {}  # value -> (שורה ראשונה, הטקסט שלה)
     for line_no, row in enumerate(rows, start=2):
@@ -1237,7 +1273,7 @@ def preflight_csv_inputs():
         path = os.path.join(REPO_ROOT, target.path)
         if not os.path.exists(path):
             if target.source_column is not None or target.optional:
-                continue  # book_banners / book_protection / commentator_collective_titles אופציונליים
+                continue  # book_banners / book_protection / partial_books / commentator_collective_titles אופציונליים
             raise FileNotFoundError(path)
         if path == BOOK_INFO:
             with open(path, "rb") as handle:
@@ -1669,8 +1705,8 @@ def main():
         db_raw_titles |= set(live_titles)
     dead_renames = find_dead_renames(rename_pairs, db_raw_titles)
 
-    # 9) באנר והגנה: כל שורת ספר חייבת להצביע על ספר קיים *של אותו מקור*. הגנה
-    #    שנופלת בשקט גרועה מבנייה שנכשלת, ולכן שם זו שגיאה; בבאנר — אזהרה בלבד.
+    # 9) באנר, הגנה וספר חלקי: כל שורת ספר חייבת להצביע על ספר קיים *של אותו מקור*. הגנה
+    #    שנופלת בשקט גרועה מבנייה שנכשלת, ולכן שם (ובספר חלקי) זו שגיאה; בבאנר — אזהרה בלבד.
     by_source = packaged_titles_by_source(rename_pairs)
     scoped = {}
     p_errors, p_unresolved, p_foreign = check_source_scoped_rows(
@@ -1681,7 +1717,13 @@ def main():
         BOOK_BANNERS, by_source, pending_renames, "id", shared_with="text")
     if b_errors:
         scoped["ForDB/book_banners.csv"] = b_errors
+    partial_errors = check_partial_rows(PARTIAL_BOOKS)
+    _none, partial_unresolved, partial_foreign = ([], [], []) if partial_errors else check_source_scoped_rows(
+        PARTIAL_BOOKS, with_sefaria_titles(by_source, live_titles, rename_pairs), pending_renames)
+    if partial_errors or partial_unresolved:
+        scoped["ForDB/partial_books.csv"] = partial_errors + partial_unresolved
     for file_label, items in (("ForDB/book_protection.csv", p_foreign),
+                              ("ForDB/partial_books.csv", partial_foreign),
                               ("ForDB/book_banners.csv", b_unresolved + b_foreign)):
         for identifier, value, reason in items:
             print(f"::warning::{file_label} {identifier}: {value!r} — {reason}")
@@ -1784,7 +1826,7 @@ def main():
         print()
 
     if scoped:
-        print("\n❌ שורות באנר/הגנה שאינן תקינות (bookName = book.title הסופי של ספר מאותו מקור):\n")
+        print("\n❌ שורות באנר/הגנה/ספר חלקי שאינן תקינות (bookName = book.title הסופי של ספר מאותו מקור):\n")
         for file_label in sorted(scoped):
             print(f"  📄 {file_label} ({len(scoped[file_label])}):")
             for identifier, value, reason in scoped[file_label]:
