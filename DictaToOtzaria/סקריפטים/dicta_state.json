@@ -5489,16 +5489,17 @@
     "dup": [
      "National-LibraryToOtzaria/ספרים/אוצריא/הלכה/משנה תורה/מפרשים/בית לוי.txt"
     ],
-    "edited": [],
+    "edited": [
+     "DictaToOtzaria/ערוך/ספרים/אוצריא/הלכה/מערכות ועניינים/בית לוי - פתיחה וחידושים.txt",
+     "DictaToOtzaria/ערוך/ספרים/אוצריא/הלכה/שולחן ערוך/מפרשים/בית לוי על אבן העזר.txt"
+    ],
     "extra": [],
     "import": {
      "zip_md5": "af9e080073eb3e8c26c6c1134c64a504"
     },
-    "raw": [
-     "DictaToOtzaria/לא ערוך/ספרים/אוצריא/הלכה/מערכות ועניינים/בית לוי.txt"
-    ],
-    "reason": "raw 100%, packaged 18%",
-    "status": "raw",
+    "raw": [],
+    "reason": "proofread and split into two books",
+    "status": "edited",
     "unsorted": []
    }
   },
