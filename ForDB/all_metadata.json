@@ -13901,7 +13901,7 @@
   },
   {
     "heAuthors": [
-      "רבי בנימין וולף לב"
+      "רבי בנימין וולף לעוו"
     ],
     "title": "שערי תורה חלק א",
     "enTitle": "Shaarei Torah part 1",
@@ -40753,7 +40753,7 @@
   },
   {
     "heAuthors": [
-      "רבי בנימין וולף לב"
+      "רבי בנימין וולף לעוו"
     ],
     "title": "שערי תורה חלק ג",
     "enTitle": "Shaarei Torah part 3",
@@ -44632,6 +44632,20 @@
     "Sourcefolder": "MoreBooks"
   },
   {
+    "title": "חזון איש, קונטרס שמונה עשרה שעות וקונטרס קידוש החדש",
+    "heAuthors": [
+      "הרב אברהם ישעיהו קרליץ"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "חזון איש, רמב״ם",
+    "heAuthors": [
+      "הרב אברהם ישעיהו קרליץ"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
     "title": "פרי חדש על שולחן ערוך יורה דעה",
     "heAuthors": [
       "רבי חזקיה די סילוה"
@@ -44918,6 +44932,23 @@
     "title": "הערות על הלכות הגר״א ומנהגיו",
     "heAuthors": [
       "הרב משה שטרנבוך"
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "שו״ת רב״ץ",
+    "heAuthors": [
+      "רבי ברוך צימר-גלאנץ"
+    ],
+    "pubDate": [
+      2027
+    ],
+    "Sourcefolder": "MoreBooks"
+  },
+  {
+    "title": "הערות על שו״ת רב״ץ",
+    "heAuthors": [
+      "רבי ברוך צימר-גלאנץ"
     ],
     "Sourcefolder": "MoreBooks"
   },
