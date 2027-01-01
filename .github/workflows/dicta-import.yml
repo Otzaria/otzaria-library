@@ -83,9 +83,12 @@ jobs:
     # בנייה מלאה של אינדקס הטביעות (כשאין מטמון) לוקחת יותר מ-20 דקות. ב-20 הריצה נקטעה לפני שמירת
     # המטמון, ולכן גם הריצה הבאה בנתה מאפס ונקטעה (2026-11-02, 2026-11-11).
     timeout-minutes: 60
+    env:
+      PLAN_ARTIFACT: dicta-plan-${{ github.run_attempt }}
     outputs:
       work: ${{ steps.plan.outputs.work }}
       tools_sha: ${{ steps.tools.outputs.sha }}
+      plan_artifact: ${{ env.PLAN_ARTIFACT }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -169,11 +172,15 @@ jobs:
           set -euo pipefail
           python3 "$DICTA_TOOLS/dicta_sync.py" detect --check-pages --out "$RUNNER_TEMP/plan.json" --max-books "$MAX_BOOKS"
           work=$(python3 -c "import json,sys; print('true' if json.load(open(sys.argv[1]))['items'] else 'false')" "$RUNNER_TEMP/plan.json")
+          if [ ! -s "$RUNNER_TEMP/fp/library_fp.dat" ]; then
+            echo '::error::The library fingerprint index is missing or empty'
+            exit 1
+          fi
           echo "work=$work" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v6
         with:
-          name: dicta-plan
-          overwrite: true
+          name: ${{ env.PLAN_ARTIFACT }}
+          if-no-files-found: error
           path: |
             ${{ runner.temp }}/plan.json
             ${{ runner.temp }}/fp/library_fp.dat
@@ -261,7 +268,8 @@ jobs:
           echo "סקריפטי דיקטה: ${BOOK_SOURCES_REPO}@${sha}" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/download-artifact@v7
         with:
-          name: dicta-plan
+          # בהרצה חוזרת של import בלבד, הפלט של detect נשמר מהניסיון שיצר את התוכנית.
+          name: ${{ needs.detect.outputs.plan_artifact }}
           path: ${{ runner.temp }}
       - uses: actions/setup-python@v6
         with:
